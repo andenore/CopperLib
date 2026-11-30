@@ -1,0 +1,59 @@
+{
+  "schema": "copperscript-engineering-contract/v0.1",
+  "id": "microne.me6211c-m5g-n",
+  "kind": "power",
+  "production_publishable": false,
+  "requirements": [
+    {
+      "id": "component-ratings",
+      "stage": "design",
+      "algorithm": "external",
+      "description": "Review the accuracy, dropout at the load current, current limit, input range and temperature limits of the exact output option."
+    },
+    {
+      "id": "layout-review",
+      "stage": "design",
+      "algorithm": "external",
+      "description": "Review the SOT-23-5 land pattern against the manufacturer package drawing and place the input/output capacitors at the pins."
+    },
+    {
+      "id": "current-capacity",
+      "stage": "design",
+      "algorithm": "external",
+      "description": "Review load current and dissipation (SOT-23 limit 250 mW in the data sheet) for the actual input voltage."
+    },
+    {
+      "id": "transient",
+      "stage": "simulation",
+      "algorithm": "external",
+      "description": "Validate start-up into the load capacitance behind any upstream load switch, and load steps; no model is provided."
+    },
+    {
+      "id": "prototype-power",
+      "stage": "bench",
+      "algorithm": "external",
+      "description": "Measure output voltage, noise and thermal behaviour in the application before release."
+    }
+  ],
+  "notes": "SOT-23-5 pin order (1 VIN, 2 VSS, 3 CE, 4 NC, 5 VOUT), input range 2..6.0 V, absolute input 6.5 V and the 1 uF ceramic input/output capacitors of the typical circuit were read from the Chinese ME6211 series data sheet Ver07 (pp. 1-2). NOT transcribed: output accuracy, dropout, current limit, quiescent current, CE thresholds, thermal data and the package drawing for the selected output option. The footprint is the managed KiCad SOT-23-5, not a MICRONE land pattern.",
+  "sources": [
+    {
+      "url": "https://datasheet.lcsc.com/datasheet/pdf/9d2921049f60470683cf40648b87ef79.pdf",
+      "locator": "ME6211 series data sheet Ver07 as distributed for ME6211C28M5G-N (LCSC C53099): p1 features/typical circuit, p2 pin arrangement and limits",
+      "sha256": "1d8126fbc091b11411756780f845a8773cd4be657d00d080bfbced20550e6965"
+    },
+    {
+      "url": "https://datasheet.lcsc.com/datasheet/pdf/21ba39e3bdd741eeb3319f5d3b04354d.pdf",
+      "locator": "ME6211 series data sheet Ver07 as distributed for ME6211C15M5G-N (LCSC C53100): p1 features/typical circuit, p2 pin arrangement and limits",
+      "sha256": "e5c37419befbce53fa0c3dc630b1de6fa9812fa41f1c580667c53cd9efa7f900"
+    },
+    {
+      "url": "https://jlcpcb.com/partdetail/54115-ME6211C28M5GN/C53099",
+      "locator": "JLCPCB part page: ME6211C28M5G-N, C53099, SOT-23-5, 2.8 V, extended part; read 2026-11-30"
+    },
+    {
+      "url": "https://jlcpcb.com/partdetail/54116-ME6211C15M5GN/C53100",
+      "locator": "JLCPCB part page: ME6211C15M5G-N, C53100, SOT-23-5, 1.5 V, extended part; read 2026-11-30"
+    }
+  ]
+}

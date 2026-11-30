@@ -1,0 +1,11 @@
+{
+  "sources": [
+    {
+      "url": "https://www.onsemi.com/pdf/datasheet/mmsz2v4t1-d.pdf",
+      "locator": "MMSZ2V4T1/D p3 electrical characteristics",
+      "sha256": "f1aa53b7d992115f8511bdbb08e821bc4727d781f87dfc24dab320ce093ad765"
+    }
+  ],
+  "footprint_review": "Not reviewed against an onsemi drawing: land pattern copied from the Vishay BZT52 SOD-123 footprint of this library.",
+  "notes": "Pad 2 is the cathode land, pad 1 the anode land (footprint numbering, not onsemi's). VZ 5.89..6.51 V at IZT1 2 mA, 5.6..6.6 V at 0.1 mA, leakage 3 uA max at 4 V (data-sheet table row MMSZ6V2T1G, marking V1). Power rating, terminal numbering, package height and the recommended land pattern were NOT read from the onsemi data sheet. A microamp charge-pump gate clamp works at the knee: with 12..30 uA of gate current the clamp voltage lies between about 4 V and 6.6 V; hot/cold clamp and leakage review remain open. Verify actual VGS including layout inductance."
+}

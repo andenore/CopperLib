@@ -1,0 +1,46 @@
+{
+  "schema": "copperscript-engineering-contract/v0.1",
+  "id": "onsemi.mmsz6v2t1g",
+  "kind": "power",
+  "production_publishable": false,
+  "requirements": [
+    {
+      "id": "component-ratings",
+      "stage": "design",
+      "algorithm": "external",
+      "description": "Review exact package, operating and absolute limits, voltage/current polarity and temperature."
+    },
+    {
+      "id": "layout-review",
+      "stage": "design",
+      "algorithm": "external",
+      "description": "Review exact land patterns, all power/thermal contacts, gate loops and manufacturer layout."
+    },
+    {
+      "id": "current-capacity",
+      "stage": "design",
+      "algorithm": "external",
+      "description": "Review actual peak/RMS current, copper, contacts, dissipation and fault-energy/SOA."
+    },
+    {
+      "id": "transient",
+      "stage": "simulation",
+      "algorithm": "external",
+      "description": "Validate startup, prebias, reverse input, disconnect and faults with actual parasitics; model gaps remain open."
+    },
+    {
+      "id": "prototype-power",
+      "stage": "bench",
+      "algorithm": "external",
+      "description": "Measure electrical/thermal behavior and failure response over actual operating extremes before release."
+    }
+  ],
+  "notes": "Pad 2 is the cathode land, pad 1 the anode land (footprint numbering, not onsemi's). VZ 5.89..6.51 V at IZT1 2 mA, 5.6..6.6 V at 0.1 mA, leakage 3 uA max at 4 V (data-sheet table row MMSZ6V2T1G, marking V1). Power rating, terminal numbering, package height and the recommended land pattern were NOT read from the onsemi data sheet. A microamp charge-pump gate clamp works at the knee: with 12..30 uA of gate current the clamp voltage lies between about 4 V and 6.6 V; hot/cold clamp and leakage review remain open. Verify actual VGS including layout inductance.",
+  "sources": [
+    {
+      "url": "https://www.onsemi.com/pdf/datasheet/mmsz2v4t1-d.pdf",
+      "locator": "MMSZ2V4T1/D p3 electrical characteristics",
+      "sha256": "f1aa53b7d992115f8511bdbb08e821bc4727d781f87dfc24dab320ce093ad765"
+    }
+  ]
+}

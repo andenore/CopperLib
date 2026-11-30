@@ -1,0 +1,14 @@
+part SN74LVC2G17DBVR {
+    category = "logic.buffer.schmitt";
+    manufacturer = "Texas Instruments";
+    footprint = "Package_TO_SOT_SMD:SOT-23-6";
+    source_document = "SN74LVC2G17 Dual Schmitt-Trigger Buffer";
+    source_location = "DBV pin functions, recommended operating conditions, power-supply recommendations and DBV package drawing";
+    source_url = "https://www.ti.com/lit/ds/symlink/sn74lvc2g17.pdf";
+    pin A1 { number = "1"; domains = "digital"; directions = "input"; }
+    pin GND { number = "2"; domains = "ground"; directions = "input"; }
+    pin A2 { number = "3"; domains = "digital"; directions = "input"; }
+    pin Y2 { number = "4"; domains = "digital"; directions = "output"; }
+    pin VCC { number = "5"; domains = "power"; directions = "input"; voltage_min = 1.65V; voltage_max = 5.5V; }
+    pin Y1 { number = "6"; domains = "digital"; directions = "output"; }
+}

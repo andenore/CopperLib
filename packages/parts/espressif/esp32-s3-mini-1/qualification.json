@@ -1,0 +1,55 @@
+{
+  "schema": "copperscript-engineering-contract/v0.1",
+  "id": "espressif.esp32-s3-mini-1-n8",
+  "kind": "rf",
+  "production_publishable": false,
+  "requirements": [
+    {
+      "id": "antenna-placement",
+      "stage": "design",
+      "algorithm": "external",
+      "description": "Review module position against the Espressif base-board placement guidance: antenna at or beyond the board edge, no copper on any layer under the antenna area, clearance area and housing clearance."
+    },
+    {
+      "id": "supply-and-reset",
+      "stage": "design",
+      "algorithm": "external",
+      "description": "Review 3V3 source capability (0.5 A), bulk and bypass capacitors, EN RC delay and the strapping pin states at reset for the selected boot modes."
+    },
+    {
+      "id": "pin-reset-states",
+      "stage": "design",
+      "algorithm": "external",
+      "description": "Review every GPIO used for a safety-relevant output against the chip data sheet reset states and power-up glitch table, with the external pull resistors."
+    },
+    {
+      "id": "layout-review",
+      "stage": "design",
+      "algorithm": "external",
+      "description": "Review the land pattern, paste for the centre ground lands and ground vias against the module data sheet and the assembly rules."
+    },
+    {
+      "id": "prototype-rf",
+      "stage": "bench",
+      "algorithm": "external",
+      "description": "Measure range/throughput and regulatory behaviour of the end product in its housing; the module certification does not cover the host."
+    }
+  ],
+  "notes": "Pin map, supply range (3.0..3.6 V, 0.5 A supply capability), logic thresholds and the land pattern were read from the module data sheet; land positions were taken from the vector geometry of Figure 11-1 (rows 14.0 mm apart, 0.85 mm pitch, lands 0.4 x 0.8, corner lands 0.8 x 0.8, nine 1.2 x 1.2 centre lands at 1.65 pitch, land-field centre 12.8 mm from the antenna end). Reset pin states and power-up glitches come from the chip data sheet. NOT read or not established: which ordering codes are NRND, RF performance on a base board, the paste pattern for the centre lands, a module 3D model, any per-pin alternate-function restrictions beyond Table 3-1. The part declares no device model: peripheral multiplexing is not checked by the compiler. ADC pins: the Espressif schematic checklist asks that an ADC GPIO stay at or below 1.4 V or above 2.0 V for the first 5 ms after start-up; a consumer must check its divider.",
+  "sources": [
+    {
+      "url": "https://documentation.espressif.com/esp32-s3-mini-1_mini-1u_datasheet_en.pdf",
+      "locator": "ESP32-S3-MINI-1 & MINI-1U Datasheet v1.7: Figure 3-1 p10, Table 3-1 pp11-12, Table 4-1 p13, Tables 6-1..6-3 p27, Figure 9-1 p41, Figure 10-1 p42, Figure 11-1 p45",
+      "sha256": "4d4b7f1c17b484c627aaa0f806566c48a6124a8e466c6d21d99210e6eacdef04"
+    },
+    {
+      "url": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf",
+      "locator": "ESP32-S3 Series Datasheet v2.2: Table 2-1 pin settings pp16-17, Table 2-2 power-up glitches pp18-19",
+      "sha256": "2d5a7cb7fd559d8d972bd88db32669c0196d23f22d7afaafb0f63d099b589a3f"
+    },
+    {
+      "url": "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/pcb-layout-design.html",
+      "locator": "Positioning a module on a base board; figure esp32s3-module-clearance.png (clearance area 6 mm deep, min 15 mm beside the antenna, board edge max 2 mm / 1 mm beyond the module); read 2026-11-30, page not hashed"
+    }
+  ]
+}

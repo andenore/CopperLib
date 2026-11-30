@@ -10,7 +10,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: andenore/CopperScript
-          ref: f273f2e389ebe017ba8bfaee92fbf45af6e55f60
+          ref: e97e053df48fee904e7f843a88c46431fed4b029
           path: cache/ci/CopperScript
       - uses: actions/cache@v4
         with:
@@ -18,10 +18,10 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             cache/ci/CopperScript/target
-          key: copper-f273f2e389ebe017ba8bfaee92fbf45af6e55f60
+          key: copper-e97e053df48fee904e7f843a88c46431fed4b029
       - name: Build the copper compiler
         working-directory: cache/ci/CopperScript
-        run: cargo build --release --locked -p copper
+        run: cargo build --release --locked -p copperscript --bin copper
       - run: echo "$GITHUB_WORKSPACE/cache/ci/CopperScript/target/release" >> "$GITHUB_PATH"
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}

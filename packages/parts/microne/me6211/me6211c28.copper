@@ -1,0 +1,25 @@
+// Nanjing Micro One (MICRONE) ME6211C28M5G-N: fixed 2.8 V CMOS LDO with
+// enable, SOT-23-5 (LCSC C53099).
+// ME6211 series data sheet Ver07 (Chinese), p. 1 features and typical circuit
+// (input 2 V to 6.0 V, CIN = CL = 1 uF ceramic), p. 2 pin arrangement and
+// ME6211CXX pin table (SOT-23-5: 1 VIN, 2 VSS, 3 CE, 4 NC, 5 VOUT) and
+// absolute limits (VIN 6.5 V, CE VSS-0.3 V to VIN+0.3 V).
+// Output accuracy, dropout, current limit and CE thresholds for this output
+// option were not transcribed: no sim block and no CE thresholds here.
+// Package outline and land pattern were not read from the data sheet; the
+// footprint is the managed KiCad SOT-23-5.
+part ME6211C28M5G_N {
+    category = "power.ldo";
+    manufacturer = "Nanjing Micro One Electronics (MICRONE)";
+    footprint = "Package_TO_SOT_SMD:SOT-23-5";
+    source_document = "ME6211 series data sheet";
+    source_revision = "Ver07";
+    source_location = "p1 features and typical circuit; p2 pin arrangement, ME6211CXX pin table, absolute limits";
+    source_url = "https://datasheet.lcsc.com/datasheet/pdf/9d2921049f60470683cf40648b87ef79.pdf";
+    source_checksum = "sha256:1d8126fbc091b11411756780f845a8773cd4be657d00d080bfbced20550e6965";
+    pin VIN { number = "1"; domains = "power"; directions = "input"; voltage_min = 2V; voltage_max = 6V; absolute_max = 6.5V; connection = required; }
+    pin VSS { number = "2"; domains = "ground"; directions = "input"; connection = required; }
+    pin CE { number = "3"; domains = "digital"; directions = "input"; absolute_max = "VIN+0.3V"; connection = required; }
+    pin NC { number = "4"; connection = do_not_connect; }
+    pin VOUT { number = "5"; domains = "power"; directions = "output"; connection = required; }
+}

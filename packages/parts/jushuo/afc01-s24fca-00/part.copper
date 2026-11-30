@@ -1,0 +1,50 @@
+// JUSHUO AFC01-S24FCA-00: 24-position, 0.5 mm pitch FPC connector, flip-top
+// latch, bottom contact ("下接"), 2.0 mm high, right-angle SMT, tape and reel
+// (LCSC C262669).
+// JUSHUO customer drawing AFC01-S**FCA-00 rev A (2024-05-18), sheet 1: top
+// view (Circuit 1 at the left with the solder tails away from the viewer and
+// the latch/cable side towards the viewer), 24 CKTS row (DIM A 11.50,
+// DIM B 12.60, DIM C 16.40), recommended PCB pattern layout and recommended
+// FPC/FFC dimension (0.30 mm thick cable). The footprint keeps that view:
+// pad 1 at -X, tails at -Y, cable entering from +Y. The contacts touch the
+// face of the cable that faces the PCB.
+// Positions carry no signal meaning here; the consumer assigns them. The two
+// fitting nails (pad MP) are mechanical; the drawing does not say whether
+// they are connected to anything, so no internal_pad_groups.
+// Current and voltage ratings were not transcribed.
+part JUSHUO_AFC01_S24FCA_00 {
+    category = "connector.fpc";
+    manufacturer = "Shenzhen Jushuo Electronics (JUSHUO)";
+    footprint = "footprints/Connector_FFC-FPC.pretty/JUSHUO_AFC01-S24FCA-00_1x24-1MP_P0.50mm_Horizontal.kicad_mod";
+    height = 2mm;
+    source_document = "JUSHUO AFC01-S**FCA-00 specification for approval (customer drawing)";
+    source_revision = "A, 2024-05-18";
+    source_location = "Sheet 1: top view, section A-A, CKTS table (24 row), recommended PCB pattern layout, recommended FPC/FFC dimension";
+    source_url = "https://datasheet.lcsc.com/datasheet/pdf/97e3ba016a78286ffa6cfbc591e2beb6.pdf";
+    source_checksum = "sha256:3941136ecac7f22b981fc01aa13d3faeb2935dae478be864ec5c934ae18154a3";
+    pin P1 { number = "1"; domains = "analog,digital,power,ground"; directions = "passive"; }
+    pin P2 { number = "2"; domains = "analog,digital,power,ground"; directions = "passive"; }
+    pin P3 { number = "3"; domains = "analog,digital,power,ground"; directions = "passive"; }
+    pin P4 { number = "4"; domains = "analog,digital,power,ground"; directions = "passive"; }
+    pin P5 { number = "5"; domains = "analog,digital,power,ground"; directions = "passive"; }
+    pin P6 { number = "6"; domains = "analog,digital,power,ground"; directions = "passive"; }
+    pin P7 { number = "7"; domains = "analog,digital,power,ground"; directions = "passive"; }
+    pin P8 { number = "8"; domains = "analog,digital,power,ground"; directions = "passive"; }
+    pin P9 { number = "9"; domains = "analog,digital,power,ground"; directions = "passive"; }
+    pin P10 { number = "10"; domains = "analog,digital,power,ground"; directions = "passive"; }
+    pin P11 { number = "11"; domains = "analog,digital,power,ground"; directions = "passive"; }
+    pin P12 { number = "12"; domains = "analog,digital,power,ground"; directions = "passive"; }
+    pin P13 { number = "13"; domains = "analog,digital,power,ground"; directions = "passive"; }
+    pin P14 { number = "14"; domains = "analog,digital,power,ground"; directions = "passive"; }
+    pin P15 { number = "15"; domains = "analog,digital,power,ground"; directions = "passive"; }
+    pin P16 { number = "16"; domains = "analog,digital,power,ground"; directions = "passive"; }
+    pin P17 { number = "17"; domains = "analog,digital,power,ground"; directions = "passive"; }
+    pin P18 { number = "18"; domains = "analog,digital,power,ground"; directions = "passive"; }
+    pin P19 { number = "19"; domains = "analog,digital,power,ground"; directions = "passive"; }
+    pin P20 { number = "20"; domains = "analog,digital,power,ground"; directions = "passive"; }
+    pin P21 { number = "21"; domains = "analog,digital,power,ground"; directions = "passive"; }
+    pin P22 { number = "22"; domains = "analog,digital,power,ground"; directions = "passive"; }
+    pin P23 { number = "23"; domains = "analog,digital,power,ground"; directions = "passive"; }
+    pin P24 { number = "24"; domains = "analog,digital,power,ground"; directions = "passive"; }
+    pin MP { number = "MP"; domains = "ground"; directions = "passive"; }
+}

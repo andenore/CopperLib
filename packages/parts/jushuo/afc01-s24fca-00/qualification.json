@@ -1,0 +1,38 @@
+{
+  "schema": "copperscript-engineering-contract/v0.1",
+  "id": "jushuo.afc01-s24fca-00",
+  "kind": "interface",
+  "production_publishable": false,
+  "requirements": [
+    {
+      "id": "mating-cable",
+      "stage": "design",
+      "algorithm": "external",
+      "description": "Review the mating cable or module tail against the FPC/FFC dimension of the drawing (0.30 mm thick, 0.50 pitch, contact side facing the PCB) and establish which module pin meets Circuit 1."
+    },
+    {
+      "id": "layout-review",
+      "stage": "design",
+      "algorithm": "external",
+      "description": "Review the land pattern, body outline, latch swing and cable exit against the manufacturer drawing and the enclosure."
+    },
+    {
+      "id": "prototype-interface",
+      "stage": "bench",
+      "algorithm": "external",
+      "description": "Verify mating, retention and continuity of every position with the selected cable or module."
+    }
+  ],
+  "notes": "Land pattern from the recommended PCB pattern layout of the drawing with the 24 CKTS row: 24 signal lands 0.30 x 1.30 at 0.50 pitch (DIM A 11.50), two fitting-nail lands 2.00 x 1.60, outer edges 2.70 beyond the end contact centres, far edges 4.13 from the tail end of the signal lands. Circuit 1 is at the left in the top view of the drawing (tails away, cable side towards the viewer); bottom contact and flip-top are stated on the cover sheet (FPC 0.5mm 翻盖下接 H2.0). Body outline in the footprint is approximate (16.4 x 5.35 from the top view, positioned by eye relative to the lands); the open-latch envelope and cable bend are not modelled. NOT transcribed: current/voltage rating, contact resistance, durability, reflow profile. LCSC stock was not shown on the page read.",
+  "sources": [
+    {
+      "url": "https://datasheet.lcsc.com/datasheet/pdf/97e3ba016a78286ffa6cfbc591e2beb6.pdf",
+      "locator": "JUSHUO AFC01-S**FCA-00 specification for approval, customer drawing rev A 2024-05-18, sheet 1 (PDF p2): views, CKTS table, recommended PCB pattern layout, recommended FPC/FFC dimension",
+      "sha256": "3941136ecac7f22b981fc01aa13d3faeb2935dae478be864ec5c934ae18154a3"
+    },
+    {
+      "url": "https://www.lcsc.com/product-detail/C262669.html",
+      "locator": "LCSC product page: JUSHUO AFC01-S24FCA-00, C262669, 24 positions, 0.5 mm, bottom contact, flip-top; read 2026-11-30"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+// onsemi MMSZ6V2T1G, 6.2 V Zener in SOD-123 (LCSC C327503).
+// Pad numbers follow this footprint, which keeps the land pattern and pad
+// numbering of the Vishay BZT52 part it replaces on CopperLightgun: pad 1 is
+// the anode land, pad 2 the cathode land (the banded end goes on pad 2).
+// onsemi's own terminal numbering was not read from the data sheet.
+part MMSZ6V2T1G {
+    manufacturer = "onsemi";
+    // Exact MPN = "MMSZ6V2T1G";
+    footprint = "footprints/SOD123_onsemi_MMSZ.kicad_mod";
+    model = "github.com/KiCad/kicad-packages3D/Diode_SMD.3dshapes/D_SOD-123.step";
+    source_url = "https://www.onsemi.com/pdf/datasheet/mmsz2v4t1-d.pdf";
+    source_location = "MMSZ2V4T1/D electrical characteristics table, row MMSZ6V2T1G";
+    source_checksum = "sha256:f1aa53b7d992115f8511bdbb08e821bc4727d781f87dfc24dab320ce093ad765";
+    pin A { number = "1"; domains = "analog,power"; directions = "passive"; }
+    pin K { number = "2"; domains = "analog,power"; directions = "passive"; }
+}

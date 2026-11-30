@@ -1,0 +1,16 @@
+part SN74LVC2G08DCUR {
+    category = "logic.and.2input";
+    manufacturer = "Texas Instruments";
+    footprint = "Package_SO:VSSOP-8_2.3x2mm_P0.5mm";
+    source_document = "SN74LVC2G08 Dual 2-Input Positive-AND Gate";
+    source_location = "DCU pin functions, recommended operating conditions, power-supply recommendations and DCU package drawing";
+    source_url = "https://www.ti.com/lit/ds/symlink/sn74lvc2g08.pdf";
+    pin A1 { number = "1"; domains = "digital"; directions = "input"; }
+    pin B1 { number = "2"; domains = "digital"; directions = "input"; }
+    pin Y2 { number = "3"; domains = "digital"; directions = "output"; }
+    pin GND { number = "4"; domains = "ground"; directions = "input"; }
+    pin A2 { number = "5"; domains = "digital"; directions = "input"; }
+    pin B2 { number = "6"; domains = "digital"; directions = "input"; }
+    pin Y1 { number = "7"; domains = "digital"; directions = "output"; }
+    pin VCC { number = "8"; domains = "power"; directions = "input"; voltage_min = 1.65V; voltage_max = 5.5V; }
+}
