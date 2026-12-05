@@ -47,6 +47,6 @@
   "package": "TI_KVT0007_OPA548:TI_KVT0007_OPA548",
   "mechanical_source": "https://www.ti.com/lit/pdf/MPZF004",
   "mechanical_sha256": "c65641a6efbf5fb3470510b804ac120bb5831c17b36bed1f9af355eb2ebf4738",
-  "qualification": "Authored staggered vertical land pattern; mandatory external heatsink referenced to VM. Heatsink clearance and thermal/SOA review pending.",
+  "qualification": "Authored staggered vertical land pattern, rows corrected 2026-12-05 against drawing 4204912/A (odd leads forward, even leads on the tab side; the earlier pattern was mirrored); not yet fitted to a real part; mandatory external heatsink referenced to VM. Heatsink clearance and thermal/SOA review pending.",
   "local_source_sha256": "f6e9034778addcd8dffdf7bcd719f2f9698770b01c1783dc737063914d77adbe"
 }
