@@ -1,0 +1,66 @@
+{
+  "part": "HHM1595A1",
+  "scope": "terminal map, ratings and land-pattern transcription; balun DC paths unresolved",
+  "production_publishable": false,
+  "source_url": "https://product.tdk.com/system/files/dam/doc/product/rf/rf/balun/catalog/rf_balun_hhm1595a1_en.pdf",
+  "source_revision": "20150419 (rf_balun_hhm1595a1_en.fm, April 2015)",
+  "sha256": "439ba1f7cd544bda85b8629ab79cc9b21f09c62758223bcf35a9ada6fafb5fcb",
+  "cache_path": null,
+  "verification": "product.tdk.com refuses non-browser clients (HTTP 403). The PDF was fetched inside the built-in browser on the TDK product page on 2026-12-03 and hashed there; it could not be saved to cache/. Text, terminal labels and the land-pattern geometry were extracted from its page-2 content stream (vector rectangles at 45.35 pt/mm), not from a rendered image.",
+  "product_page": "https://product.tdk.com/en/search/rf/rf/balun/info?part_no=HHM1595A1",
+  "lifecycle": "TDK product center (2026-12-03): Product Status Production (NRND); Recommended Alternate Part No.: Contact",
+  "terminals": {
+    "1": "Unbalanced port",
+    "2": "GND",
+    "3": "Balanced port",
+    "4": "Balanced port",
+    "5": "GND",
+    "6": "N.C."
+  },
+  "terminal_layout_top_view": "(1)(2)(3) on one long side, (6)(5)(4) opposite; pin 1 opposite pin 6",
+  "electrical": {
+    "frequency_mhz": [
+      3000,
+      8000
+    ],
+    "unbalanced_ohm": 50,
+    "balanced_ohm": 100,
+    "insertion_loss_db_max": 1.5,
+    "return_loss_unbalanced_db_min": 8,
+    "amplitude_balance_db": [
+      -2.5,
+      2.5
+    ],
+    "phase_balance_deg": [
+      160,
+      200
+    ],
+    "operating_c": [
+      -40,
+      85
+    ]
+  },
+  "typical_curves": "Page 4 frequency curves are embedded images; no typical numbers were extracted",
+  "dc": "Not specified: no DC path, DC current or RF power rating is given for any terminal",
+  "land_pattern_mm": {
+    "source": "page 2 recommended land pattern",
+    "lands": "6 x 0.30 x 0.80",
+    "pitch": 0.65,
+    "gap_between_lands": 0.35,
+    "gap_between_rows": 0.5,
+    "row_centre_spacing": 1.3
+  },
+  "package_mm": {
+    "length": "2.00 +/-0.15",
+    "width": "1.25 +/-0.15",
+    "thickness": "0.95 +/-0.10"
+  },
+  "pins": {
+    "1": "UNBAL",
+    "2": "GND_2",
+    "3": "BAL_3",
+    "4": "BAL_4",
+    "5": "GND_5",
+    "6": "NC"
+  }
+}

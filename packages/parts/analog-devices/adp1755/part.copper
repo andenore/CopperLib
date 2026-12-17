@@ -1,0 +1,49 @@
+// Analog Devices ADP1755ACPZ-R7: 1.2 A low-dropout adjustable linear regulator,
+// 1.6 V to 3.6 V input, 0.75 V to 3.3 V output, 16-lead 4 x 4 mm LFCSP (CP-16-23).
+// Data sheet ADP1754/ADP1755 Rev. G: pin configuration and function
+// descriptions (Figure 3, Table 5), absolute maximum ratings (Table 3),
+// specifications (Table 1), outline CP-16-23.
+// VOUT = 0.5 V x (1 + R1 / R2); R1 from VOUT to ADJ, R2 from ADJ to GND, R2 < 60 kOhm.
+part ADP1755ACPZ {
+    category = "power.regulator.ldo";
+    manufacturer = "Analog Devices";
+    // CP-16-23: 4 x 4 mm body, 0.65 mm pitch, 2.10 mm square exposed pad
+    // (1.95 to 2.25), 0.25 to 0.35 mm leads; KiCad's footprint has the same EP.
+    footprint = "Package_CSP:LFCSP-16-1EP_4x4mm_P0.65mm_EP2.1x2.1mm";
+    // CP-16-23 maximum seated height 0.80 mm.
+    height = 0.8 mm;
+    source_document = "ADP1754/ADP1755 1.2 A Low VIN, Adjustable/Fixed Output Low Dropout Linear Regulator";
+    source_revision = "Rev. G";
+    source_url = "https://www.analog.com/media/en/technical-documentation/data-sheets/ADP1754_1755.pdf";
+    source_location = "Figure 3 and Table 5 pins; Table 3 absolute maximum; Table 1 specifications; CP-16-23 outline";
+    source_checksum = "sha256:12d9ac82a222ba0553fe4075f7e5df0b0fcc5a0a47d2f1d7d05f210a3b9aae37";
+
+    // Five VIN pins, all to be connected to the input supply (Table 5).
+    // Operating 1.6 to 3.6 V; absolute maximum 4.0 V.
+    pin VIN_1 { number = "1"; domains = "power"; directions = "input"; voltage_min = 1.6V; voltage_max = 3.6V; connection = required; }
+    pin VIN_2 { number = "2"; domains = "power"; directions = "input"; voltage_min = 1.6V; voltage_max = 3.6V; connection = required; }
+    pin VIN_3 { number = "3"; domains = "power"; directions = "input"; voltage_min = 1.6V; voltage_max = 3.6V; connection = required; }
+    // Enable: VIH 1.2 V min, VIL 0.4 V max; absolute maximum VIN.
+    pin EN { number = "4"; domains = "digital"; directions = "input"; voltage_max = 3.6V; }
+    // Power good: open drain, pull up to VIN; falls at -10 % and rises at -6.5 % of
+    // nominal output; absolute maximum 4.0 V.
+    pin PG { number = "5"; domains = "digital"; directions = "output"; drive_modes = "open_drain"; voltage_max = 4V; connection = optional; }
+    pin GND { number = "6"; domains = "ground"; directions = "input"; }
+    // Soft start: tSS = 0.5 V x CSS / 0.9 uA (10 nF gives 5.2 ms); open selects the
+    // internal 200 us start.
+    pin SS { number = "7"; domains = "analog"; directions = "passive"; voltage_max = 3.6V; connection = optional; }
+    // NC: no internal connection (Table 5).
+    pin NC { number = "8"; domains = "analog"; directions = "passive"; connection = optional; }
+    // Feedback: 0.495 / 0.5 / 0.505 V reference at ADJ, 150 nA bias max.
+    pin ADJ { number = "9"; domains = "analog"; directions = "input"; voltage_max = 3.6V; }
+    // Five VOUT pins, all to be connected to the load (Table 5). 0.75 to 3.3 V, 1.2 A.
+    pin VOUT_10 { number = "10"; domains = "power"; directions = "output"; parallel_power_group = "VOUT"; connection = required; }
+    pin VOUT_11 { number = "11"; domains = "power"; directions = "output"; parallel_power_group = "VOUT"; connection = required; }
+    pin VOUT_12 { number = "12"; domains = "power"; directions = "output"; parallel_power_group = "VOUT"; connection = required; }
+    pin VOUT_13 { number = "13"; domains = "power"; directions = "output"; parallel_power_group = "VOUT"; connection = required; }
+    pin VOUT_14 { number = "14"; domains = "power"; directions = "output"; parallel_power_group = "VOUT"; connection = required; }
+    pin VIN_15 { number = "15"; domains = "power"; directions = "input"; voltage_min = 1.6V; voltage_max = 3.6V; connection = required; }
+    pin VIN_16 { number = "16"; domains = "power"; directions = "input"; voltage_min = 1.6V; voltage_max = 3.6V; connection = required; }
+    // Exposed pad: internally connected to ground; solder to the ground plane for heat.
+    pin EPAD { number = "17"; domains = "ground"; directions = "input"; }
+}

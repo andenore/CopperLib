@@ -1,0 +1,27 @@
+// TDK HHM1595A1: multilayer balun, 3000-8000 MHz, 50 ohm unbalanced to 100 ohm balanced,
+// 2.0 x 1.25 x 0.95 mm (EIA 0805), six side terminals.
+// Catalog rf_balun_hhm1595a1_en (20150419, "April 2015"):
+//   page 2: terminal functions 1 unbalanced, 2 GND, 3 balanced, 4 balanced, 5 GND, 6 N.C.;
+//     dimensions; recommended land pattern.
+//   page 3: 3000-8000 MHz: insertion loss 1.5 dB max, return loss (unbalanced) 8 dB min,
+//     amplitude balance 0 +/-2.5 dB, phase balance 180 +/-20 deg; -40..+85 C.
+// The catalog gives no DC path between the balanced terminals, GND or the unbalanced port,
+// no DC current or RF power limit: DC feed through this part is unresolved.
+// Lifecycle: TDK product center lists "Production (NRND)", recommended alternate "Contact".
+part HHM1595A1 {
+    category = "rf.balun";
+    manufacturer = "TDK";
+    footprint = "footprints/TDK_HHM1595A1_2012.kicad_mod";
+    height = 1.05 mm;
+    source_document = "Multilayer Balun For 3000-8000MHz HHM1595A1 (rf_balun_hhm1595a1_en)";
+    source_revision = "20150419 (April 2015)";
+    source_location = "Page 2: shapes and dimensions, recommended land pattern, terminal functions; page 3: electrical characteristics";
+    source_url = "https://product.tdk.com/system/files/dam/doc/product/rf/rf/balun/catalog/rf_balun_hhm1595a1_en.pdf";
+    source_checksum = "sha256:439ba1f7cd544bda85b8629ab79cc9b21f09c62758223bcf35a9ada6fafb5fcb";
+    pin UNBAL { number = "1"; domains = "rf"; directions = "passive"; }
+    pin GND_2 { number = "2"; domains = "ground"; directions = "input"; }
+    pin BAL_3 { number = "3"; domains = "rf"; directions = "passive"; }
+    pin BAL_4 { number = "4"; domains = "rf"; directions = "passive"; }
+    pin GND_5 { number = "5"; domains = "ground"; directions = "input"; }
+    pin NC { number = "6"; domains = "rf"; directions = "passive"; connection = optional; }
+}

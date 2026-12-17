@@ -1,0 +1,22 @@
+// Coilcraft 0603HP-R33XJRW: 330 nH ceramic-core chip inductor, 0603 (1608), +/-5 %
+// (J; G = 2 %, H = 3 % also offered), RoHS matte-tin terminations (R), 7 in reel (W).
+// Document 537-1 / 537-2, revised 08/08/22, 0603HP-R33X_R_ row:
+//   L test frequency 150 MHz; SRF 0.99 GHz typ; DCR 3.60 ohm max; Irms 260 mA
+//   (15 C rise from 25 C); colour code blue; -40..+125 C ambient with Irms.
+// Above its 0.99 GHz SRF the part is capacitive: as a bias-feed choke it does not by itself
+// isolate the bias network over the 1-6 GHz part of a 70 MHz-6 GHz path.
+part COILCRAFT_0603HP_R33XJRW {
+    category = "passive.inductor";
+    manufacturer = "Coilcraft";
+    footprint = "footprints/Coilcraft_0603HP.kicad_mod";
+    dc_power_path = "A,B";
+    // Dimension C: 0.94 mm max before optional solder (add 0.152 mm with solder).
+    height = 1.1 mm;
+    source_document = "Chip Inductors - 0603HP Series (1608), Documents 537-1 and 537-2";
+    source_revision = "Revised 08/08/22";
+    source_location = "Page 1: dimensions and recommended land pattern; page 2: 0603HP-R33X_R_ electrical row and notes";
+    source_url = "https://www.coilcraft.com/getmedia/624a615f-2f4d-4200-95a6-61764a49bbc8/0603hp.pdf";
+    source_checksum = "sha256:d8bbe394d16c640df3586c9f6f27160b71bd96591862843efacffee85355f0d4";
+    pin A { number = "1"; domains = "power"; directions = "passive"; }
+    pin B { number = "2"; domains = "power"; directions = "passive"; }
+}

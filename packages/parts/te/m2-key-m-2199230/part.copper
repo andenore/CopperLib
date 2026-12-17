@@ -1,0 +1,129 @@
+// TE Connectivity 1-2199230-4: M.2 (NGFF) socket, 0.5 mm pitch, Key M, 4.2 mm
+// high (4.1 mm nominal), 10 u-inch gold. 50 VAC and 0.5 A per contact, -40 to +85 C.
+// Footprint: TE application specification 114-115006 Rev C (04JAN23), Figure 2
+// recommended PCB layout for the 2.25H / 3.2H / 4.2H sockets.
+// Pin names follow the PCI-SIG M.2 Socket 3 (Key M, PCIe x4 / SATA) pinout, taken
+// from a host vendor's published M.2 Key M table: Radxa ROCK 5B v1.45 schematic,
+// cross-checked against the Raspberry Pi CM5 IO Board data sheet Figure 6.
+// Lane names are the spec names, which are the platform (host) view:
+// PET = host transmit, card receive; PER = card transmit, host receive (CM5IO
+// Figure 6 wires CM5 PCIe TX to pins 47/49 and RX to 41/43). Host AC-coupling
+// capacitors go on PET; the card carries its own on PER.
+// "#" and "/" are not identifier characters: PERST# is PERST_N, PERn0/SATA-B+ is
+// PERN0_SATA_B_P, 3.3V pins are P3V3_<n>.
+// Positions 59-66 are the Key M notch: no contact, no land.
+part TE_1_2199230_4 {
+    category = "connector.card_edge.m2";
+    manufacturer = "TE Connectivity";
+    footprint = "footprints/TE_2199230_M2_KeyM_4.2H.kicad_mod";
+    // TE quick reference guide 1-1773702-1: 2199230 family 4.2 mm maximum (4.1 nominal).
+    height = 4.2 mm;
+    source_document = "M.2 (NGFF) connector application specification 114-115006";
+    source_revision = "Rev C, 04JAN23";
+    source_url = "https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=114-115006&DocType=Specification%20Or%20Standard&DocLang=English&DocFormat=pdf&PartCntxt=1-2199230-4";
+    source_location = "Figure 2 recommended PCB layout (2.25H/3.2H/4.2H); pin names from Radxa ROCK 5B v1.45 schematic M.2 M key page";
+    source_checksum = "sha256:3919d7af08573732ab864840b67a9a8520405a29e90d886ae5fef236d76586eb";
+
+    pin GND_1 { number = "1"; domains = "ground"; directions = "passive"; }
+    // 3.3V: 3.3 V supply to the card (0.5 A per contact).
+    pin P3V3_2 { number = "2"; domains = "power"; directions = "passive"; voltage_max = 3.6V; }
+    pin GND_3 { number = "3"; domains = "ground"; directions = "passive"; }
+    pin P3V3_4 { number = "4"; domains = "power"; directions = "passive"; voltage_max = 3.6V; }
+    // PERn3
+    pin PERN3 { number = "5"; domains = "digital"; directions = "passive"; traits = "differential_negative"; }
+    pin NC_6 { number = "6"; domains = "digital"; directions = "passive"; connection = optional; }
+    // PERp3
+    pin PERP3 { number = "7"; domains = "digital"; directions = "passive"; traits = "differential_positive"; }
+    pin NC_8 { number = "8"; domains = "digital"; directions = "passive"; connection = optional; }
+    pin GND_9 { number = "9"; domains = "ground"; directions = "passive"; }
+    // DAS/DSS#/LED1#: Card output: drive activity / LED1#, open drain, active low; may be left open on the host.
+    pin DAS_DSS_N_LED1_N { number = "10"; domains = "digital"; directions = "passive"; drive_modes = "open_drain"; voltage_max = 3.6V; connection = optional; }
+    // PETn3
+    pin PETN3 { number = "11"; domains = "digital"; directions = "passive"; traits = "differential_negative"; }
+    pin P3V3_12 { number = "12"; domains = "power"; directions = "passive"; voltage_max = 3.6V; }
+    // PETp3
+    pin PETP3 { number = "13"; domains = "digital"; directions = "passive"; traits = "differential_positive"; }
+    pin P3V3_14 { number = "14"; domains = "power"; directions = "passive"; voltage_max = 3.6V; }
+    pin GND_15 { number = "15"; domains = "ground"; directions = "passive"; }
+    pin P3V3_16 { number = "16"; domains = "power"; directions = "passive"; voltage_max = 3.6V; }
+    // PERn2
+    pin PERN2 { number = "17"; domains = "digital"; directions = "passive"; traits = "differential_negative"; }
+    pin P3V3_18 { number = "18"; domains = "power"; directions = "passive"; voltage_max = 3.6V; }
+    // PERp2
+    pin PERP2 { number = "19"; domains = "digital"; directions = "passive"; traits = "differential_positive"; }
+    pin NC_20 { number = "20"; domains = "digital"; directions = "passive"; connection = optional; }
+    pin GND_21 { number = "21"; domains = "ground"; directions = "passive"; }
+    pin NC_22 { number = "22"; domains = "digital"; directions = "passive"; connection = optional; }
+    // PETn2
+    pin PETN2 { number = "23"; domains = "digital"; directions = "passive"; traits = "differential_negative"; }
+    pin NC_24 { number = "24"; domains = "digital"; directions = "passive"; connection = optional; }
+    // PETp2
+    pin PETP2 { number = "25"; domains = "digital"; directions = "passive"; traits = "differential_positive"; }
+    pin NC_26 { number = "26"; domains = "digital"; directions = "passive"; connection = optional; }
+    pin GND_27 { number = "27"; domains = "ground"; directions = "passive"; }
+    pin NC_28 { number = "28"; domains = "digital"; directions = "passive"; connection = optional; }
+    // PERn1
+    pin PERN1 { number = "29"; domains = "digital"; directions = "passive"; traits = "differential_negative"; }
+    pin NC_30 { number = "30"; domains = "digital"; directions = "passive"; connection = optional; }
+    // PERp1
+    pin PERP1 { number = "31"; domains = "digital"; directions = "passive"; traits = "differential_positive"; }
+    pin NC_32 { number = "32"; domains = "digital"; directions = "passive"; connection = optional; }
+    pin GND_33 { number = "33"; domains = "ground"; directions = "passive"; }
+    pin NC_34 { number = "34"; domains = "digital"; directions = "passive"; connection = optional; }
+    // PETn1
+    pin PETN1 { number = "35"; domains = "digital"; directions = "passive"; traits = "differential_negative"; }
+    pin NC_36 { number = "36"; domains = "digital"; directions = "passive"; connection = optional; }
+    // PETp1
+    pin PETP1 { number = "37"; domains = "digital"; directions = "passive"; traits = "differential_positive"; }
+    // DEVSLP: Host to card, SATA device sleep; tie low or leave open for PCIe-only hosts.
+    pin DEVSLP { number = "38"; domains = "digital"; directions = "passive"; voltage_max = 3.6V; connection = optional; }
+    pin GND_39 { number = "39"; domains = "ground"; directions = "passive"; }
+    // N/C (SMB_CLK in later spec revisions; unverified).
+    pin NC_40 { number = "40"; domains = "digital"; directions = "passive"; connection = optional; }
+    // Lane 0 also carries SATA: PET0 = SATA-A (host transmit), PER0 = SATA-B (host receive).
+    // On PER0 the PCIe n/p and SATA-B +/- labels are crossed (PERn0 = SATA-B+), per the spec table.
+    // PERn0/SATA-B+
+    pin PERN0_SATA_B_P { number = "41"; domains = "digital"; directions = "passive"; traits = "differential_negative"; }
+    // N/C (SMB_DATA in later spec revisions; unverified).
+    pin NC_42 { number = "42"; domains = "digital"; directions = "passive"; connection = optional; }
+    // PERp0/SATA-B-
+    pin PERP0_SATA_B_N { number = "43"; domains = "digital"; directions = "passive"; traits = "differential_positive"; }
+    // N/C (ALERT# in later spec revisions; unverified).
+    pin NC_44 { number = "44"; domains = "digital"; directions = "passive"; connection = optional; }
+    pin GND_45 { number = "45"; domains = "ground"; directions = "passive"; }
+    pin NC_46 { number = "46"; domains = "digital"; directions = "passive"; connection = optional; }
+    // PETn0/SATA-A-
+    pin PETN0_SATA_A_N { number = "47"; domains = "digital"; directions = "passive"; traits = "differential_negative"; }
+    pin NC_48 { number = "48"; domains = "digital"; directions = "passive"; connection = optional; }
+    // PETp0/SATA-A+
+    pin PETP0_SATA_A_P { number = "49"; domains = "digital"; directions = "passive"; traits = "differential_positive"; }
+    // PERST#: Host to card, PCIe fundamental reset, active low, 3.3 V.
+    pin PERST_N { number = "50"; domains = "digital"; directions = "passive"; voltage_max = 3.6V; }
+    pin GND_51 { number = "51"; domains = "ground"; directions = "passive"; }
+    // CLKREQ#: Card to host, open drain, active low; host pull-up.
+    pin CLKREQ_N { number = "52"; domains = "digital"; directions = "passive"; drive_modes = "open_drain"; voltage_max = 3.6V; connection = optional; }
+    // REFCLKn: 100 MHz PCIe reference clock from the host.
+    pin REFCLKN { number = "53"; domains = "clock"; directions = "passive"; traits = "differential_negative"; }
+    // PEWAKE#: Card to host, open drain, active low; host pull-up.
+    pin PEWAKE_N { number = "54"; domains = "digital"; directions = "passive"; drive_modes = "open_drain"; voltage_max = 3.6V; connection = optional; }
+    // REFCLKp: 100 MHz PCIe reference clock from the host.
+    pin REFCLKP { number = "55"; domains = "clock"; directions = "passive"; traits = "differential_positive"; }
+    // N/C (MFG_DATA, manufacturing use; unverified).
+    pin NC_56 { number = "56"; domains = "digital"; directions = "passive"; connection = optional; }
+    pin GND_57 { number = "57"; domains = "ground"; directions = "passive"; }
+    // N/C (MFG_CLOCK, manufacturing use; unverified).
+    pin NC_58 { number = "58"; domains = "digital"; directions = "passive"; connection = optional; }
+    pin NC_67 { number = "67"; domains = "digital"; directions = "passive"; connection = optional; }
+    // SUSCLK: Host to card, 32.768 kHz suspend clock; optional.
+    pin SUSCLK { number = "68"; domains = "clock,digital"; directions = "passive"; voltage_max = 3.6V; connection = optional; }
+    // PEDET (NC-PCIe / GND-SATA): Card type detect: open on a PCIe card, grounded on a SATA card.
+    pin PEDET { number = "69"; domains = "digital"; directions = "passive"; voltage_max = 3.6V; connection = optional; }
+    pin P3V3_70 { number = "70"; domains = "power"; directions = "passive"; voltage_max = 3.6V; }
+    pin GND_71 { number = "71"; domains = "ground"; directions = "passive"; }
+    pin P3V3_72 { number = "72"; domains = "power"; directions = "passive"; voltage_max = 3.6V; }
+    pin GND_73 { number = "73"; domains = "ground"; directions = "passive"; }
+    pin P3V3_74 { number = "74"; domains = "power"; directions = "passive"; voltage_max = 3.6V; }
+    pin GND_75 { number = "75"; domains = "ground"; directions = "passive"; }
+    // Two SMT solder pegs (hold-downs), both MP; mechanical, normally grounded.
+    pin MP { number = "MP"; domains = "ground"; directions = "passive"; connection = optional; }
+}

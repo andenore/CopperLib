@@ -1,0 +1,27 @@
+// Analog Devices AD5621BKSZ: 12-bit nanoDAC, SPI, 6-lead SC70 (KS-6), B grade (+/-1 LSB INL).
+// Orderable as AD5621BKSZ-REEL7 or AD5621BKSZ-500RL7 (ordering guide, KS-6).
+// AD5601/AD5611/AD5621 data sheet Rev. I: Table 2 specifications, Table 4 absolute
+// maximum ratings, Figure 3 SC70 pinout, Table 5 pin functions, Figure 54 KS-6 outline.
+// The reference is the supply: VOUT = VDD * D / 4096, rail to rail, 0 V at power-on.
+part AD5621BKSZ {
+    category = "analog.dac";
+    manufacturer = "Analog Devices";
+    footprint = "Package_TO_SOT_SMD:SOT-363_SC-70-6";
+    // Figure 54: 1.10 mm maximum seated height.
+    height = 1.1 mm;
+    source_document = "AD5601/AD5611/AD5621 2.7 V to 5.5 V, <100 uA, 8-/10-/12-Bit nanoDAC, SPI Interface in LFCSP and SC70";
+    source_revision = "Rev. I";
+    source_url = "https://www.analog.com/media/en/technical-documentation/data-sheets/AD5601_5611_5621.pdf";
+    source_location = "Rev. I p3-4 Table 2; p5 Table 4; p6 Figure 3 and Table 5; p14-16 serial interface and power-down; p20 Figure 54 KS-6; p21 ordering guide";
+    source_checksum = "sha256:05bad4273b7f5318d1066ceff1e616c95ea982af6834a5f805c5d0653875d021";
+    // Active-low frame sync; 16-bit frame, data clocked on SCLK falling edges (30 MHz max).
+    // VINH 1.4 V min / VINL 0.6 V max at VDD = 2.7 V to 3.6 V (Table 2).
+    pin SYNC_N { number = "1"; domains = "digital"; directions = "input"; io_supply = VDD; absolute_max = "VDD+0.3V"; }
+    pin SCLK { number = "2"; domains = "digital,clock"; directions = "input"; io_supply = VDD; absolute_max = "VDD+0.3V"; }
+    pin SDIN { number = "3"; domains = "digital"; directions = "input"; io_supply = VDD; absolute_max = "VDD+0.3V"; }
+    // Supply and DAC reference: 2.7 V to 5.5 V; absolute maximum 7.0 V.
+    pin VDD { number = "4"; domains = "power"; directions = "input"; voltage_min = 2.7V; voltage_max = 5.5V; absolute_max = 7V; }
+    pin GND { number = "5"; domains = "ground"; directions = "input"; }
+    // Buffered output, 0 V to VDD; stable with 470 pF (no load) / 1000 pF (2 kohm load).
+    pin VOUT { number = "6"; domains = "analog"; directions = "output"; }
+}

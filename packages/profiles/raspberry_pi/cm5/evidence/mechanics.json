@@ -1,0 +1,172 @@
+{
+  "datum": "carrier top view; official CM5IO revision 2 combined footprint coordinates + (13.5,61.5) mm; identical datum to the CM4 profile",
+  "datasheet": {
+    "url": "https://datasheets.raspberrypi.com/cm5/cm5-datasheet.pdf",
+    "sha256": "47f4eada50a7e0cf4807ecb60a02774b9c151739e2d2b4df1c5315ac7ff21f92",
+    "location": "Figure 4 and section 4.1, printed pages 16-17 (PDF pages 17-18); Table 13 printed page 31; appendix B printed page 35",
+    "figure_note": "Figure 4 is a 622 x 503 pixel raster marked approximate; dimensions were read from its printed labels, not measured from pixels"
+  },
+  "reference": {
+    "url": "https://pip-assets.raspberrypi.com/categories/1098-design-files/documents/RP-008099-DD-1-CM5%20IO%20Board,%20revision%202,%20KiCAD%20files..zip",
+    "sha256": "48b14a6757b0edc0ac110331445f35a4212b5ce432bdcec6605c99431b59496b",
+    "member": "CM5IO.pretty/Raspberry-Pi-5-Compute-Module.kicad_mod",
+    "member_sha256": "70bd19374c5861502cbc9d0fbb22de7dc719d676a69b33d224be1bb88c10afe1"
+  },
+  "module_envelope_mm": [
+    10,
+    10,
+    50,
+    65
+  ],
+  "mounting_holes_mm": [
+    [
+      13.5,
+      13.5
+    ],
+    [
+      46.5,
+      13.5
+    ],
+    [
+      13.5,
+      61.5
+    ],
+    [
+      46.5,
+      61.5
+    ]
+  ],
+  "hole_diameter_mm": 2.7,
+  "head_clearance_radius_mm": 3,
+  "head_clearance_note": "carrier design choice carried over from the CM4 profile, not a Raspberry Pi specified screw-head dimension",
+  "socket_rotation_degrees": 270,
+  "socket_1_pad_1_mm": [
+    11.46,
+    30.2
+  ],
+  "socket_2_pad_1_mm": [
+    45.46,
+    30.2
+  ],
+  "socket_row_pitch_mm": 0.4,
+  "socket_pad_column_spacing_mm": 3.08,
+  "socket_center_spacing_mm": 34.0,
+  "socket_centerline_from_long_edge_mm": 3.0,
+  "socket_center_from_antenna_end_hole_mm": 21.5,
+  "cm4_profile_difference": "CM4IO v5 places the socket centres 33.92 mm apart (pad 1 at x=11.5 and 45.42); CM5 Fig. 4 and CM5IO revision 2 place them 34.0 mm apart, 0.04 mm further out on each side",
+  "mating_height_mm": 1.5,
+  "free_component_height_below_module_mm": 0,
+  "verification": {
+    "datasheet_figure_4": [
+      "55 x 40 mm outline",
+      "four M2.5 holes inset 3.5 mm",
+      "socket centrelines 3 mm from the long edges",
+      "socket centre 21.5 mm from the antenna-end hole row",
+      "pin 1/2 and 101/102 at the end away from the antenna, odd pins 1..99 on the outer row, odd pins 101..199 on the inner row",
+      "wireless cutout and U.FL position"
+    ],
+    "datasheet_table_13": "mounting holes MH1..MH4 at (3.5,3.5), (51.5,3.5), (3.5,36.5), (51.5,36.5) mm: 48 x 33 mm spacing",
+    "cm5io_revision_2_footprint": [
+      "four 2.7 mm NPTH holes on 33 x 48 mm",
+      "all 200 land centres equal the library footprint placed at the two pad-1 poses (0 mismatches)",
+      "0.2 x 0.7 mm lands, 0.4 mm pitch, 3.08 mm column spacing"
+    ],
+    "carried_over_from_cm4_profile": [
+      "five body keepout rectangles, re-centred on the CM5 socket centrelines",
+      "3 mm screw-head clearance radius",
+      "the KiCad land pattern file, byte-identical to the CM4 package copy and still named after the Hirose DF40C-100DS"
+    ],
+    "amphenol_drawing_land_pattern": "recommended layout on sheet 1: 0.20 +/-0.02 mm lands on 0.40 mm pitch, 19.60 mm first-to-last span, 2.38 +0/-0.05 mm between inner land ends and 3.78 +0.05/-0 mm over outer land ends, so 0.70 mm lands on 3.08 mm row centres; equal at nominal to the footprint file (0.2 x 0.7 mm, 3.08 mm, 19.6 mm). Courtyard, fabrication outline and paste in the file were not compared with the Amphenol body (22.60 x 3.38 mm)"
+  },
+  "module": {
+    "pcb_thickness_mm": 1.24,
+    "pcb_thickness_tolerance": "10 %",
+    "soc_height_mm": 2.2,
+    "soc_height_tolerance_mm": 0.15,
+    "bare_module_depth_mm": 4.6,
+    "features_list_depth_mm": 4.7,
+    "mounted_height_mm": {
+      "1.5 mm stacking": 4.94,
+      "4.0 mm stacking": 7.44
+    },
+    "soc_centre_mm": [
+      33.025,
+      33.0125
+    ],
+    "ufl_centre_mm": [
+      19.0,
+      62.433
+    ],
+    "operating_temperature_C": [
+      -20,
+      85
+    ],
+    "wireless_best_temperature_C": [
+      -20,
+      75
+    ],
+    "soc_throttle_temperature_C": 85,
+    "heatsink": "no heatsink dimensions or mounting are given in the datasheet; it states only that CM5 has less passive heat sinking than Raspberry Pi 5"
+  },
+  "antenna": {
+    "minimum_ground_cutout_mm": [
+      6.5,
+      11
+    ],
+    "preferred_ground_cutout_mm": [
+      8,
+      15
+    ],
+    "minimum_cutout_projection_mm": [
+      20.5,
+      58.5,
+      31.5,
+      65
+    ],
+    "clearance_around_antenna_mm": 10,
+    "rules": [
+      "no metal or ground plane directly beneath the antenna",
+      "antenna should face the edge of a plastic enclosure",
+      "external antenna through U.FL recommended where the clearances cannot be met"
+    ]
+  },
+  "datasheet_stacking_variants": {
+    "source": "CM5 datasheet section 4.1.1",
+    "1.5 mm": {
+      "mpn": "Amphenol 10164227-1001A1RLF",
+      "clearance_under_module_mm": 0,
+      "mounted_height_mm": 4.94
+    },
+    "4.0 mm": {
+      "mpn": "Amphenol 10164227-1004A1RLF",
+      "clearance_under_module_mm": 2.5,
+      "mounted_height_mm": 7.44
+    },
+    "selected": "1.5 mm; the profile keepouts and zero free height assume it",
+    "datasheet_statement": "appendix B.1.2: the connectors changed brand and were tested to higher currents to support CM5"
+  },
+  "manufacturer": {
+    "name": "Amphenol (Amphenol FCi title block, BergStak 0.4 mm BTB receptacle)",
+    "mpn": "10164227-1001A1RLF",
+    "url": "https://www.amphenol-cs.com/product/101642271001a1rlf.html",
+    "drawing": "product customer drawing 10164227, revision C (ECN ELX-N-51266, 2023-11-15), PDS rev C released, sheet 1 of 6",
+    "drawing_url": "https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/10164227.pdf",
+    "drawing_sha256": "0edf3ab9304f0f7ada1f79187e60ea6c6f593dd8ed81827d6e96e9b827e68b02",
+    "retrieved": "2026-12-03",
+    "drawing_note": "the drawing text is outlined vectors; values were read from rendered sheets 1 and 4",
+    "contacts": 100,
+    "receptacle_height_mm": 1.45,
+    "mated_height_mm": 1.5,
+    "mated_height_tolerance_mm": 0.15,
+    "mating_plug_height_mm": 1.15,
+    "body_length_mm": 22.6,
+    "body_width_mm": 3.38,
+    "maximum_current_per_contact_A": 0.3,
+    "current_rating_text": "note 1: 0.3 A on all contacts simultaneously",
+    "voltage_rating": "30 V AC",
+    "contact_resistance_mohm_max": 90,
+    "product_specification": "GS-12-1404, named by the drawing, not retrieved",
+    "stacking_4_0_mm_variant": "10164227-1004A1RLF on sheet 4: receptacle height 3.9 mm, mated 4.00 mm reference, same land pattern and 0.3 A rating",
+    "current_note": "six 5 V contacts at 0.3 A give 1.8 A, below the 2.5 A supply design figure of CM5 datasheet appendix B.3 and the 5 A USB-PD case; the drawing does not show the higher tested current the CM5 datasheet mentions, so the six-contact 5 V current is not covered by the published connector rating"
+  }
+}

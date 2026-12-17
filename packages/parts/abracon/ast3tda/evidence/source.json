@@ -1,0 +1,112 @@
+{
+  "part": "AST3TDA-0000-T5",
+  "source_url": "https://abracon.com/datasheets/AST3TDA-0000.pdf",
+  "source_revision": "Revised 03-14-22",
+  "pages": 7,
+  "local_source_sha256": "f35a8199a339bb4f2e5a14ba24366aaeeb379c1d1509727ae8db18b6df8686ab",
+  "locator": "p1 maximum ratings and electrical specifications; p2 electrical continued and phase noise plot; p3 part identification; p4 mechanical dimensions, solder pad layout, pin functions",
+  "package": {
+    "body_mm": [
+      7.0,
+      5.0
+    ],
+    "height_mm": 2.2,
+    "tolerance_mm": 0.2,
+    "pads": "four 1.5 x 1.2 mm lands on 5.08 x 4.2 mm centres (p4 solder pad layout)",
+    "unlanded_terminals": "D1-D4 no connect; no land in the recommended layout",
+    "pin_order_top_view": "1 lower left, 2 lower right, 3 upper right, 4 upper left (mirror of the p4 bottom view)",
+    "footprint": "footprints/Abracon_AST3TDA_7.0x5.0mm.kicad_mod",
+    "kicad_match": "none: kicad-footprints 7ebfa6b 7.0x5.0 mm 4-pin oscillator lands use 1.4-2.0 mm wide, 1.8-2.0 mm tall pads, not 1.5 x 1.2 mm"
+  },
+  "electrical": {
+    "frequency_mhz": 38.4,
+    "output": "HCMOS",
+    "stability_ppm": 0.28,
+    "temperature_c": [
+      -40,
+      85
+    ],
+    "vdd_v": [
+      3.13,
+      3.3,
+      3.45
+    ],
+    "vdd_abs_max_v": 6.0,
+    "icc_ma_max": 15,
+    "startup_s_as_printed": [
+      2,
+      3
+    ],
+    "vc_v": [
+      0,
+      3.3
+    ],
+    "vc_centre_v": 1.65,
+    "vc_abs_max_v": 3.3,
+    "apr_ppm": 5,
+    "tuning_slope": "positive",
+    "linearity_pct_max": 10,
+    "vc_port_impedance_kohm_min": 10,
+    "modulation_bandwidth_khz": 6,
+    "voh_v_min": 2.97,
+    "vol_v_max": 0.4,
+    "load_pf": 10,
+    "duty_pct": [
+      45,
+      55
+    ],
+    "rise_fall_ns_max": 10,
+    "phase_jitter_fs": [
+      70,
+      100
+    ],
+    "aging_ppm": {
+      "first_year": 1,
+      "10_years": 3
+    },
+    "vdd_stability_ppb": 100
+  },
+  "selection": {
+    "replaces": "SiTime SiT5000 38.4 MHz LVCMOS VCTCXO used on bladeRF 2.0 micro",
+    "sit5000_status": "Not Recommended for New Designs on sitime.com/products/.../sit5000 (cache/sdr-clock/sit5000.html, 2026-12-03)",
+    "sit5000_pdf_sha256": "1c30fc3d4354172a45f7067d006be4bdb82f7e6c65d80f308359e1362ff878c7",
+    "stock_observed_2026_12_03": {
+      "mouser_eu": "AST3TDA-0000-T5: 483 in stock, 12 week factory lead time, 1+ at EUR 44.76",
+      "digikey": "not checked: site served a bot challenge",
+      "farnell_uk": "no AST3TDA listing; only IQD LFTVXO075674 and Abracon ASVTX-12 (1 ppm) VCTCXOs at 38.4 MHz"
+    },
+    "alternates_considered": {
+      "AVTX-14-E-38.400MHZ-F05-T": "Abracon 1.6 x 1.2 mm clipped-sine VCTCXO, +/-0.5 ppm, 3.3 V, Vcon 0.4-2.4 V, >= +/-15 ppm pull; 281 in stock at Mouser EU; rejected: Si5330x data sheet specifies no clipped-sine input and 0.8 V p-p misses its LVCMOS VIH/VIL; sha256 1ebadbe17903a29f339e87771ced32ba4993ca1ee6a4211adb96c75ab8c994e3",
+      "SiT5156AI-FK-33VT-38.400000 family": "SiTime 5.0 x 3.2 mm Elite VCTCXO, LVCMOS or clipped sine, +/-0.5 ppm, +/-6.25 ppm pull, Vc 10-90 % VDD; orderable at Mouser EU only as non-stocked 250-piece reels, 10 week lead; SiT5156 sha256 d2766db1be663dfb6ba4a17a96710460d8a1ebde298b7c95b146d652ff6aea2c",
+      "TG2520SMN 38.4000M-MCGNNM3": "Epson part listed as VCTCXO at Mouser but the MCGNNM suffix is the no-Vc TCXO (data sheet ordering table); rejected; sha256 5d84ec22ffecb22393646dee45ba27b75451d30a803d5b9fd14cac7beaf790f6",
+      "AST3TDA generic data sheet": "lists 38.88 MHz but not 38.4 MHz as standard; the -0000 custom data sheet fixes 38.4 MHz; sha256 5f6409c2046dc36a58c33491abc429dc897b8ca1d503897778c80c333382fad4"
+    }
+  },
+  "qualification": "Pin and package transcription only; land pattern authored from p4, needs assembly review.",
+  "pins": [
+    [
+      1,
+      "VC",
+      "analog",
+      "input"
+    ],
+    [
+      2,
+      "GND",
+      "ground",
+      "input"
+    ],
+    [
+      3,
+      "OUT",
+      "clock",
+      "output"
+    ],
+    [
+      4,
+      "VDD",
+      "power",
+      "input"
+    ]
+  ]
+}

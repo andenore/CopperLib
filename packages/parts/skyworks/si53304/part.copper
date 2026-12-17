@@ -1,0 +1,64 @@
+// Skyworks (ex Silicon Labs) Si53304-B-GM: 6-output universal buffer with glitchless 2:1 input
+// mux and individual output enables, 32-QFN 5 x 5 mm, 0.5 mm pitch, ground pad.
+// Si53304-B-GM is the tray OPN; add "R" (Si53304-B-GMR) for tape and reel (Table 1.2 note 1).
+// Si5330x data sheet Rev. 1.0 (November 5, 2021): Table 1.2 ordering, sections 2.1-2.7 and 2.10-2.12,
+// Table 2.4 output formats, Tables 3.1-3.3 and 3.14, section 5.4 Table 5.4 pins,
+// Table 6.2 package, Table 7.2 land pattern.
+// Bank A = Q0..Q2 on VDDOA, Bank B = Q3..Q5 on VDDOB. Control inputs are in the VDD domain.
+part SI53304_B_GM {
+    category = "clock.buffer";
+    manufacturer = "Skyworks Solutions";
+    // Exact MPN = "Si53304-B-GM";
+    footprint = "footprints/Skyworks_32-QFN_5x5mm_P0.5mm_EP2.25mm.kicad_mod";
+    // Table 6.2: A = 0.85 mm nominal (1.00 mm maximum).
+    height = 0.85 mm;
+    source_document = "Si5330x Data Sheet";
+    source_revision = "Rev. 1.0, November 5, 2021";
+    source_url = "https://www.skyworksinc.com/-/media/Skyworks/SL/documents/public/data-sheets/si5330x-datasheet.pdf";
+    source_location = "Rev. 1.0 p2 Tables 1.1-1.2; p5-9 sections 2.1-2.4 and Table 2.4; p10 sections 2.5-2.7; p11 section 2.10; p12-14 section 2.11-2.12; p20-21 Tables 3.1-3.3; p28 Table 3.14; p45-47 Table 5.4; p60 Table 6.2; p63 Table 7.2";
+    source_checksum = "sha256:6f53e1ff88331de154c4002914bc4b1243682b2186494dac23b9fc8d40bb5f09";
+    // OEx: high enables Qx; internal pull-up, so an open pin enables the output (section 2.7).
+    pin OE0 { number = "1"; domains = "digital"; directions = "input"; io_supply = VDD; connection = optional; }
+    // SFOUTA[1:0]: three-level Bank A format strap; internally biased to VDD/2, may float (Table 2.4).
+    pin SFOUTA1 { number = "2"; domains = "digital"; directions = "input"; io_supply = VDD; connection = optional; }
+    pin SFOUTA0 { number = "3"; domains = "digital"; directions = "input"; io_supply = VDD; connection = optional; }
+    // Unused outputs should be left unconnected (section 2.11).
+    pin Q0b { number = "4"; domains = "clock"; directions = "output"; connection = optional; }
+    pin Q0 { number = "5"; domains = "clock"; directions = "output"; connection = optional; }
+    pin GND { number = "6"; domains = "ground"; directions = "input"; }
+    // Core supply 1.71 V to 3.63 V per Table 3.1 (LVCMOS clock input needs VDD 2.5 V or 3.3 V);
+    // absolute maximum 3.8 V. Bypass with 1.0 uF close to the pin.
+    pin VDD { number = "7"; domains = "power"; directions = "input"; voltage_min = 1.71V; voltage_max = 3.63V; absolute_max = 3.8V; }
+    // High selects CLK1, low selects CLK0; internal pull-down (section 2.5).
+    pin CLK_SEL { number = "8"; domains = "digital"; directions = "input"; io_supply = VDD; connection = optional; }
+    pin OE1 { number = "9"; domains = "digital"; directions = "input"; io_supply = VDD; connection = optional; }
+    // Unconnected inputs are held at a defined differential low by internal bias (section 2.2).
+    pin CLK0 { number = "10"; domains = "clock"; directions = "input"; connection = optional; }
+    // With a single-ended clock on CLK0, bias CLK0b at VDD/2 (Table 5.4; Figures 2.2, 2.3, 2.6).
+    pin CLK0b { number = "11"; domains = "clock"; directions = "input"; connection = optional; }
+    pin OE2 { number = "12"; domains = "digital"; directions = "input"; io_supply = VDD; connection = optional; }
+    pin OE3 { number = "13"; domains = "digital"; directions = "input"; io_supply = VDD; connection = optional; }
+    pin CLK1 { number = "14"; domains = "clock"; directions = "input"; connection = optional; }
+    pin CLK1b { number = "15"; domains = "clock"; directions = "input"; connection = optional; }
+    pin OE4 { number = "16"; domains = "digital"; directions = "input"; io_supply = VDD; connection = optional; }
+    // VDD/2 bias source for a single-ended input's complement pin; leave floating with differential inputs (section 2.3).
+    pin VREF { number = "17"; domains = "analog"; directions = "output"; connection = optional; }
+    // Bank output supplies 1.71 V to 3.63 V (format-dependent, Table 3.1); bypass each with 1.0 uF.
+    pin VDDOA { number = "18"; domains = "power"; directions = "input"; voltage_min = 1.71V; voltage_max = 3.63V; absolute_max = 3.8V; }
+    pin VDDOB { number = "19"; domains = "power"; directions = "input"; voltage_min = 1.71V; voltage_max = 3.63V; absolute_max = 3.8V; }
+    pin Q5b { number = "20"; domains = "clock"; directions = "output"; connection = optional; }
+    pin Q5 { number = "21"; domains = "clock"; directions = "output"; connection = optional; }
+    pin SFOUTB0 { number = "22"; domains = "digital"; directions = "input"; io_supply = VDD; connection = optional; }
+    pin SFOUTB1 { number = "23"; domains = "digital"; directions = "input"; io_supply = VDD; connection = optional; }
+    pin OE5 { number = "24"; domains = "digital"; directions = "input"; io_supply = VDD; connection = optional; }
+    pin Q4b { number = "25"; domains = "clock"; directions = "output"; connection = optional; }
+    pin Q4 { number = "26"; domains = "clock"; directions = "output"; connection = optional; }
+    pin Q3b { number = "27"; domains = "clock"; directions = "output"; connection = optional; }
+    pin Q3 { number = "28"; domains = "clock"; directions = "output"; connection = optional; }
+    pin Q2b { number = "29"; domains = "clock"; directions = "output"; connection = optional; }
+    pin Q2 { number = "30"; domains = "clock"; directions = "output"; connection = optional; }
+    pin Q1b { number = "31"; domains = "clock"; directions = "output"; connection = optional; }
+    pin Q1 { number = "32"; domains = "clock"; directions = "output"; connection = optional; }
+    // GND pad: power-supply ground and thermal relief; solder it.
+    pin GND_PAD { number = "33"; domains = "ground"; directions = "input"; }
+}

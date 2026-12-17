@@ -1,0 +1,68 @@
+{
+  "part": "ADP1755ACPZ-R7",
+  "source_url": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADP1754_1755.pdf",
+  "source_revision": "Rev. G (4/14)",
+  "source_sha256": "12d9ac82a222ba0553fe4075f7e5df0b0fcc5a0a47d2f1d7d05f210a3b9aae37",
+  "source_bytes": 1395599,
+  "source_note": "analog.com refuses curl; the PDF was fetched and hashed inside a browser page on analog.com and read there. It is not saved under cache/sdr-power/.",
+  "lifecycle": "analog.com ADP1755 product page: PRODUCTION (checked 2026-12-03)",
+  "pins": [
+    [1, "VIN_1", "power", "input"],
+    [2, "VIN_2", "power", "input"],
+    [3, "VIN_3", "power", "input"],
+    [4, "EN", "digital", "input"],
+    [5, "PG", "digital", "output open drain"],
+    [6, "GND", "ground", "input"],
+    [7, "SS", "analog", "passive"],
+    [8, "NC", "analog", "no internal connection"],
+    [9, "ADJ", "analog", "input"],
+    [10, "VOUT_10", "power", "output"],
+    [11, "VOUT_11", "power", "output"],
+    [12, "VOUT_12", "power", "output"],
+    [13, "VOUT_13", "power", "output"],
+    [14, "VOUT_14", "power", "output"],
+    [15, "VIN_15", "power", "input"],
+    [16, "VIN_16", "power", "input"],
+    [17, "EPAD", "ground", "exposed pad, internally GND"]
+  ],
+  "absolute_maximum": {
+    "VIN_v": [-0.3, 4.0],
+    "VOUT_EN_SS_ADJ_v": "-0.3 to VIN",
+    "PG_v": [-0.3, 4.0],
+    "junction_c": [-40, 150]
+  },
+  "operating": {
+    "VIN_v": [1.6, 3.6],
+    "VOUT_v": [0.75, 3.3],
+    "IOUT_a": 1.2,
+    "junction_c": [-40, 125],
+    "VADJ_v": [0.495, 0.5, 0.505],
+    "ADJ_bias_na_max": 150,
+    "R2_kohm_max": 60,
+    "dropout_mv_at_1a2": {"typ": 105, "max": 200, "condition": "VOUT >= 1.8 V"},
+    "current_limit_a": [1.5, 2, 5],
+    "uvlo_v": {"rising": 1.58, "falling": 1.25},
+    "en_v": {"vih_min": 1.2, "vil_max": 0.4},
+    "pg_threshold_pct": {"falling": -10, "rising": -6.5},
+    "soft_start": "tSS = 0.5 V x CSS / 0.9 uA (ISS 0.6/0.9/1.2 uA); 5.2 ms with 10 nF; 200 us internal with SS open",
+    "noise_uvrms_10hz_100khz": {"0.75V": 23, "2.5V": 65},
+    "psrr_db": {"0.75V": {"1kHz": 65, "10kHz": 65, "100kHz": 54}, "2.5V": {"1kHz": 56, "10kHz": 56, "100kHz": 51}},
+    "min_load_ua": 500,
+    "theta_ja_c_per_w": 42,
+    "thermal_shutdown_c": {"trip": 150, "hysteresis": 15}
+  },
+  "capacitors": "CIN and COUT at least 3.3 uF effective over bias and temperature (4.7 uF recommended), ESR 0.001 to 0.1 ohm (Table 2), X5R or X7R only",
+  "package": {
+    "outline": "CP-16-23, JEDEC MO-220-WGGC",
+    "body_mm": [4.0, 4.0],
+    "pitch_mm": 0.65,
+    "exposed_pad_mm": {"nom": 2.10, "min": 1.95, "max": 2.25},
+    "lead_width_mm": [0.25, 0.35],
+    "lead_length_mm": [0.5, 0.7],
+    "height_mm": [0.70, 0.80]
+  },
+  "footprint": "KiCad Package_CSP:LFCSP-16-1EP_4x4mm_P0.65mm_EP2.1x2.1mm at kicad-footprints 7ebfa6b23cc292a56f751b7b5f4a0e12eeef69dd: 16 x 1.105 x 0.35 mm pads, 2.1 mm EP (pad 17) with four paste-only windows. The data sheet gives no land pattern; KiCad's descr cites another ADI CP-16 data sheet (ADG633) with the same EP size.",
+  "unverified": [
+    "PSRR at 1 MHz appears only in the graphs (Figures 20 to 23), not in a table"
+  ]
+}

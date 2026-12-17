@@ -1,0 +1,32 @@
+// JST BM04B-SRSS-TB(LF)(SN): SH series 1.0 mm pitch, 4-circuit, top-entry
+// (vertical) SMT header. Tin-plated copper-alloy contacts and reinforcements,
+// PA housing. Mates with the SHR-04V-S housing.
+// JST eSH catalogue: page 1 specifications, page 3 header drawing and table
+// (A = 3.0 mm pin span, B = 6.0 mm body, 4.25 mm height).
+// Used as the Raspberry Pi CM5 fan header. The CM5IO carrier fits the same
+// header as J14 with the pinout 1 = +5 V, 2 = PWM, 3 = GND, 4 = TACHO. That
+// pinout is the carrier's assignment, not a header fact, so the pins here are
+// circuit numbers only.
+part JST_BM04B_SRSS_TB {
+    category = "connector.wire_to_board";
+    manufacturer = "JST";
+    // KiCad's footprint cites the eSH catalogue: contacts at 1.0 mm pitch with
+    // 0.6 x 1.55 mm lands, plus two 1.2 x 1.8 mm reinforcement lands (MP).
+    footprint = "Connector_JST:JST_SH_BM04B-SRSS-TB_1x04-1MP_P1.00mm_Vertical";
+    height = 4.25 mm;
+    source_document = "JST SH connector catalogue (1.0 mm pitch, disconnectable crimp style), eSH.pdf";
+    source_revision = "undated web catalogue";
+    source_url = "https://www.jst-mfg.com/product/pdf/eng/eSH.pdf";
+    source_location = "p1 specifications; p3 top-entry header drawing and BM04B-SRSS-TB row";
+    source_checksum = "sha256:ea3071ca5ee5a6069eba534fa39a10f34c9fb742ee42135a69ab4156bfa0f5de";
+
+    // SH rating: 1 A AC/DC (AWG #28), 50 V AC/DC.
+    pin P1 { number = "1"; domains = "analog,digital,power,ground"; directions = "passive"; voltage_max = 50V; }
+    pin P2 { number = "2"; domains = "analog,digital,power,ground"; directions = "passive"; voltage_max = 50V; }
+    pin P3 { number = "3"; domains = "analog,digital,power,ground"; directions = "passive"; voltage_max = 50V; }
+    pin P4 { number = "4"; domains = "analog,digital,power,ground"; directions = "passive"; voltage_max = 50V; }
+    // Two tin-plated reinforcement (solder-tab) lands, both numbered MP.
+    // These are for mechanical retention only. If MP is put on a net, connect
+    // both lands.
+    pin MP { number = "MP"; domains = "ground"; directions = "passive"; connection = optional; }
+}

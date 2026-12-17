@@ -1,0 +1,192 @@
+{
+ "AD9364BBCZ": {
+  "mpn": "AD9364BBCZ",
+  "package": "BC-144-7 (144-ball CSP_BGA, JEDEC MO-275-EEAB-1)",
+  "sources": [
+   {
+    "id": "datasheet",
+    "title": "AD9364 RF Agile Transceiver data sheet",
+    "revision": "Rev. C (7/14), D11846-0-7/14(C)",
+    "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/AD9364.pdf",
+    "cache": "cache/ad9364/src/AD9364.pdf",
+    "sha256": "f4bfe46c00beb62c141c98f395e933d1f49412ad203d0a94e66bc9186dda571b",
+    "bytes": 592227,
+    "retrieved": "2026-12-03"
+   },
+   {
+    "id": "ug570",
+    "title": "AD9361 Reference Manual UG-570 (sibling device, same package and supply balls; not the AD9364 manual)",
+    "revision": "Rev. A",
+    "url": "https://www.analog.com/media/en/technical-documentation/user-guides/AD9361_Reference_Manual_UG-570.pdf",
+    "cache": "cache/ad9364/src/AD9361_Reference_Manual_UG-570.pdf",
+    "sha256": "51770371c48a7320f7ce540ed554b1f276e85e6e099a76c1e74e3929101e92dc",
+    "bytes": 2130294,
+    "retrieved": "2026-12-03"
+   }
+  ],
+  "not_obtained": [
+   {
+    "id": "ug673",
+    "title": "AD9364 Reference Manual UG-673",
+    "reason": "No public PDF on analog.com (six URL spellings under /media/en/technical-documentation/user-guides/ return 404). The AD9364 product page links only to the design-file request form https://form.analog.com/Form_Pages/Catalina/CatalinaDesign.aspx?prodid=AD9364, which needs the requester's details. No third-party mirror was used. Re-checked 2026-12-03: AD9364_Reference_Manual_UG-673.pdf, ad9364-reference-manual-ug-673.pdf and UG-673.pdf under /media/en/technical-documentation/user-guides/ return 404 with a browser User-Agent over HTTP/1.1; the product page did not answer."
+   },
+   {
+    "id": "fmcomms4",
+    "title": "AD-FMCOMMS4-EBZ design support package (AD9364 evaluation board layout)",
+    "reason": "https://www.analog.com/media/en/reference-design-documentation/design-integration-files/ad-fmcomms4-ebz-designsupport.zip did not answer within 400 s; the land diameter is therefore not measured from an ADI AD9364 layout."
+   },
+   {
+    "id": "bc-144-7",
+    "title": "Separate BC-144-7 package outline PDF",
+    "reason": "Two guessed /media/en/package-pcb-resources/package/ paths return 404 and the product page did not answer; the data sheet's Figure 76 is the BC-144-7 outline drawing (rev. 11-18-2011-A) and is used instead."
+   }
+  ],
+  "package_facts": {
+   "locator": "datasheet p31 Figure 76",
+   "body_mm": {
+    "min": 9.9,
+    "nom": 10.0,
+    "max": 10.1
+   },
+   "ball_matrix_mm": 8.8,
+   "pitch_mm": 0.8,
+   "edge_to_ball_centre_mm_ref": 0.6,
+   "ball_diameter_mm": {
+    "min": 0.4,
+    "nom": 0.45,
+    "max": 0.5
+   },
+   "height_max_mm": 1.7,
+   "body_thickness_min_mm": 1.0,
+   "standoff_min_mm": 0.32,
+   "coplanarity_mm": 0.12,
+   "rows": "A B C D E F G H J K L M",
+   "columns": "1..12",
+   "a1": "top left in top view (Figure 2)",
+   "exposed_pad": "none",
+   "drawing_revision": "11-18-2011-A",
+   "jedec": "MO-275-EEAB-1"
+  },
+  "footprint": "footprints/ADI_BC-144-7_CSP_BGA-144_10x10mm_P0.8mm.kicad_mod",
+  "footprint_sha256": "1d64fd0280b5f590cba65225eda9e670baa2a527d162011eae533ba8ab58ea4b",
+  "land": {
+   "diameter_mm": 0.3556,
+   "source": "UG-570 Rev. A p119: \"recommended BGA land size is 14 mills\" and Figure 87 (0.8 mm pitch BGA via fan-out, 14 mil BGA land)",
+   "status": "Stated for the AD9361 in the same 10 x 10 mm 0.8 mm 144-ball package; not confirmed from an AD9364 document. Solder-mask opening (SMD or NSMD) and paste aperture are not given: footprint uses the fab defaults.",
+   "kicad_candidates_rejected": [
+    "Package_BGA:LFBGA-144_10x10mm_Layout12x12_P0.8mm",
+    "Package_BGA:UFBGA-144_10x10mm_Layout12x12_P0.8mm"
+   ],
+   "kicad_rejection": "kicad-footprints 7ebfa6b2: same 12 x 12 grid, 0.8 mm pitch, 10 x 10 mm body and A..M (no I) rows, but 0.40 mm lands taken from ST data sheets"
+  },
+  "courtyard": "body + 1.0 mm, as the KiCad BGA footprints of the same outline; not an ADI figure",
+  "counts": {
+   "balls": 144,
+   "ground_balls": 43,
+   "VSSA": 35,
+   "VSSD": 8,
+   "figure2_dc_power_balls": 21,
+   "supply_input_balls": 19,
+   "supply_1p3_balls": 15,
+   "VDDA1P3_RX_TX": 5,
+   "VDDA1P3_RX_RF": 1,
+   "VDDA1P3_RX_LO": 1,
+   "VDDA1P3_RX_VCO_LDO": 1,
+   "VDDA1P3_RX_SYNTH": 1,
+   "VDDA1P3_TX_LO": 1,
+   "VDDA1P3_TX_LO_BUFFER": 1,
+   "VDDA1P3_TX_VCO_LDO": 1,
+   "VDDA1P3_TX_SYNTH": 1,
+   "VDDA1P3_BB": 1,
+   "VDDD1P3_DIG": 1,
+   "VDDA1P1_TX_VCO": 1,
+   "VDDA1P1_RX_VCO": 1,
+   "TX_VCO_LDO_OUT": 1,
+   "RX_VCO_LDO_OUT": 1,
+   "VDD_INTERFACE": 1,
+   "VDD_GPO": 1,
+   "vco_supply_balls": 2,
+   "vco_ldo_output_balls": 2,
+   "no_connect_balls": 2,
+   "signal_balls": 78,
+   "figure2_analog_io_balls": 19,
+   "figure2_digital_io_balls": 59,
+   "table13_types": {
+    "I": 92,
+    "O": 26,
+    "I/O": 24,
+    "NC": 2
+   }
+  },
+  "supply_facts": [
+   {
+    "rail": "1.3 V main (VDDD1P3_DIG and all VDDA1P3_*)",
+    "min_V": 1.267,
+    "typ_V": 1.3,
+    "max_V": 1.33,
+    "abs_max_V": 1.4,
+    "locator": "Table 1 p7; Table 11 p10",
+    "typical_current": "combined 1.3 V: 175..275 mA continuous Rx (TDD), 160..490 mA continuous Tx (TDD), 345..620 mA Rx+Tx (FDD), by band, bandwidth and output power; sleep 180 uA (sum of all inputs)",
+    "current_locator": "Tables 5-10 pp8-9; Table 1 p7"
+   },
+   {
+    "rail": "VDD_INTERFACE",
+    "min_V": 1.14,
+    "max_V": 2.625,
+    "lvds_min_V": 1.71,
+    "abs_max_V": 3.0,
+    "nominal": "1.2 V to 2.5 V CMOS, 1.8 V to 2.5 V LVDS, +-5 %",
+    "locator": "Table 1 p7; Table 13 H12; Table 11 p10",
+    "typical_current": "CMOS DDR Rx+Tx: 2.7..5.2 mA at 1.2 V, 4.1..8.0 mA at 1.8 V, 6.0..11.5 mA at 2.5 V; sleep 45/84/150 uA. No LVDS figure is given.",
+    "current_locator": "Tables 2-4 p7",
+    "note": "Table 1 lists CMOS 1.14..2.625 V and LVDS 1.71..2.625 V as nominal settings and a separate +-5 % tolerance; 1.14 = 0.95 x 1.2, 1.71 = 0.95 x 1.8 and 2.625 = 1.05 x 2.5, so the limits are read as already including it. Table 13 H12: 1.2 V to 2.5 V (1.8 V to 2.5 V in LVDS mode); UG-570 p120: 1.8 V or 2.5 V for LVDS."
+   },
+   {
+    "rail": "VDD_GPO",
+    "nominal_min_V": 1.3,
+    "nominal_max_V": 3.3,
+    "tolerance_pct": 5,
+    "declared_min_V": 1.235,
+    "declared_max_V": 3.465,
+    "abs_max_V": 3.9,
+    "locator": "Table 1 p7 (\"When unused, must be set to 1.3 V\"); Table 13 B8 (\"2.5 V to 3.3 V supply for the auxiliary DAC and general-purpose output pins\"); Table 11 p10",
+    "typical_current": "50 uA no load; each GPO and each AUXDAC can source 10 mA",
+    "current_locator": "Table 1 pp5,7",
+    "note": "Table 13 B8 says 2.5 V to 3.3 V; Table 1 and UG-570 p85/p124 say 1.3 V to 3.3 V. The Table 1 range with its +-5 % is declared. UG-570 p120: VDD_GPO must rise as fast as or faster than the 1.3 V domain."
+   },
+   {
+    "rail": "VDDA1P1_TX_VCO / VDDA1P1_RX_VCO",
+    "voltage": "?",
+    "note": "fed only from TX_VCO_LDO_OUT / RX_VCO_LDO_OUT; the data sheet gives no voltage or current",
+    "locator": "Table 13 A11, B11, G2, G3"
+   }
+  ],
+  "unresolved": [
+   "UG-673 (AD9364 reference manual) not obtained; AD9364-specific layout, supply-sequencing and unused-pin text is cited from the data sheet and from UG-570 (AD9361) only.",
+   "VDD_INTERFACE and VDD_GPO tolerance reading: the declared VDD_INTERFACE limits treat Table 1's 1.14..2.625 V as tolerance-inclusive, the VDD_GPO limits apply +-5 % to the 1.3..3.3 V nominal; Table 13 B8 (2.5..3.3 V) disagrees with Table 1 for VDD_GPO.",
+   "Land diameter 0.3556 mm is the UG-570 (AD9361) recommendation; solder-mask definition and paste aperture are not specified by any obtained source.",
+   "VDDA1P1_TX_VCO / VDDA1P1_RX_VCO voltage and the LDO output current are not specified.",
+   "Per-ball supply currents are not specified; whether the Tx output bias current (UG-570 p69: about 75 mA per side at full power, AD9361) is inside the Tables 5-10 totals is not stated.",
+   "VDD_INTERFACE current in LVDS mode is not specified.",
+   "Internal pull resistors on logic inputs and the reset state of outputs are not documented in the data sheet.",
+   "Absolute maximum voltage of GPO, AUXDAC, AUXADC, RBIAS, XTALP/XTALN and the RF balls is not listed (RF inputs: 2.5 dBm peak; TX_MON: 9 dBm peak).",
+   "Open-pin policy for unused AUXDAC, GPO, CTRL_OUT, CLK_OUT, SPI_DO, CTRL_IN, EN_AGC and unused data-port balls is not stated.",
+   "No KiCad 3D model is named: none was available to compare with Figure 76.",
+   "Power-up sequencing between the 1.3 V and VDD_INTERFACE domains is not stated in the data sheet or UG-570; only VDD_GPO rising no slower than 1.3 V is stated (UG-570, AD9361).",
+   "XTALP/XTALN are typed I in Table 13 and declared passive (crystal pins)."
+  ],
+  "ball_table": "ball-table.json",
+  "reference_clock": {
+   "locator": "datasheet Table 1 p4; UG-570 p15, p120",
+   "crystal_MHz": [
+    19,
+    50
+   ],
+   "external_oscillator_MHz": [
+    10,
+    80
+   ],
+   "external_level": "1.3 V p-p typical, AC-coupled to XTALN (Table 1); UG-570: 1.3 V p-p maximum, clipped sine or CMOS, highest slew rate; XTALN about 10 kOhm || 10 pF; XTALP left unconnected"
+  }
+ }
+}

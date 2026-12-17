@@ -1,0 +1,72 @@
+{
+  "part": "ASVTX-13-D-38.400MHZ-I05-T",
+  "source_url": "https://abracon.com/Oscillators/ASVTX13.pdf",
+  "source_revision": "Revised 01.27.2017",
+  "pages": 4,
+  "local_source_sha256": "3546c4b09e7389b589b5d0915bce633f5342583656953481fbd62eb202945bab",
+  "retrieved": "2026-12-03 with curl from abracon.com; https://abracon.com/datasheets/ASVTX-13.pdf returns 404; Abracon site search for ASVTX-13 links this same PDF",
+  "locator": "p1 standard specifications; p2 tuning range, output, phase noise, options and part identification, Table 1 stability vs temperature; p3 recommended test circuit, mechanical dimensions, recommended land pattern, pin connection and coupling note; p4 reflow profile and tape",
+  "lifecycle": {
+    "data_sheet": "every page carries a red EOL stamp",
+    "abracon_site_2026_12_03": "site search (built-in browser) lists the ASVTX13 data sheet, image, and login-only package drawing and 3D PDF, but 0 part-number results for ASVTX-13 or ASVTX-13-D-38.400MHZ-I05-T; the /parts/ASVTX-13-D-38.400MHZ-I05-T page is 404"
+  },
+  "ordering_code": {
+    "ASVTX-13": "VCTCXO (ASTX-13 is the TCXO without Vcon)",
+    "D": "Vdd 3.3 V +/-5 % (p2 Vdd table)",
+    "38.400MHZ": "frequency in MHz (p2)",
+    "I05": "+/-0.5 ppm over -40 to +85 C (p2 Table 1)",
+    "T": "1000 pieces per reel (p2 packaging; T4 4000 is standard)"
+  },
+  "package": {
+    "body_mm": [2.0, 1.6],
+    "body_tolerance_mm": 0.2,
+    "height_mm_max": 0.8,
+    "land_pattern": "four 0.6 x 0.8 mm (x by y) lands, 1.2 mm gap between columns, 0.4 mm gap between rows; pad centres +/-0.9 x +/-0.6 mm (p3 recommended land pattern)",
+    "pin_order_top_view": "1 lower left (pin-1 dot), 2 lower right, 3 upper right, 4 upper left (p3 top view)",
+    "footprint": "footprints/Abracon_ASVTX-13_2.0x1.6mm.kicad_mod",
+    "kicad_match": "none: KiCad 10.0 Crystal_SMD_2016-4Pin, SeikoEpson_FA128, WE_IQXC-42 and Oscillator_SMD_SiT_PQFN 2.0x1.6 mm use 0.88-0.95 x 0.78-0.85 mm pads at +/-0.64-0.75 x +/-0.49-0.6 mm"
+  },
+  "electrical": {
+    "frequency_mhz": 38.4,
+    "output": "clipped sine",
+    "output_vpp_min": 0.8,
+    "load": "10 kOhm // 10 pF",
+    "harmonics_dbc_max": -5.0,
+    "stability_ppm": 0.5,
+    "stability_temperature_c": [-40, 85],
+    "operating_temperature_c_p1_table": [-30, 75],
+    "tolerance_ppm_25c": 2.0,
+    "tolerance_condition": "+25 C, Vcon = 1.4 V, after 2 reflows",
+    "vdd_stability_ppm": 0.2,
+    "load_stability_ppm": 0.2,
+    "aging_ppm_first_year": 1.0,
+    "vdd_v": [3.135, 3.3, 3.465],
+    "vdd_abs_max_v": null,
+    "icc_ma_max_38m4": 2.0,
+    "startup_ms_max": 3.0,
+    "startup_condition": "90 % Vp-p, +/-0.5 ppm",
+    "vcon_v_at_vdd_3v3": [0.5, 1.5, 2.5],
+    "vcon_abs_max_v": null,
+    "vcon_input_impedance": null,
+    "tuning_slope": "positive",
+    "pull_ppm_at_vcon_min": [-5.5, -9.5],
+    "pull_ppm_at_vcon_max": [5.5, 9.5],
+    "phase_noise_dbc_hz_max": {"10": -80, "100": -105, "1k": -130, "10k": -144, "100k": -144},
+    "bypass": "0.01 uF between pin 2 and pin 4 (p3 note)",
+    "ac_coupling": "0.01 uF in series with pin 3 'for optimal performance' (p3 note and test circuit)"
+  },
+  "unresolved": [
+    "absolute maximum ratings (Vdd, Vcon): no table in the data sheet",
+    "Vcon input impedance and modulation bandwidth",
+    "tuning slope in ppm/V is not stated; the p2 pull over the p1 Vcon range implies about 5.5-9.5 ppm/V",
+    "p1 operating temperature -30 to +75 C versus Table 1 option I -40 to +85 C",
+    "orderability: EOL stamp and no part listing on abracon.com"
+  ],
+  "qualification": "Pin and package transcription only; land pattern authored from p3, needs assembly review. Not production qualified while EOL.",
+  "pins": [
+    [1, "VCON", "analog", "input"],
+    [2, "GND", "ground", "input"],
+    [3, "OUT", "clock", "output"],
+    [4, "VDD", "power", "input"]
+  ]
+}

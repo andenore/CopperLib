@@ -1,0 +1,52 @@
+{
+  "part": "COILCRAFT_0603HP_R33XJRW",
+  "scope": "value row and land-pattern transcription; bias-tee isolation not qualified",
+  "production_publishable": false,
+  "source_url": "https://www.coilcraft.com/getmedia/624a615f-2f4d-4200-95a6-61764a49bbc8/0603hp.pdf",
+  "source_revision": "Documents 537-1 and 537-2, revised 08/08/22",
+  "sha256": "d8bbe394d16c640df3586c9f6f27160b71bd96591862843efacffee85355f0d4",
+  "cache_path": "cache/sdr-rf/0603hp.pdf",
+  "verification": "re-downloaded from coilcraft.com on 2026-12-03; hash identical; land-pattern drawing inspected as a rendered page",
+  "product_page": "https://www.coilcraft.com/en-us/products/rf/ceramic-core-chip-inductors/0603-(1608)/0603hp/",
+  "ordering": "0603HP-R33X{G,H,J}{R,E}{W,...}: G 2 %, H 3 %, J 5 %; R = matte tin over nickel over silver-platinum-glass frit; W = 7 in machine-ready reel",
+  "electrical": {
+    "inductance_nh": 330,
+    "tolerance_pct": [
+      5,
+      3,
+      2
+    ],
+    "l_test_mhz": 150,
+    "srf_ghz_typ": 0.99,
+    "dcr_ohm_max": 3.6,
+    "irms_ma": 260,
+    "irms_definition": "15 C rise from 25 C ambient",
+    "colour_code": "blue",
+    "ambient_c": [
+      -40,
+      125
+    ]
+  },
+  "land_pattern_mm": {
+    "H_land_width": 1.02,
+    "I_land_length": 0.69,
+    "J_gap": 0.71
+  },
+  "package_mm": {
+    "A_length_max": 1.75,
+    "B_width": [
+      0.86,
+      1.09
+    ],
+    "C_height_max": 0.94,
+    "solder_add": 0.152
+  },
+  "rejected": {
+    "0402HP": "series stops at 51 nH (0402HP-51NX); no 330 nH value (Document 0402HP, 2023)"
+  },
+  "rf_note": "SRF 0.99 GHz typ: capacitive above about 1 GHz, so it does not isolate the bias feed over 1-6 GHz by itself",
+  "pins": {
+    "1": "A",
+    "2": "B"
+  }
+}

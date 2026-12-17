@@ -1,0 +1,56 @@
+{
+  "part": "16SVPF560MX",
+  "source_url": "https://industrial.panasonic.com/cdbs/www-data/pdf/AAB8000/AAB8000C177.pdf",
+  "source_revision": "AAB8000C177; characteristics pages dated 28-Jun-19, legal page 10-May-24",
+  "source_sha256": "d9884e348623832afb8cbb12bbe979e4972fe4463f332ccbd3c0d173e2b03861",
+  "source_bytes": 603079,
+  "land_pattern_url": "https://industrial.panasonic.com/cdbs/www-data/pdf/AAB8000/AAB8000COL10.pdf",
+  "land_pattern_revision": "31-Oct-25",
+  "land_pattern_sha256": "cdcf08dd8351b5e568603a781b32938674042151fb58ce77c5347867f4d92b23",
+  "land_pattern_bytes": 258171,
+  "source_note": "industrial.panasonic.com refuses curl and serves these PDFs as downloads. Both were fetched and hashed inside a browser page on industrial.panasonic.com and read there (AES-256 owner-password encryption, empty user password). Neither is saved under cache/sdr-power/.",
+  "model_pages": [
+    "https://industrial.panasonic.com/ww/products/pt/os-con/models/16SVPF560MX",
+    "https://na.industrial.panasonic.com/products/capacitors/polymer-capacitors/lineup/os-con-aluminum-polymer/series/91057/model/91084"
+  ],
+  "ratings": {
+    "capacitance_uf": 560,
+    "tolerance_pct": 20,
+    "rated_voltage_v": 16,
+    "esr_mohm_max": 18,
+    "esr_condition": "100 kHz to 300 kHz, +20 C",
+    "ripple_ma_rms": 3900,
+    "ripple_condition": "100 kHz, +105 C",
+    "leakage_ua_max": 1792,
+    "tan_delta_max": 0.12,
+    "temperature_c": [-55, 105],
+    "endurance": "5000 h at 105 C",
+    "min_packing_qty": 500
+  },
+  "dimensions_E10_mm": {
+    "diameter": "8.0 +/-0.5",
+    "length": "10.0 +/-0.5 (note *1)",
+    "W": "8.3 +/-0.2",
+    "H": "8.3 +/-0.2",
+    "C": "9.0 +/-0.2",
+    "R": [0.8, 1.1],
+    "P_reference": 3.2
+  },
+  "height_conflict": "Panasonic's NA model page lists Height (Max) 10 mm, but the data sheet gives L = 10.0 mm +/-0.5 mm for E10. The part records 10.5 mm.",
+  "land_pattern_E10_mm": {"a_gap": 2.8, "b_overall": 11.1, "c_width": 1.9},
+  "footprint": "Authored footprints/Panasonic_OSCON_E10.kicad_mod: two 4.15 x 1.9 mm pads at x = +/-3.475 (gap 2.8, overall 11.1); pad 1 positive on the chamfered seat-plate side",
+  "selection": {
+    "requested": "470 uF, at least 10 V, polymer aluminium, low ESR, at most 10 mm tall; Panasonic first",
+    "library_before": "packages/parts/panasonic held only aqv252g",
+    "searched": "Panasonic OS-CON series SVPF, SVPC, SVP, SVT, SVPT, SVPE, SVPS, SVPK, SVPG model lists",
+    "candidates": {
+      "16SVPE470M": "470 uF 16 V 10 mOhm, F12 10 x 12.6 mm, 12.7 mm max: too tall",
+      "6SVPS470M": "470 uF 6.3 V: voltage too low",
+      "6SVP470M": "6.3 V: voltage too low",
+      "20SVPK470M / 20SVPG470M": "E12 8 x 12 mm: too tall",
+      "16SVPF560MX": "560 uF 16 V 18 mOhm, E10 8 x 10 mm: chosen",
+      "16SVT560MX / 16SVPT560MX": "560 uF 16 V E10, same size; newer series, not chosen because SVPF has the published E10 land pattern row and full data sheet read"
+    }
+  },
+  "lifecycle": "Listed on Panasonic's model pages (global and NA) with no discontinued or not-recommended notice (checked 2026-12-03); distributor stock not checked"
+}

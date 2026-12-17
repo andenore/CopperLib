@@ -1,0 +1,46 @@
+{
+  "part": "W25Q32JVSSIQ",
+  "source_url": "https://www.winbond.com/resource-files/W25Q32JV%20RevK%2004272026%20Plus.pdf",
+  "source_revision": "Revision K, April 28, 2026",
+  "source_sha256": "acb6e553940b5d36d6ac8ae0e1a30e58e3c0caec42c4513b43a065fea7150616",
+  "local_copy": "cache/sdr-power/dl2/w25q32jv_revk.pdf",
+  "also_checked": {
+    "url": "https://www.winbond.com/resource-files/w25q32jv%20revg%2003272018%20plus.pdf",
+    "revision": "Revision G",
+    "sha256": "b2585095ac503e7cee7916ab3f025a51699b49e2cad7f6782e92b828c1cc09d8",
+    "note": "Rev G is the revision cited by KiCad's SOIC-8 5.23 mm footprint; pins and SS outline are unchanged in Rev K"
+  },
+  "pins": [
+    [1, "CS_N", "/CS", "digital input"],
+    [2, "DO_IO1", "DO (IO1)", "digital bidirectional"],
+    [3, "WP_N_IO2", "/WP (IO2)", "digital bidirectional"],
+    [4, "GND", "GND", "ground"],
+    [5, "DI_IO0", "DI (IO0)", "digital bidirectional"],
+    [6, "CLK", "CLK", "clock input"],
+    [7, "HOLD_N_IO3", "/HOLD or /RESET (IO3)", "digital bidirectional"],
+    [8, "VCC", "VCC", "power"]
+  ],
+  "qe_fixed": "Ordering note: Q suffix ships with QE = 1 fixed in Status Register-2; /WP becomes IO2, /HOLD becomes IO3, hold function disabled",
+  "absolute_maximum": {
+    "VCC_v": [-0.6, 4.6],
+    "any_pin_v": "-0.6 to VCC + 0.4 (-2.0 to VCC + 2.0 for < 20 ns transients)"
+  },
+  "operating": {
+    "VCC_v": [2.7, 3.6],
+    "VCC_min_for_133mhz_v": 3.0,
+    "temperature_c": [-40, 85],
+    "tVSL_us": 20,
+    "write_inhibit_v": [1.0, 2.0]
+  },
+  "package_SS_mm": {
+    "D": [5.18, 5.38],
+    "E1": [5.13, 5.33],
+    "E": [7.70, 8.10],
+    "b": [0.35, 0.48],
+    "e": 1.27,
+    "L": [0.50, 0.80],
+    "A_max": 2.16
+  },
+  "footprint": "KiCad Package_SO:SOIC-8_5.23x5.23mm_P1.27mm at kicad-footprints 7ebfa6b23cc292a56f751b7b5f4a0e12eeef69dd; descr cites the W25Q32JV data sheet page 68; pads 1.6 x 0.6 mm at x = +/-3.6 mm",
+  "lifecycle": "Not confirmed on a Winbond product page; Revision K (April 2026) lists W25Q32JVSSIQ as a valid part number"
+}

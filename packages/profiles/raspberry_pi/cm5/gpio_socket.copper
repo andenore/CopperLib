@@ -1,0 +1,113 @@
+// Generated from evidence/pinout.json by generate.py.
+// Carrier socket, not an active CM5 device model; signal contacts are passive.
+// MPN: Amphenol 10164227-1001A1RLF (1.5 mm stacking), the receptacle the CM5 datasheet names.
+// Local socket numbers always run 1..100. The land pattern file keeps its DF40C name; see README.
+part CM5_GPIO_SOCKET {
+    category = "connector.compute_module.cm5";
+    manufacturer = "Amphenol";
+    footprint = "footprints/Connector_Hirose_DF40.pretty/Hirose_DF40C-100DS-0.4V_2x50_P0.4mm.kicad_mod";
+    source_document = "Raspberry Pi Compute Module 5 datasheet";
+    source_location = "Table 4, printed pages 17-22; CM5IO revision 2 PCB establishes socket orientation";
+    source_url = "https://datasheets.raspberrypi.com/cm5/cm5-datasheet.pdf";
+    source_checksum = "sha256:47f4eada50a7e0cf4807ecb60a02774b9c151739e2d2b4df1c5315ac7ff21f92";
+    pin GND_1 { number = "1"; domains = "ground"; directions = "passive"; connection = "required"; }
+    pin GND_2 { number = "2"; domains = "ground"; directions = "passive"; connection = "required"; }
+    pin Ethernet_Pair3_P { number = "3"; domains = "digital"; directions = "passive"; connection = "optional"; }
+    pin Ethernet_Pair1_P { number = "4"; domains = "digital"; directions = "passive"; connection = "optional"; }
+    pin Ethernet_Pair3_N { number = "5"; domains = "digital"; directions = "passive"; connection = "optional"; }
+    pin Ethernet_Pair1_N { number = "6"; domains = "digital"; directions = "passive"; connection = "optional"; }
+    pin GND_7 { number = "7"; domains = "ground"; directions = "passive"; connection = "required"; }
+    pin GND_8 { number = "8"; domains = "ground"; directions = "passive"; connection = "required"; }
+    pin Ethernet_Pair2_N { number = "9"; domains = "digital"; directions = "passive"; connection = "optional"; }
+    pin Ethernet_Pair0_N { number = "10"; domains = "digital"; directions = "passive"; connection = "optional"; }
+    pin Ethernet_Pair2_P { number = "11"; domains = "digital"; directions = "passive"; connection = "optional"; }
+    pin Ethernet_Pair0_P { number = "12"; domains = "digital"; directions = "passive"; connection = "optional"; }
+    pin GND_13 { number = "13"; domains = "ground"; directions = "passive"; connection = "required"; }
+    pin GND_14 { number = "14"; domains = "ground"; directions = "passive"; connection = "required"; }
+    pin Ethernet_nLED3 { number = "15"; domains = "digital"; directions = "passive"; connection = "optional"; } // active-low activity LED drive, CM5_3.3V signal, IOL 8 mA at VOL < 0.4 V
+    pin Fan_Tacho { number = "16"; domains = "digital"; directions = "passive"; connection = "optional"; } // input, 1.8 kohm pull-up to CM5_3.3V on module; RP1 GPIO29 (section 2.11)
+    pin Ethernet_nLED2 { number = "17"; domains = "digital"; directions = "passive"; connection = "optional"; } // active-low speed LED drive (low = 1 Gbit or 100 Mbit link), CM5_3.3V signal, IOL 8 mA at VOL < 0.4 V
+    pin Ethernet_SYNC_OUT { number = "18"; domains = "digital"; directions = "passive"; connection = "optional"; } // IEEE 1588 SYNC output, may be configured as input, CM5_3.3V signal, IOL 8 mA at VOL < 0.4 V
+    pin Fan_PWM { number = "19"; domains = "digital"; directions = "passive"; connection = "optional"; } // open-drain output; unpowered during CM5 shutdown (section 2.11)
+    pin EEPROM_nWP { number = "20"; domains = "digital"; directions = "passive"; connection = "optional"; } // 100 kohm pull-up to CM5_3.3V on module, VIL < 0.8 V; ground to write-protect boot EEPROM, low before power-up
+    pin LED_nACT { number = "21"; domains = "digital"; directions = "passive"; connection = "optional"; } // active-low, 20 mA max, 5 V tolerant, VOL < 0.4 V
+    pin GND_22 { number = "22"; domains = "ground"; directions = "passive"; connection = "required"; }
+    pin GND_23 { number = "23"; domains = "ground"; directions = "passive"; connection = "required"; }
+    pin GPIO26 { number = "24"; domains = "digital"; directions = "passive"; connection = "optional"; }
+    pin GPIO21 { number = "25"; domains = "digital"; directions = "passive"; connection = "optional"; }
+    pin GPIO19 { number = "26"; domains = "digital"; directions = "passive"; connection = "optional"; }
+    pin GPIO20 { number = "27"; domains = "digital"; directions = "passive"; connection = "optional"; }
+    pin GPIO13 { number = "28"; domains = "digital"; directions = "passive"; connection = "optional"; }
+    pin GPIO16 { number = "29"; domains = "digital"; directions = "passive"; connection = "optional"; }
+    pin GPIO6 { number = "30"; domains = "digital"; directions = "passive"; connection = "optional"; }
+    pin GPIO12 { number = "31"; domains = "digital"; directions = "passive"; connection = "optional"; }
+    pin GND_32 { number = "32"; domains = "ground"; directions = "passive"; connection = "required"; }
+    pin GND_33 { number = "33"; domains = "ground"; directions = "passive"; connection = "required"; }
+    pin GPIO5 { number = "34"; domains = "digital"; directions = "passive"; connection = "optional"; }
+    pin ID_SC { number = "35"; domains = "digital"; directions = "passive"; connection = "optional"; } // RP1 GPIO1; GPIO_VREF signalling
+    pin ID_SD { number = "36"; domains = "digital"; directions = "passive"; connection = "optional"; } // RP1 GPIO0; GPIO_VREF signalling
+    pin GPIO7 { number = "37"; domains = "digital"; directions = "passive"; connection = "optional"; }
+    pin GPIO11 { number = "38"; domains = "digital"; directions = "passive"; connection = "optional"; }
+    pin GPIO8 { number = "39"; domains = "digital"; directions = "passive"; connection = "optional"; }
+    pin GPIO9 { number = "40"; domains = "digital"; directions = "passive"; connection = "optional"; }
+    pin GPIO25 { number = "41"; domains = "digital"; directions = "passive"; connection = "optional"; }
+    pin GND_42 { number = "42"; domains = "ground"; directions = "passive"; connection = "required"; }
+    pin GND_43 { number = "43"; domains = "ground"; directions = "passive"; connection = "required"; }
+    pin GPIO10 { number = "44"; domains = "digital"; directions = "passive"; connection = "optional"; }
+    pin GPIO24 { number = "45"; domains = "digital"; directions = "passive"; connection = "optional"; }
+    pin GPIO22 { number = "46"; domains = "digital"; directions = "passive"; connection = "optional"; }
+    pin GPIO23 { number = "47"; domains = "digital"; directions = "passive"; connection = "optional"; }
+    pin GPIO27 { number = "48"; domains = "digital"; directions = "passive"; connection = "optional"; }
+    pin GPIO18 { number = "49"; domains = "digital"; directions = "passive"; connection = "optional"; }
+    pin GPIO17 { number = "50"; domains = "digital"; directions = "passive"; connection = "optional"; }
+    pin GPIO15 { number = "51"; domains = "digital"; directions = "passive"; connection = "optional"; }
+    pin GND_52 { number = "52"; domains = "ground"; directions = "passive"; connection = "required"; }
+    pin GND_53 { number = "53"; domains = "ground"; directions = "passive"; connection = "required"; }
+    pin GPIO4 { number = "54"; domains = "digital"; directions = "passive"; connection = "optional"; }
+    pin GPIO14 { number = "55"; domains = "digital"; directions = "passive"; connection = "optional"; }
+    pin GPIO3 { number = "56"; domains = "digital"; directions = "passive"; connection = "optional"; } // 1.8 kohm pull-up to GPIO_VREF on module
+    pin SD_CLK { number = "57"; domains = "digital"; directions = "passive"; connection = "optional"; } // CM5Lite only
+    pin GPIO2 { number = "58"; domains = "digital"; directions = "passive"; connection = "optional"; } // 1.8 kohm pull-up to GPIO_VREF on module
+    pin GND_59 { number = "59"; domains = "ground"; directions = "passive"; connection = "required"; }
+    pin GND_60 { number = "60"; domains = "ground"; directions = "passive"; connection = "required"; }
+    pin SD_DAT3 { number = "61"; domains = "digital"; directions = "passive"; connection = "optional"; } // CM5Lite only
+    pin SD_CMD { number = "62"; domains = "digital"; directions = "passive"; connection = "optional"; } // CM5Lite only
+    pin SD_DAT0 { number = "63"; domains = "digital"; directions = "passive"; connection = "optional"; } // CM5Lite only
+    pin SD_DAT5 { number = "64"; domains = "digital"; directions = "passive"; connection = "optional"; } // CM5Lite only
+    pin GND_65 { number = "65"; domains = "ground"; directions = "passive"; connection = "required"; }
+    pin GND_66 { number = "66"; domains = "ground"; directions = "passive"; connection = "required"; }
+    pin SD_DAT1 { number = "67"; domains = "digital"; directions = "passive"; connection = "optional"; } // CM5Lite only
+    pin SD_DAT4 { number = "68"; domains = "digital"; directions = "passive"; connection = "optional"; } // CM5Lite only
+    pin SD_DAT2 { number = "69"; domains = "digital"; directions = "passive"; connection = "optional"; } // CM5Lite only
+    pin SD_DAT7 { number = "70"; domains = "digital"; directions = "passive"; connection = "optional"; } // CM5Lite only
+    pin GND_71 { number = "71"; domains = "ground"; directions = "passive"; connection = "required"; }
+    pin SD_DAT6 { number = "72"; domains = "digital"; directions = "passive"; connection = "optional"; } // CM5Lite only
+    pin SD_VDD_OVERRIDE { number = "73"; domains = "digital"; directions = "passive"; connection = "optional"; } // tie to CM5_3.3V to force 1.8 V SD/eMMC signalling, otherwise leave open
+    pin GND_74 { number = "74"; domains = "ground"; directions = "passive"; connection = "required"; }
+    pin SD_PWR_ON { number = "75"; domains = "digital"; directions = "passive"; connection = "optional"; } // CM5Lite only; high (3.3 V) = SD power on; 4.53 kohm pull-up to CM5_3.3V on module
+    pin VBAT { number = "76"; domains = "power"; directions = "passive"; connection = "optional"; voltage_min = 2.5V; voltage_max = 3.5V; } // RTC battery input 2.5 V to 3.5 V, typically 3 V
+    pin V5_77 { number = "77"; domains = "power"; directions = "input"; connection = "required"; voltage_min = 4.75V; voltage_max = 5.25V; absolute_min = -0.5V; absolute_max = 6.0V; } // main power input, 4.75 V to 5.25 V; absolute -0.5 V to 6.0 V
+    pin GPIO_VREF { number = "78"; domains = "power"; directions = "input"; connection = "required"; absolute_min = -0.5V; absolute_max = 3.6V; } // tie to CM5_3.3V (84, 86) or CM5_1.8V (88, 90); never floating or grounded; absolute -0.5 V to 3.6 V
+    pin V5_79 { number = "79"; domains = "power"; directions = "input"; connection = "required"; voltage_min = 4.75V; voltage_max = 5.25V; absolute_min = -0.5V; absolute_max = 6.0V; } // main power input, 4.75 V to 5.25 V; absolute -0.5 V to 6.0 V
+    pin SCL0 { number = "80"; domains = "digital"; directions = "passive"; connection = "optional"; } // RP1 GPIO39; 1.8 kohm pull-up to CM5_3.3V on module
+    pin V5_81 { number = "81"; domains = "power"; directions = "input"; connection = "required"; voltage_min = 4.75V; voltage_max = 5.25V; absolute_min = -0.5V; absolute_max = 6.0V; } // main power input, 4.75 V to 5.25 V; absolute -0.5 V to 6.0 V
+    pin SDA0 { number = "82"; domains = "digital"; directions = "passive"; connection = "optional"; } // RP1 GPIO38; 1.8 kohm pull-up to CM5_3.3V on module
+    pin V5_83 { number = "83"; domains = "power"; directions = "input"; connection = "required"; voltage_min = 4.75V; voltage_max = 5.25V; absolute_min = -0.5V; absolute_max = 6.0V; } // main power input, 4.75 V to 5.25 V; absolute -0.5 V to 6.0 V
+    pin V3V3_84 { number = "84"; domains = "power"; directions = "passive"; connection = "optional"; } // 3.3 V +/-5 % output, max 300 mA per pin, 600 mA per rail; off during power-off or PMIC_Enable low
+    pin V5_85 { number = "85"; domains = "power"; directions = "input"; connection = "required"; voltage_min = 4.75V; voltage_max = 5.25V; absolute_min = -0.5V; absolute_max = 6.0V; } // main power input, 4.75 V to 5.25 V; absolute -0.5 V to 6.0 V
+    pin V3V3_86 { number = "86"; domains = "power"; directions = "passive"; connection = "optional"; } // 3.3 V +/-5 % output, max 300 mA per pin, 600 mA per rail; off during power-off or PMIC_Enable low
+    pin V5_87 { number = "87"; domains = "power"; directions = "input"; connection = "required"; voltage_min = 4.75V; voltage_max = 5.25V; absolute_min = -0.5V; absolute_max = 6.0V; } // main power input, 4.75 V to 5.25 V; absolute -0.5 V to 6.0 V
+    pin V1V8_88 { number = "88"; domains = "power"; directions = "passive"; connection = "optional"; } // 1.8 V +/-5 % output, max 300 mA per pin, 600 mA per rail; off during power-off or PMIC_Enable low
+    pin WL_nDisable { number = "89"; domains = "digital"; directions = "passive"; connection = "optional"; } // may float; drive low only, never high; 1.8 kohm pull-up to CM5_3.3V on module
+    pin V1V8_90 { number = "90"; domains = "power"; directions = "passive"; connection = "optional"; } // 1.8 V +/-5 % output, max 300 mA per pin, 600 mA per rail; off during power-off or PMIC_Enable low
+    pin BT_nDisable { number = "91"; domains = "digital"; directions = "passive"; connection = "optional"; } // may float; drive low only, never high; 1.8 kohm pull-up to CM5_3.3V on module
+    pin PWR_Button { number = "92"; domains = "digital"; directions = "passive"; connection = "optional"; } // pull low to power on/off; 10 kohm pull-up to 5 V on module
+    pin nRPIBOOT { number = "93"; domains = "digital"; directions = "passive"; connection = "optional"; } // low forces rpiboot (USB 2.0 boot), within 2 ms of 5 V rising; 10 kohm pull-up to CM5_3.3V on module; float if unused
+    pin CC1 { number = "94"; domains = "digital"; directions = "passive"; connection = "optional"; } // USB-C PD CC line for 5 A at 5 V negotiation
+    pin LED_nPWR { number = "95"; domains = "digital"; directions = "passive"; connection = "optional"; } // 3.3 V active-low power LED signal; must be buffered
+    pin CC2 { number = "96"; domains = "digital"; directions = "passive"; connection = "optional"; } // USB-C PD CC line for 5 A at 5 V negotiation
+    pin CAM_GPIO0 { number = "97"; domains = "digital"; directions = "passive"; connection = "optional"; } // 3.3 V signal; RP1 GPIO34
+    pin GND_98 { number = "98"; domains = "ground"; directions = "passive"; connection = "required"; }
+    pin PMIC_Enable { number = "99"; domains = "digital"; directions = "passive"; connection = "optional"; } // input; drive low to power off; 100 kohm pull-up to 5 V on module
+    pin CAM_GPIO1 { number = "100"; domains = "digital"; directions = "passive"; connection = "optional"; } // 3.3 V signal; RP1 GPIO35; 15 kohm pull-up to CM5_3.3V on module; driven low during boot (Table 14)
+}

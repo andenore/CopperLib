@@ -1,0 +1,28 @@
+// Mini-Circuits TCM1-63AX+ ("+" = RoHS suffix): 1:1 RF transformer (balun), 50 ohm,
+// 10-6000 MHz, top-hat case DB1627 (4.06 x 3.81 x 4.06 mm max).
+// Data sheet REV. C, ECO-022395 (251120):
+//   page 1: impedance ratio 1; insertion loss 1.3 dB typ / 2.5 dB max, amplitude unbalance
+//     0.5 dB typ, phase unbalance 8 deg typ (10-6000 MHz); RF power 0.2 W, DC current 30 mA max;
+//     configuration K (unbalanced primary, balanced secondary).
+//   page 2: pin connections primary dot 3, primary 2, secondary dot 6, secondary 4, GND 2,
+//     not used 1 and 5; outline and PCB land pattern (KiCad Mini-Circuits_DB1627 matches it).
+//   page 3: typical data, e.g. IL 1.65 dB at 100 MHz, 1.49 dB at 3 GHz, 1.80 dB at 6 GHz.
+// Pin 2 is both the primary return and package ground.
+part TCM1_63AX_PLUS {
+    category = "rf.balun";
+    manufacturer = "Mini-Circuits";
+    footprint = "RF_Mini-Circuits:Mini-Circuits_DB1627";
+    // Dimension C: 4.06 mm (0.160 in) maximum height.
+    height = 4.06 mm;
+    source_document = "TCM1-63AX+ Surface Mount RF Transformer, 50 ohm, 10 to 6000 MHz";
+    source_revision = "REV. C, ECO-022395, 251120";
+    source_location = "Page 1: electrical specifications, ratings, configuration K; page 2: pin connections, outline, land pattern PL-364; page 3: typical performance";
+    source_url = "https://www.minicircuits.com/pdfs/TCM1-63AX+.pdf";
+    source_checksum = "sha256:158414570e6f50235237b992fbfeb1eb8f45d4a801d636c39cbe6ac611a2f058";
+    pin NC_1 { number = "1"; domains = "rf"; directions = "passive"; connection = optional; }
+    pin PRI_GND { number = "2"; domains = "ground"; directions = "input"; }
+    pin PRI_DOT { number = "3"; domains = "rf"; directions = "passive"; }
+    pin SEC { number = "4"; domains = "rf"; directions = "passive"; }
+    pin NC_5 { number = "5"; domains = "rf"; directions = "passive"; connection = optional; }
+    pin SEC_DOT { number = "6"; domains = "rf"; directions = "passive"; }
+}

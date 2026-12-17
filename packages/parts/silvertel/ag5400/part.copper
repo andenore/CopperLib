@@ -1,0 +1,30 @@
+// Silvertel Ag5405: isolated IEEE 802.3at (PoE+) powered-device module, 5 V output.
+// Datasheet Ag5400 V1.3 November 2023: Table 2 pins, Figure 14 package, section 8 ratings.
+// VIN_P / VIN_N take the rectified cable voltage from two external bridge rectifiers.
+// Both VDC_N pins are joined inside the module (Table 2); connect both.
+part Ag5405 {
+    manufacturer = "Silvertel";
+    category = "power.poe.pd_module";
+    footprint = "footprints/Ag5400_SIL.kicad_mod";
+    // Figure 14 seated height.
+    height = 14 mm;
+    source_url = "http://silvertel.com/images/datasheets/Ag5400-datasheet-high%20Efficiency-30W-Power-Over-Ethernet-Plus-Module-PoE+PD.pdf";
+    source_revision = "V1.3 November 2023";
+    source_location = "Table 2; Figures 3, 12, 13 and 14; section 8";
+    source_checksum = "sha256:74d91d8bbc5a8de81e3fbcf3b725919680a96572233737f227900a803b61d7d6";
+    // Recommended input 40..57 V; absolute maximum 60 V.
+    pin VIN_P { number = "1"; domains = "power"; directions = "input"; voltage_max = 57V; }
+    pin VIN_N { number = "2"; domains = "power"; directions = "input"; }
+    // Sinks current on the input (non-isolated) side when an 802.3at PSE is detected; it is made to
+    // sink an opto-coupler LED fed from VIN+ (Figure 4), so it is modelled passive, not as a logic output.
+    pin AT_DET { number = "3"; domains = "analog"; directions = "passive"; connection = optional; }
+    pin IC_4 { number = "4"; domains = "analog"; directions = "passive"; connection = "do_not_connect"; }
+    pin IC_5 { number = "5"; domains = "analog"; directions = "passive"; connection = "do_not_connect"; }
+    pin IC_6 { number = "6"; domains = "analog"; directions = "passive"; connection = "do_not_connect"; }
+    pin VDC_N_7 { number = "7"; domains = "ground"; directions = "output"; }
+    // 4.75 / 5 / 5.25 V, 5.1 A continuous (25.5 W), 30 W peak, no minimum load.
+    pin VDC_P { number = "8"; domains = "power"; directions = "output"; }
+    // Resistor to VDC_P or VDC_N trims the output; leave open for 5 V.
+    pin ADJ { number = "9"; domains = "analog"; directions = "input"; connection = optional; }
+    pin VDC_N_10 { number = "10"; domains = "ground"; directions = "output"; }
+}

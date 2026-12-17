@@ -1,0 +1,234 @@
+{
+  "part": "ADF4002BCPZ",
+  "orderable": [
+    "ADF4002BCPZ",
+    "ADF4002BCPZ-RL",
+    "ADF4002BCPZ-RL7"
+  ],
+  "source_url": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADF4002.pdf",
+  "source_revision": "Rev. D",
+  "pages": 20,
+  "local_source_sha256": "fc5279ef463a7fa23a4d88ab8d898d6cee3c5d5b0f2c471d116fa607a3a7bc63",
+  "locator": "p3 Table 1; p5 Table 3; p6 Figure 4, Table 5; p9-16 latch maps; p17 Figure 21 and interfacing; p18 CSP PCB guidelines; p19 Figure 25 CP-20-6 and ordering guide",
+  "package": {
+    "name": "CP-20-6 20-lead LFCSP (JEDEC MO-220-WGGD-1)",
+    "body_mm": [
+      4.0,
+      4.0
+    ],
+    "pitch_mm": 0.5,
+    "lead_width_mm": [
+      0.18,
+      0.25,
+      0.3
+    ],
+    "lead_length_mm": [
+      0.55,
+      0.6,
+      0.65
+    ],
+    "exposed_pad_mm": [
+      2.0,
+      2.1,
+      2.3
+    ],
+    "height_mm": [
+      0.7,
+      0.75,
+      0.8
+    ],
+    "footprint": "footprints/ADI_CP-20-6_LFCSP_4x4mm_EP2.2mm.kicad_mod",
+    "land": "p18: lead lands 0.1 mm longer and 0.05 mm wider than the package land, centred on it -> 0.70 x 0.30 mm at 1.70 mm from centre; thermal land 2.20 mm square (>= exposed pad nominal, 0.25 mm to the inner pad edges as p18 requires); paste 2 x 2 windows 0.85 mm on 1.10 mm pitch (library choice, 60 %)",
+    "kicad_match": "none: kicad-footprints 7ebfa6b has 4x4 mm 20-pin QFNs only with 2.5-2.8 mm exposed pads"
+  },
+  "electrical": {
+    "avdd_dvdd_v": [
+      2.7,
+      3.3
+    ],
+    "avdd_abs_max_v": 3.6,
+    "avdd_equals_dvdd": true,
+    "vp_v": [
+      "AVDD",
+      5.5
+    ],
+    "vp_abs_max_v": 5.8,
+    "rfin": {
+      "freq_mhz": [
+        5,
+        400
+      ],
+      "level_dbm": [
+        -10,
+        0
+      ],
+      "coupling": "ac",
+      "rfinb": "decouple to ground, typically 100 pF",
+      "rfina_to_rfinb_abs_max_mv": 600
+    },
+    "refin": {
+      "freq_mhz": [
+        20,
+        300
+      ],
+      "below_20mhz": "slew rate > 50 V/us",
+      "sensitivity_vpp": [
+        "0.8",
+        "VDD"
+      ],
+      "bias": "AVDD/2 when ac-coupled",
+      "dc_resistance_kohm": 100,
+      "capacitance_pf": 10
+    },
+    "pfd_max_mhz": 104,
+    "charge_pump": {
+      "icp_max": "25.5 / RSET",
+      "rset_kohm": [
+        3.0,
+        11
+      ],
+      "rset_5k1_icp_ma": 5,
+      "low_value_ua": 625,
+      "rset_pin_v": 0.66,
+      "three_state_leakage_na": 1
+    },
+    "logic": {
+      "vih_min_v": 1.4,
+      "vil_max_v": 0.6,
+      "spi_max_mhz": 20,
+      "word_bits": 24,
+      "latch_select": "C2, C1 = DB1, DB0: 00 R counter, 01 N counter, 10 function, 11 initialization",
+      "first_power_up": "write initialization, function, R and N latches"
+    },
+    "muxout": "digital or analog lock detect, scaled RF or reference; analog lock detect is open drain with ~10 kohm pull-up"
+  },
+  "qualification": "Pin and package transcription only; land pattern authored from p18 rules and needs assembly review; loop filter not designed here.",
+  "pins": [
+    [
+      1,
+      "CPGND",
+      "ground",
+      "input"
+    ],
+    [
+      2,
+      "AGND_2",
+      "ground",
+      "input"
+    ],
+    [
+      3,
+      "AGND_3",
+      "ground",
+      "input"
+    ],
+    [
+      4,
+      "RFINB",
+      "rf,analog",
+      "input"
+    ],
+    [
+      5,
+      "RFINA",
+      "rf,analog",
+      "input"
+    ],
+    [
+      6,
+      "AVDD_6",
+      "power",
+      "input"
+    ],
+    [
+      7,
+      "AVDD_7",
+      "power",
+      "input"
+    ],
+    [
+      8,
+      "REFIN",
+      "clock,analog",
+      "input"
+    ],
+    [
+      9,
+      "DGND_9",
+      "ground",
+      "input"
+    ],
+    [
+      10,
+      "DGND_10",
+      "ground",
+      "input"
+    ],
+    [
+      11,
+      "CE",
+      "digital",
+      "input"
+    ],
+    [
+      12,
+      "CLK",
+      "digital,clock",
+      "input"
+    ],
+    [
+      13,
+      "DATA",
+      "digital",
+      "input"
+    ],
+    [
+      14,
+      "LE",
+      "digital",
+      "input"
+    ],
+    [
+      15,
+      "MUXOUT",
+      "digital",
+      "output"
+    ],
+    [
+      16,
+      "DVDD_16",
+      "power",
+      "input"
+    ],
+    [
+      17,
+      "DVDD_17",
+      "power",
+      "input"
+    ],
+    [
+      18,
+      "VP",
+      "power",
+      "input"
+    ],
+    [
+      19,
+      "RSET",
+      "analog",
+      "passive"
+    ],
+    [
+      20,
+      "CP",
+      "analog",
+      "output"
+    ],
+    [
+      21,
+      "EP",
+      "ground",
+      "input"
+    ]
+  ]
+}

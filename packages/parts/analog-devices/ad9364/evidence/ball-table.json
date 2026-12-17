@@ -1,0 +1,1307 @@
+{
+ "part": "AD9364BBCZ",
+ "source": "AD9364 data sheet Rev. C: Table 13 (pp11-14) and Figure 2 (p11, top view)",
+ "source_sha256": "f4bfe46c00beb62c141c98f395e933d1f49412ad203d0a94e66bc9186dda571b",
+ "note": "datasheet_name is the Table 13 mnemonic; figure2_name is the text of the same cell in Figure 2; figure2_class is the Figure 2 legend colour of the cell (analog I/O, DC power, digital I/O, ground, no connect). Table 13 and Figure 2 agree on all 144 balls. type is the Table 13 Type column (I, O, I/O, NC).",
+ "extraction": "PyMuPDF word positions on pp11-14 (Figure 2 cells by row-letter/column-number centres; Table 13 rows by Type cell, pin ranges and mnemonic ranges expanded in order) and Figure 2 cell fill colours matched to the legend swatches; re-extracted independently 2026-12-03 with no disagreement",
+ "rows": "ABCDEFGHJKLM",
+ "columns": 12,
+ "balls": [
+  {
+   "ball": "A1",
+   "pin": "VSSA_A1",
+   "datasheet_name": "VSSA",
+   "figure2_name": "VSSA",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "A2",
+   "pin": "VSSA_A2",
+   "datasheet_name": "VSSA",
+   "figure2_name": "VSSA",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "A3",
+   "pin": "NC_A3",
+   "datasheet_name": "NC",
+   "figure2_name": "NC",
+   "figure2_class": "no_connect",
+   "type": "NC",
+   "group": "no_connect"
+  },
+  {
+   "ball": "A4",
+   "pin": "VSSA_A4",
+   "datasheet_name": "VSSA",
+   "figure2_name": "VSSA",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "A5",
+   "pin": "VSSA_A5",
+   "datasheet_name": "VSSA",
+   "figure2_name": "VSSA",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "A6",
+   "pin": "VSSA_A6",
+   "datasheet_name": "VSSA",
+   "figure2_name": "VSSA",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "A7",
+   "pin": "VDDA1P3_RX_TX_A7",
+   "datasheet_name": "VDDA1P3_RX_TX",
+   "figure2_name": "VDDA1P3_RX_TX",
+   "figure2_class": "dc_power",
+   "type": "I",
+   "group": "supply_1p3"
+  },
+  {
+   "ball": "A8",
+   "pin": "VDDA1P3_RX_TX_A8",
+   "datasheet_name": "VDDA1P3_RX_TX",
+   "figure2_name": "VDDA1P3_RX_TX",
+   "figure2_class": "dc_power",
+   "type": "I",
+   "group": "supply_1p3"
+  },
+  {
+   "ball": "A9",
+   "pin": "VDDA1P3_RX_TX_A9",
+   "datasheet_name": "VDDA1P3_RX_TX",
+   "figure2_name": "VDDA1P3_RX_TX",
+   "figure2_class": "dc_power",
+   "type": "I",
+   "group": "supply_1p3"
+  },
+  {
+   "ball": "A10",
+   "pin": "VDDA1P3_RX_TX_A10",
+   "datasheet_name": "VDDA1P3_RX_TX",
+   "figure2_name": "VDDA1P3_RX_TX",
+   "figure2_class": "dc_power",
+   "type": "I",
+   "group": "supply_1p3"
+  },
+  {
+   "ball": "A11",
+   "pin": "VDDA1P1_TX_VCO",
+   "datasheet_name": "VDDA1P1_TX_VCO",
+   "figure2_name": "VDDA1P1_TX_VCO",
+   "figure2_class": "dc_power",
+   "type": "I",
+   "group": "vco_supply"
+  },
+  {
+   "ball": "A12",
+   "pin": "TX_EXT_LO_IN",
+   "datasheet_name": "TX_EXT_LO_IN",
+   "figure2_name": "TX_EXT_LO_IN",
+   "figure2_class": "analog_io",
+   "type": "I",
+   "group": "rf_ext_lo"
+  },
+  {
+   "ball": "B1",
+   "pin": "VSSA_B1",
+   "datasheet_name": "VSSA",
+   "figure2_name": "VSSA",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "B2",
+   "pin": "VSSA_B2",
+   "datasheet_name": "VSSA",
+   "figure2_name": "VSSA",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "B3",
+   "pin": "AUXDAC1",
+   "datasheet_name": "AUXDAC1",
+   "figure2_name": "AUXDAC1",
+   "figure2_class": "analog_io",
+   "type": "O",
+   "group": "aux"
+  },
+  {
+   "ball": "B4",
+   "pin": "GPO_3",
+   "datasheet_name": "GPO_3",
+   "figure2_name": "GPO_3",
+   "figure2_class": "digital_io",
+   "type": "O",
+   "group": "gpo"
+  },
+  {
+   "ball": "B5",
+   "pin": "GPO_2",
+   "datasheet_name": "GPO_2",
+   "figure2_name": "GPO_2",
+   "figure2_class": "digital_io",
+   "type": "O",
+   "group": "gpo"
+  },
+  {
+   "ball": "B6",
+   "pin": "GPO_1",
+   "datasheet_name": "GPO_1",
+   "figure2_name": "GPO_1",
+   "figure2_class": "digital_io",
+   "type": "O",
+   "group": "gpo"
+  },
+  {
+   "ball": "B7",
+   "pin": "GPO_0",
+   "datasheet_name": "GPO_0",
+   "figure2_name": "GPO_0",
+   "figure2_class": "digital_io",
+   "type": "O",
+   "group": "gpo"
+  },
+  {
+   "ball": "B8",
+   "pin": "VDD_GPO",
+   "datasheet_name": "VDD_GPO",
+   "figure2_name": "VDD_GPO",
+   "figure2_class": "dc_power",
+   "type": "I",
+   "group": "supply_gpo"
+  },
+  {
+   "ball": "B9",
+   "pin": "VDDA1P3_TX_LO",
+   "datasheet_name": "VDDA1P3_TX_LO",
+   "figure2_name": "VDDA1P3_TX_LO",
+   "figure2_class": "dc_power",
+   "type": "I",
+   "group": "supply_1p3"
+  },
+  {
+   "ball": "B10",
+   "pin": "VDDA1P3_TX_VCO_LDO",
+   "datasheet_name": "VDDA1P3_TX_VCO_LDO",
+   "figure2_name": "VDDA1P3_TX_VCO_LDO",
+   "figure2_class": "dc_power",
+   "type": "I",
+   "group": "supply_1p3"
+  },
+  {
+   "ball": "B11",
+   "pin": "TX_VCO_LDO_OUT",
+   "datasheet_name": "TX_VCO_LDO_OUT",
+   "figure2_name": "TX_VCO_LDO_OUT",
+   "figure2_class": "dc_power",
+   "type": "O",
+   "group": "vco_ldo_out"
+  },
+  {
+   "ball": "B12",
+   "pin": "VSSA_B12",
+   "datasheet_name": "VSSA",
+   "figure2_name": "VSSA",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "C1",
+   "pin": "VSSA_C1",
+   "datasheet_name": "VSSA",
+   "figure2_name": "VSSA",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "C2",
+   "pin": "VSSA_C2",
+   "datasheet_name": "VSSA",
+   "figure2_name": "VSSA",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "C3",
+   "pin": "AUXDAC2",
+   "datasheet_name": "AUXDAC2",
+   "figure2_name": "AUXDAC2",
+   "figure2_class": "analog_io",
+   "type": "O",
+   "group": "aux"
+  },
+  {
+   "ball": "C4",
+   "pin": "TEST_ENABLE",
+   "datasheet_name": "TEST/ENABLE",
+   "figure2_name": "TEST/ENABLE",
+   "figure2_class": "digital_io",
+   "type": "I",
+   "group": "control"
+  },
+  {
+   "ball": "C5",
+   "pin": "CTRL_IN0",
+   "datasheet_name": "CTRL_IN0",
+   "figure2_name": "CTRL_IN0",
+   "figure2_class": "digital_io",
+   "type": "I",
+   "group": "control"
+  },
+  {
+   "ball": "C6",
+   "pin": "CTRL_IN1",
+   "datasheet_name": "CTRL_IN1",
+   "figure2_name": "CTRL_IN1",
+   "figure2_class": "digital_io",
+   "type": "I",
+   "group": "control"
+  },
+  {
+   "ball": "C7",
+   "pin": "VSSA_C7",
+   "datasheet_name": "VSSA",
+   "figure2_name": "VSSA",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "C8",
+   "pin": "VSSA_C8",
+   "datasheet_name": "VSSA",
+   "figure2_name": "VSSA",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "C9",
+   "pin": "VSSA_C9",
+   "datasheet_name": "VSSA",
+   "figure2_name": "VSSA",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "C10",
+   "pin": "VSSA_C10",
+   "datasheet_name": "VSSA",
+   "figure2_name": "VSSA",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "C11",
+   "pin": "VSSA_C11",
+   "datasheet_name": "VSSA",
+   "figure2_name": "VSSA",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "C12",
+   "pin": "VSSA_C12",
+   "datasheet_name": "VSSA",
+   "figure2_name": "VSSA",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "D1",
+   "pin": "VSSA_D1",
+   "datasheet_name": "VSSA",
+   "figure2_name": "VSSA",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "D2",
+   "pin": "VDDA1P3_RX_RF",
+   "datasheet_name": "VDDA1P3_RX_RF",
+   "figure2_name": "VDDA1P3_RX_RF",
+   "figure2_class": "dc_power",
+   "type": "I",
+   "group": "supply_1p3"
+  },
+  {
+   "ball": "D3",
+   "pin": "VDDA1P3_RX_TX_D3",
+   "datasheet_name": "VDDA1P3_RX_TX",
+   "figure2_name": "VDDA1P3_RX_TX",
+   "figure2_class": "dc_power",
+   "type": "I",
+   "group": "supply_1p3"
+  },
+  {
+   "ball": "D4",
+   "pin": "CTRL_OUT0",
+   "datasheet_name": "CTRL_OUT0",
+   "figure2_name": "CTRL_OUT0",
+   "figure2_class": "digital_io",
+   "type": "O",
+   "group": "control"
+  },
+  {
+   "ball": "D5",
+   "pin": "CTRL_IN3",
+   "datasheet_name": "CTRL_IN3",
+   "figure2_name": "CTRL_IN3",
+   "figure2_class": "digital_io",
+   "type": "I",
+   "group": "control"
+  },
+  {
+   "ball": "D6",
+   "pin": "CTRL_IN2",
+   "datasheet_name": "CTRL_IN2",
+   "figure2_name": "CTRL_IN2",
+   "figure2_class": "digital_io",
+   "type": "I",
+   "group": "control"
+  },
+  {
+   "ball": "D7",
+   "pin": "P0_D9_TX_D4_P",
+   "datasheet_name": "P0_D9/TX_D4_P",
+   "figure2_name": "P0_D9/TX_D4_P",
+   "figure2_class": "digital_io",
+   "type": "I/O",
+   "group": "data_port"
+  },
+  {
+   "ball": "D8",
+   "pin": "P0_D7_TX_D3_P",
+   "datasheet_name": "P0_D7/TX_D3_P",
+   "figure2_name": "P0_D7/TX_D3_P",
+   "figure2_class": "digital_io",
+   "type": "I/O",
+   "group": "data_port"
+  },
+  {
+   "ball": "D9",
+   "pin": "P0_D5_TX_D2_P",
+   "datasheet_name": "P0_D5/TX_D2_P",
+   "figure2_name": "P0_D5/TX_D2_P",
+   "figure2_class": "digital_io",
+   "type": "I/O",
+   "group": "data_port"
+  },
+  {
+   "ball": "D10",
+   "pin": "P0_D3_TX_D1_P",
+   "datasheet_name": "P0_D3/TX_D1_P",
+   "figure2_name": "P0_D3/TX_D1_P",
+   "figure2_class": "digital_io",
+   "type": "I/O",
+   "group": "data_port"
+  },
+  {
+   "ball": "D11",
+   "pin": "P0_D1_TX_D0_P",
+   "datasheet_name": "P0_D1/TX_D0_P",
+   "figure2_name": "P0_D1/TX_D0_P",
+   "figure2_class": "digital_io",
+   "type": "I/O",
+   "group": "data_port"
+  },
+  {
+   "ball": "D12",
+   "pin": "VSSD_D12",
+   "datasheet_name": "VSSD",
+   "figure2_name": "VSSD",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "E1",
+   "pin": "VSSA_E1",
+   "datasheet_name": "VSSA",
+   "figure2_name": "VSSA",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "E2",
+   "pin": "VDDA1P3_RX_LO",
+   "datasheet_name": "VDDA1P3_RX_LO",
+   "figure2_name": "VDDA1P3_RX_LO",
+   "figure2_class": "dc_power",
+   "type": "I",
+   "group": "supply_1p3"
+  },
+  {
+   "ball": "E3",
+   "pin": "VDDA1P3_TX_LO_BUFFER",
+   "datasheet_name": "VDDA1P3_TX_LO_BUFFER",
+   "figure2_name": "VDDA1P3_TX_LO_BUFFER",
+   "figure2_class": "dc_power",
+   "type": "I",
+   "group": "supply_1p3"
+  },
+  {
+   "ball": "E4",
+   "pin": "CTRL_OUT1",
+   "datasheet_name": "CTRL_OUT1",
+   "figure2_name": "CTRL_OUT1",
+   "figure2_class": "digital_io",
+   "type": "O",
+   "group": "control"
+  },
+  {
+   "ball": "E5",
+   "pin": "CTRL_OUT2",
+   "datasheet_name": "CTRL_OUT2",
+   "figure2_name": "CTRL_OUT2",
+   "figure2_class": "digital_io",
+   "type": "O",
+   "group": "control"
+  },
+  {
+   "ball": "E6",
+   "pin": "CTRL_OUT3",
+   "datasheet_name": "CTRL_OUT3",
+   "figure2_name": "CTRL_OUT3",
+   "figure2_class": "digital_io",
+   "type": "O",
+   "group": "control"
+  },
+  {
+   "ball": "E7",
+   "pin": "P0_D11_TX_D5_P",
+   "datasheet_name": "P0_D11/TX_D5_P",
+   "figure2_name": "P0_D11/TX_D5_P",
+   "figure2_class": "digital_io",
+   "type": "I/O",
+   "group": "data_port"
+  },
+  {
+   "ball": "E8",
+   "pin": "P0_D8_TX_D4_N",
+   "datasheet_name": "P0_D8/TX_D4_N",
+   "figure2_name": "P0_D8/TX_D4_N",
+   "figure2_class": "digital_io",
+   "type": "I/O",
+   "group": "data_port"
+  },
+  {
+   "ball": "E9",
+   "pin": "P0_D6_TX_D3_N",
+   "datasheet_name": "P0_D6/TX_D3_N",
+   "figure2_name": "P0_D6/TX_D3_N",
+   "figure2_class": "digital_io",
+   "type": "I/O",
+   "group": "data_port"
+  },
+  {
+   "ball": "E10",
+   "pin": "P0_D4_TX_D2_N",
+   "datasheet_name": "P0_D4/TX_D2_N",
+   "figure2_name": "P0_D4/TX_D2_N",
+   "figure2_class": "digital_io",
+   "type": "I/O",
+   "group": "data_port"
+  },
+  {
+   "ball": "E11",
+   "pin": "P0_D2_TX_D1_N",
+   "datasheet_name": "P0_D2/TX_D1_N",
+   "figure2_name": "P0_D2/TX_D1_N",
+   "figure2_class": "digital_io",
+   "type": "I/O",
+   "group": "data_port"
+  },
+  {
+   "ball": "E12",
+   "pin": "P0_D0_TX_D0_N",
+   "datasheet_name": "P0_D0/TX_D0_N",
+   "figure2_name": "P0_D0/TX_D0_N",
+   "figure2_class": "digital_io",
+   "type": "I/O",
+   "group": "data_port"
+  },
+  {
+   "ball": "F1",
+   "pin": "VSSA_F1",
+   "datasheet_name": "VSSA",
+   "figure2_name": "VSSA",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "F2",
+   "pin": "VDDA1P3_RX_VCO_LDO",
+   "datasheet_name": "VDDA1P3_RX_VCO_LDO",
+   "figure2_name": "VDDA1P3_RX_VCO_LDO",
+   "figure2_class": "dc_power",
+   "type": "I",
+   "group": "supply_1p3"
+  },
+  {
+   "ball": "F3",
+   "pin": "VSSA_F3",
+   "datasheet_name": "VSSA",
+   "figure2_name": "VSSA",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "F4",
+   "pin": "CTRL_OUT6",
+   "datasheet_name": "CTRL_OUT6",
+   "figure2_name": "CTRL_OUT6",
+   "figure2_class": "digital_io",
+   "type": "O",
+   "group": "control"
+  },
+  {
+   "ball": "F5",
+   "pin": "CTRL_OUT5",
+   "datasheet_name": "CTRL_OUT5",
+   "figure2_name": "CTRL_OUT5",
+   "figure2_class": "digital_io",
+   "type": "O",
+   "group": "control"
+  },
+  {
+   "ball": "F6",
+   "pin": "CTRL_OUT4",
+   "datasheet_name": "CTRL_OUT4",
+   "figure2_name": "CTRL_OUT4",
+   "figure2_class": "digital_io",
+   "type": "O",
+   "group": "control"
+  },
+  {
+   "ball": "F7",
+   "pin": "VSSD_F7",
+   "datasheet_name": "VSSD",
+   "figure2_name": "VSSD",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "F8",
+   "pin": "P0_D10_TX_D5_N",
+   "datasheet_name": "P0_D10/TX_D5_N",
+   "figure2_name": "P0_D10/TX_D5_N",
+   "figure2_class": "digital_io",
+   "type": "I/O",
+   "group": "data_port"
+  },
+  {
+   "ball": "F9",
+   "pin": "VSSD_F9",
+   "datasheet_name": "VSSD",
+   "figure2_name": "VSSD",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "F10",
+   "pin": "FB_CLK_P",
+   "datasheet_name": "FB_CLK_P",
+   "figure2_name": "FB_CLK_P",
+   "figure2_class": "digital_io",
+   "type": "I",
+   "group": "data_port"
+  },
+  {
+   "ball": "F11",
+   "pin": "VSSD_F11",
+   "datasheet_name": "VSSD",
+   "figure2_name": "VSSD",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "F12",
+   "pin": "VDDD1P3_DIG",
+   "datasheet_name": "VDDD1P3_DIG",
+   "figure2_name": "VDDD1P3_DIG",
+   "figure2_class": "dc_power",
+   "type": "I",
+   "group": "supply_1p3"
+  },
+  {
+   "ball": "G1",
+   "pin": "RX_EXT_LO_IN",
+   "datasheet_name": "RX_EXT_LO_IN",
+   "figure2_name": "RX_EXT_LO_IN",
+   "figure2_class": "analog_io",
+   "type": "I",
+   "group": "rf_ext_lo"
+  },
+  {
+   "ball": "G2",
+   "pin": "RX_VCO_LDO_OUT",
+   "datasheet_name": "RX_VCO_LDO_OUT",
+   "figure2_name": "RX_VCO_LDO_OUT",
+   "figure2_class": "dc_power",
+   "type": "O",
+   "group": "vco_ldo_out"
+  },
+  {
+   "ball": "G3",
+   "pin": "VDDA1P1_RX_VCO",
+   "datasheet_name": "VDDA1P1_RX_VCO",
+   "figure2_name": "VDDA1P1_RX_VCO",
+   "figure2_class": "dc_power",
+   "type": "I",
+   "group": "vco_supply"
+  },
+  {
+   "ball": "G4",
+   "pin": "CTRL_OUT7",
+   "datasheet_name": "CTRL_OUT7",
+   "figure2_name": "CTRL_OUT7",
+   "figure2_class": "digital_io",
+   "type": "O",
+   "group": "control"
+  },
+  {
+   "ball": "G5",
+   "pin": "EN_AGC",
+   "datasheet_name": "EN_AGC",
+   "figure2_name": "EN_AGC",
+   "figure2_class": "digital_io",
+   "type": "I",
+   "group": "control"
+  },
+  {
+   "ball": "G6",
+   "pin": "ENABLE",
+   "datasheet_name": "ENABLE",
+   "figure2_name": "ENABLE",
+   "figure2_class": "digital_io",
+   "type": "I",
+   "group": "control"
+  },
+  {
+   "ball": "G7",
+   "pin": "RX_FRAME_N",
+   "datasheet_name": "RX_FRAME_N",
+   "figure2_name": "RX_FRAME_N",
+   "figure2_class": "digital_io",
+   "type": "O",
+   "group": "data_port"
+  },
+  {
+   "ball": "G8",
+   "pin": "RX_FRAME_P",
+   "datasheet_name": "RX_FRAME_P",
+   "figure2_name": "RX_FRAME_P",
+   "figure2_class": "digital_io",
+   "type": "O",
+   "group": "data_port"
+  },
+  {
+   "ball": "G9",
+   "pin": "TX_FRAME_P",
+   "datasheet_name": "TX_FRAME_P",
+   "figure2_name": "TX_FRAME_P",
+   "figure2_class": "digital_io",
+   "type": "I",
+   "group": "data_port"
+  },
+  {
+   "ball": "G10",
+   "pin": "FB_CLK_N",
+   "datasheet_name": "FB_CLK_N",
+   "figure2_name": "FB_CLK_N",
+   "figure2_class": "digital_io",
+   "type": "I",
+   "group": "data_port"
+  },
+  {
+   "ball": "G11",
+   "pin": "DATA_CLK_P",
+   "datasheet_name": "DATA_CLK_P",
+   "figure2_name": "DATA_CLK_P",
+   "figure2_class": "digital_io",
+   "type": "O",
+   "group": "data_port"
+  },
+  {
+   "ball": "G12",
+   "pin": "VSSD_G12",
+   "datasheet_name": "VSSD",
+   "figure2_name": "VSSD",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "H1",
+   "pin": "RXB_P",
+   "datasheet_name": "RXB_P",
+   "figure2_name": "RXB_P",
+   "figure2_class": "analog_io",
+   "type": "I",
+   "group": "rf_rx"
+  },
+  {
+   "ball": "H2",
+   "pin": "VSSA_H2",
+   "datasheet_name": "VSSA",
+   "figure2_name": "VSSA",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "H3",
+   "pin": "VSSA_H3",
+   "datasheet_name": "VSSA",
+   "figure2_name": "VSSA",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "H4",
+   "pin": "TXNRX",
+   "datasheet_name": "TXNRX",
+   "figure2_name": "TXNRX",
+   "figure2_class": "digital_io",
+   "type": "I",
+   "group": "control"
+  },
+  {
+   "ball": "H5",
+   "pin": "SYNC_IN",
+   "datasheet_name": "SYNC_IN",
+   "figure2_name": "SYNC_IN",
+   "figure2_class": "digital_io",
+   "type": "I",
+   "group": "control"
+  },
+  {
+   "ball": "H6",
+   "pin": "VSSA_H6",
+   "datasheet_name": "VSSA",
+   "figure2_name": "VSSA",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "H7",
+   "pin": "VSSD_H7",
+   "datasheet_name": "VSSD",
+   "figure2_name": "VSSD",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "H8",
+   "pin": "P1_D11_RX_D5_P",
+   "datasheet_name": "P1_D11/RX_D5_P",
+   "figure2_name": "P1_D11/RX_D5_P",
+   "figure2_class": "digital_io",
+   "type": "I/O",
+   "group": "data_port"
+  },
+  {
+   "ball": "H9",
+   "pin": "TX_FRAME_N",
+   "datasheet_name": "TX_FRAME_N",
+   "figure2_name": "TX_FRAME_N",
+   "figure2_class": "digital_io",
+   "type": "I",
+   "group": "data_port"
+  },
+  {
+   "ball": "H10",
+   "pin": "VSSD_H10",
+   "datasheet_name": "VSSD",
+   "figure2_name": "VSSD",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "H11",
+   "pin": "DATA_CLK_N",
+   "datasheet_name": "DATA_CLK_N",
+   "figure2_name": "DATA_CLK_N",
+   "figure2_class": "digital_io",
+   "type": "O",
+   "group": "data_port"
+  },
+  {
+   "ball": "H12",
+   "pin": "VDD_INTERFACE",
+   "datasheet_name": "VDD_INTERFACE",
+   "figure2_name": "VDD_INTERFACE",
+   "figure2_class": "dc_power",
+   "type": "I",
+   "group": "supply_interface"
+  },
+  {
+   "ball": "J1",
+   "pin": "RXB_N",
+   "datasheet_name": "RXB_N",
+   "figure2_name": "RXB_N",
+   "figure2_class": "analog_io",
+   "type": "I",
+   "group": "rf_rx"
+  },
+  {
+   "ball": "J2",
+   "pin": "VSSA_J2",
+   "datasheet_name": "VSSA",
+   "figure2_name": "VSSA",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "J3",
+   "pin": "VDDA1P3_RX_SYNTH",
+   "datasheet_name": "VDDA1P3_RX_SYNTH",
+   "figure2_name": "VDDA1P3_RX_SYNTH",
+   "figure2_class": "dc_power",
+   "type": "I",
+   "group": "supply_1p3"
+  },
+  {
+   "ball": "J4",
+   "pin": "SPI_DI",
+   "datasheet_name": "SPI_DI",
+   "figure2_name": "SPI_DI",
+   "figure2_class": "digital_io",
+   "type": "I",
+   "group": "spi"
+  },
+  {
+   "ball": "J5",
+   "pin": "SPI_CLK",
+   "datasheet_name": "SPI_CLK",
+   "figure2_name": "SPI_CLK",
+   "figure2_class": "digital_io",
+   "type": "I",
+   "group": "spi"
+  },
+  {
+   "ball": "J6",
+   "pin": "CLK_OUT",
+   "datasheet_name": "CLK_OUT",
+   "figure2_name": "CLK_OUT",
+   "figure2_class": "digital_io",
+   "type": "O",
+   "group": "control"
+  },
+  {
+   "ball": "J7",
+   "pin": "P1_D10_RX_D5_N",
+   "datasheet_name": "P1_D10/RX_D5_N",
+   "figure2_name": "P1_D10/RX_D5_N",
+   "figure2_class": "digital_io",
+   "type": "I/O",
+   "group": "data_port"
+  },
+  {
+   "ball": "J8",
+   "pin": "P1_D9_RX_D4_P",
+   "datasheet_name": "P1_D9/RX_D4_P",
+   "figure2_name": "P1_D9/RX_D4_P",
+   "figure2_class": "digital_io",
+   "type": "I/O",
+   "group": "data_port"
+  },
+  {
+   "ball": "J9",
+   "pin": "P1_D7_RX_D3_P",
+   "datasheet_name": "P1_D7/RX_D3_P",
+   "figure2_name": "P1_D7/RX_D3_P",
+   "figure2_class": "digital_io",
+   "type": "I/O",
+   "group": "data_port"
+  },
+  {
+   "ball": "J10",
+   "pin": "P1_D5_RX_D2_P",
+   "datasheet_name": "P1_D5/RX_D2_P",
+   "figure2_name": "P1_D5/RX_D2_P",
+   "figure2_class": "digital_io",
+   "type": "I/O",
+   "group": "data_port"
+  },
+  {
+   "ball": "J11",
+   "pin": "P1_D3_RX_D1_P",
+   "datasheet_name": "P1_D3/RX_D1_P",
+   "figure2_name": "P1_D3/RX_D1_P",
+   "figure2_class": "digital_io",
+   "type": "I/O",
+   "group": "data_port"
+  },
+  {
+   "ball": "J12",
+   "pin": "P1_D1_RX_D0_P",
+   "datasheet_name": "P1_D1/RX_D0_P",
+   "figure2_name": "P1_D1/RX_D0_P",
+   "figure2_class": "digital_io",
+   "type": "I/O",
+   "group": "data_port"
+  },
+  {
+   "ball": "K1",
+   "pin": "RXC_P",
+   "datasheet_name": "RXC_P",
+   "figure2_name": "RXC_P",
+   "figure2_class": "analog_io",
+   "type": "I",
+   "group": "rf_rx"
+  },
+  {
+   "ball": "K2",
+   "pin": "VSSA_K2",
+   "datasheet_name": "VSSA",
+   "figure2_name": "VSSA",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "K3",
+   "pin": "VDDA1P3_TX_SYNTH",
+   "datasheet_name": "VDDA1P3_TX_SYNTH",
+   "figure2_name": "VDDA1P3_TX_SYNTH",
+   "figure2_class": "dc_power",
+   "type": "I",
+   "group": "supply_1p3"
+  },
+  {
+   "ball": "K4",
+   "pin": "VDDA1P3_BB",
+   "datasheet_name": "VDDA1P3_BB",
+   "figure2_name": "VDDA1P3_BB",
+   "figure2_class": "dc_power",
+   "type": "I",
+   "group": "supply_1p3"
+  },
+  {
+   "ball": "K5",
+   "pin": "RESETB",
+   "datasheet_name": "RESETB",
+   "figure2_name": "RESETB",
+   "figure2_class": "digital_io",
+   "type": "I",
+   "group": "control"
+  },
+  {
+   "ball": "K6",
+   "pin": "SPI_ENB",
+   "datasheet_name": "SPI_ENB",
+   "figure2_name": "SPI_ENB",
+   "figure2_class": "digital_io",
+   "type": "I",
+   "group": "spi"
+  },
+  {
+   "ball": "K7",
+   "pin": "P1_D8_RX_D4_N",
+   "datasheet_name": "P1_D8/RX_D4_N",
+   "figure2_name": "P1_D8/RX_D4_N",
+   "figure2_class": "digital_io",
+   "type": "I/O",
+   "group": "data_port"
+  },
+  {
+   "ball": "K8",
+   "pin": "P1_D6_RX_D3_N",
+   "datasheet_name": "P1_D6/RX_D3_N",
+   "figure2_name": "P1_D6/RX_D3_N",
+   "figure2_class": "digital_io",
+   "type": "I/O",
+   "group": "data_port"
+  },
+  {
+   "ball": "K9",
+   "pin": "P1_D4_RX_D2_N",
+   "datasheet_name": "P1_D4/RX_D2_N",
+   "figure2_name": "P1_D4/RX_D2_N",
+   "figure2_class": "digital_io",
+   "type": "I/O",
+   "group": "data_port"
+  },
+  {
+   "ball": "K10",
+   "pin": "P1_D2_RX_D1_N",
+   "datasheet_name": "P1_D2/RX_D1_N",
+   "figure2_name": "P1_D2/RX_D1_N",
+   "figure2_class": "digital_io",
+   "type": "I/O",
+   "group": "data_port"
+  },
+  {
+   "ball": "K11",
+   "pin": "P1_D0_RX_D0_N",
+   "datasheet_name": "P1_D0/RX_D0_N",
+   "figure2_name": "P1_D0/RX_D0_N",
+   "figure2_class": "digital_io",
+   "type": "I/O",
+   "group": "data_port"
+  },
+  {
+   "ball": "K12",
+   "pin": "VSSD_K12",
+   "datasheet_name": "VSSD",
+   "figure2_name": "VSSD",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "L1",
+   "pin": "RXC_N",
+   "datasheet_name": "RXC_N",
+   "figure2_name": "RXC_N",
+   "figure2_class": "analog_io",
+   "type": "I",
+   "group": "rf_rx"
+  },
+  {
+   "ball": "L2",
+   "pin": "VSSA_L2",
+   "datasheet_name": "VSSA",
+   "figure2_name": "VSSA",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "L3",
+   "pin": "VSSA_L3",
+   "datasheet_name": "VSSA",
+   "figure2_name": "VSSA",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "L4",
+   "pin": "RBIAS",
+   "datasheet_name": "RBIAS",
+   "figure2_name": "RBIAS",
+   "figure2_class": "analog_io",
+   "type": "I",
+   "group": "bias"
+  },
+  {
+   "ball": "L5",
+   "pin": "AUXADC",
+   "datasheet_name": "AUXADC",
+   "figure2_name": "AUXADC",
+   "figure2_class": "analog_io",
+   "type": "I",
+   "group": "aux"
+  },
+  {
+   "ball": "L6",
+   "pin": "SPI_DO",
+   "datasheet_name": "SPI_DO",
+   "figure2_name": "SPI_DO",
+   "figure2_class": "digital_io",
+   "type": "O",
+   "group": "spi"
+  },
+  {
+   "ball": "L7",
+   "pin": "VSSA_L7",
+   "datasheet_name": "VSSA",
+   "figure2_name": "VSSA",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "L8",
+   "pin": "VSSA_L8",
+   "datasheet_name": "VSSA",
+   "figure2_name": "VSSA",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "L9",
+   "pin": "VSSA_L9",
+   "datasheet_name": "VSSA",
+   "figure2_name": "VSSA",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "L10",
+   "pin": "VSSA_L10",
+   "datasheet_name": "VSSA",
+   "figure2_name": "VSSA",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "L11",
+   "pin": "VSSA_L11",
+   "datasheet_name": "VSSA",
+   "figure2_name": "VSSA",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "L12",
+   "pin": "VSSA_L12",
+   "datasheet_name": "VSSA",
+   "figure2_name": "VSSA",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "M1",
+   "pin": "RXA_P",
+   "datasheet_name": "RXA_P",
+   "figure2_name": "RXA_P",
+   "figure2_class": "analog_io",
+   "type": "I",
+   "group": "rf_rx"
+  },
+  {
+   "ball": "M2",
+   "pin": "RXA_N",
+   "datasheet_name": "RXA_N",
+   "figure2_name": "RXA_N",
+   "figure2_class": "analog_io",
+   "type": "I",
+   "group": "rf_rx"
+  },
+  {
+   "ball": "M3",
+   "pin": "NC_M3",
+   "datasheet_name": "NC",
+   "figure2_name": "NC",
+   "figure2_class": "no_connect",
+   "type": "NC",
+   "group": "no_connect"
+  },
+  {
+   "ball": "M4",
+   "pin": "VSSA_M4",
+   "datasheet_name": "VSSA",
+   "figure2_name": "VSSA",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "M5",
+   "pin": "TX_MON",
+   "datasheet_name": "TX_MON",
+   "figure2_name": "TX_MON",
+   "figure2_class": "analog_io",
+   "type": "I",
+   "group": "rf_tx_mon"
+  },
+  {
+   "ball": "M6",
+   "pin": "VSSA_M6",
+   "datasheet_name": "VSSA",
+   "figure2_name": "VSSA",
+   "figure2_class": "ground",
+   "type": "I",
+   "group": "ground"
+  },
+  {
+   "ball": "M7",
+   "pin": "TXA_P",
+   "datasheet_name": "TXA_P",
+   "figure2_name": "TXA_P",
+   "figure2_class": "analog_io",
+   "type": "O",
+   "group": "rf_tx"
+  },
+  {
+   "ball": "M8",
+   "pin": "TXA_N",
+   "datasheet_name": "TXA_N",
+   "figure2_name": "TXA_N",
+   "figure2_class": "analog_io",
+   "type": "O",
+   "group": "rf_tx"
+  },
+  {
+   "ball": "M9",
+   "pin": "TXB_P",
+   "datasheet_name": "TXB_P",
+   "figure2_name": "TXB_P",
+   "figure2_class": "analog_io",
+   "type": "O",
+   "group": "rf_tx"
+  },
+  {
+   "ball": "M10",
+   "pin": "TXB_N",
+   "datasheet_name": "TXB_N",
+   "figure2_name": "TXB_N",
+   "figure2_class": "analog_io",
+   "type": "O",
+   "group": "rf_tx"
+  },
+  {
+   "ball": "M11",
+   "pin": "XTALP",
+   "datasheet_name": "XTALP",
+   "figure2_name": "XTALP",
+   "figure2_class": "analog_io",
+   "type": "I",
+   "group": "reference_clock"
+  },
+  {
+   "ball": "M12",
+   "pin": "XTALN",
+   "datasheet_name": "XTALN",
+   "figure2_name": "XTALN",
+   "figure2_class": "analog_io",
+   "type": "I",
+   "group": "reference_clock"
+  }
+ ]
+}

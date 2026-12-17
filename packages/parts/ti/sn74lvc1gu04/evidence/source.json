@@ -1,0 +1,49 @@
+{
+  "part": "SN74LVC1GU04DBVR",
+  "source_url": "https://www.ti.com/lit/ds/symlink/sn74lvc1gu04.pdf",
+  "source_revision": "SCES215Y, April 1999, revised December 2017",
+  "pages": 49,
+  "local_source_sha256": "09883f3753c1bb6eb8e749a813e03456056de7ab8d0880784ef3d435ae93fc58",
+  "retrieved": "2026-12-03 with curl from ti.com",
+  "locator": "p3 DBV pin configuration and functions; p5 absolute maximum ratings, ESD, recommended operating conditions; p6 electrical characteristics; p10 8.3.6 unbuffered logic; p11 9.1-9.2 Figure 5; p12 Figure 6 ICC vs frequency and power supply recommendations; p15 orderable addendum; pp39-41 DBV0005A",
+  "package": {
+    "name": "DBV, SOT-23 5-pin, 2.90 x 1.60 mm body (p1)",
+    "drawing": "DBV0005A (pp39-41)",
+    "footprint": "Package_TO_SOT_SMD:SOT-23-5"
+  },
+  "electrical": {
+    "vcc_v": [1.65, 5.5],
+    "vcc_abs_v": [-0.5, 6.5],
+    "vi_v": [0, 5.5],
+    "vi_abs_v": [-0.5, 6.5],
+    "vo_v": "0 to VCC",
+    "vo_abs_v": "-0.5 to VCC + 0.5",
+    "io_abs_ma": 50,
+    "vcc_gnd_current_abs_ma": 100,
+    "tj_max_c": 150,
+    "ta_c": [-40, 125],
+    "vih": "0.75 x VCC at IO = -100 uA",
+    "vil": "0.25 x VCC at IO = 100 uA",
+    "ioh_iol_ma_at_3v": 24,
+    "icc_ua_max_static": 10,
+    "ci_pf_typ": 7,
+    "tpd_ns_3v3_85c": [1.1, 3.0],
+    "cpd_pf_3v3": 13,
+    "esd": "HBM +/-2000 V, CDM +/-1000 V"
+  },
+  "oscillator_use": {
+    "p10_8.3.6": "unbuffered inverter is commonly used in oscillator circuits because of its lower total gain",
+    "p11_figure_5": "Pierce crystal oscillator: RF ~2.2 MOhm from Y to A, RS ~1 kOhm series at Y, C1 = C2 ~32 pF, crystal CL 16 pF, followed by an SN74LVC1G14 Schmitt buffer driving 50 pF",
+    "note": "p11 application information is not part of the TI component specification",
+    "linear_bias_current": "not specified; p12 Figure 6 shows ICC rising with frequency (oscillator circuit) but gives no self-biased class-A current"
+  },
+  "pins": [
+    [1, "NC", "none", "none"],
+    [2, "A", "digital", "input"],
+    [3, "GND", "ground", "input"],
+    [4, "Y", "digital", "output"],
+    [5, "VCC", "power", "input"]
+  ],
+  "production_publishable": false,
+  "remaining": ["consumer pinned land-pattern review against DBV0005A", "measured self-biased supply current and duty cycle", "prototype verification"]
+}

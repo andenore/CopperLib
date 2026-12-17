@@ -1,0 +1,96 @@
+{
+  "part": "SKY13374_397LF",
+  "scope": "package, pin, rating and land-pattern transcription; no RF layout qualification",
+  "production_publishable": false,
+  "source_url": "https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/601-700/SKY13374_397LF_201447L.pdf",
+  "source_revision": "201447L, September 18, 2015",
+  "sha256": "fd2aff57e27adddaaa0d7e6d3e393ec9bc8c587876ab2b21790c06180e37426a",
+  "cache_path": "cache/sdr-rf/SKY13374_397LF_201447L.pdf",
+  "verification": "re-downloaded from skyworksinc.com on 2026-12-03; hash identical to the earlier cache copy; Figures 2, 8 and Table 4 inspected as rendered pages",
+  "lifecycle": "Skyworks product page (2026-12-03): Product Lifecycle In Production",
+  "truth_table": {
+    "V1=0,V2=0": "shutdown (5 uA typ)",
+    "V1=1,V2=0": "RF1-RF2",
+    "V1=0,V2=1": "RF1-RF3",
+    "V1=1,V2=1": "undefined"
+  },
+  "logic_levels_v": {
+    "high": [
+      1.65,
+      3.0
+    ],
+    "low_table3": [
+      0,
+      0.3
+    ],
+    "low_table4_note": [
+      -0.1,
+      0
+    ]
+  },
+  "absolute_max": {
+    "vbatt_v": [
+      2.5,
+      4.8
+    ],
+    "vctl_v": [
+      1.65,
+      3.0
+    ],
+    "input_power_dbm": 39,
+    "operating_c": [
+      -40,
+      85
+    ]
+  },
+  "rf_typ": {
+    "insertion_loss_db": {
+      "0.0003-1.0 GHz": 0.35,
+      "1.0-2.2 GHz": 0.45,
+      "2.2-3.0 GHz": 0.5,
+      "4.9-6.0 GHz": 0.8
+    },
+    "insertion_loss_max_db": {
+      "0.0003-1.0 GHz": 0.4,
+      "1.0-2.2 GHz": 0.55,
+      "2.2-3.0 GHz": 0.6,
+      "4.9-6.0 GHz": 1.0
+    },
+    "isolation_db": {
+      "0.0003-2.2 GHz": 34,
+      "2.2-3.0 GHz": 28,
+      "4.9-6.0 GHz": 22
+    },
+    "return_loss_db": 17,
+    "ip0p1db_dbm": 39,
+    "iip3_dbm": 68,
+    "switching_ns": 1200,
+    "startup_us": 20
+  },
+  "dc_blocking": "Functional description: internal negative voltage generator; no external DC blocking capacitors required on the RF ports. No maximum DC level on RF1/RF2/RF3 is specified: keep external DC off the RF ports.",
+  "land_pattern_mm": {
+    "source": "Figure 8",
+    "lands": "12 x 0.200 x 0.440, inner edge 0.710 from centre, 0.500 pitch",
+    "exposed_solder_area": "0.76 x 0.76 (2X 0.380 from centre), R0.20 pin-1 notch not reproduced"
+  },
+  "package_mm": {
+    "body": "2.00 x 2.00",
+    "height": "0.55 +0.05/-0.04",
+    "exposed_pad": "0.92 +0.10/-0.15 square"
+  },
+  "pins": {
+    "1": "NC",
+    "2": "RF1",
+    "3": "GND_3",
+    "4": "GND_4",
+    "5": "RF3",
+    "6": "GND_6",
+    "7": "V1",
+    "8": "V2",
+    "9": "VBATT",
+    "10": "GND_10",
+    "11": "RF2",
+    "12": "GND_12",
+    "13": "EP"
+  }
+}

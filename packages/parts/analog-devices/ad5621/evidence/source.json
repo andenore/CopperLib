@@ -1,0 +1,94 @@
+{
+  "part": "AD5621BKSZ",
+  "orderable": [
+    "AD5621BKSZ-REEL7",
+    "AD5621BKSZ-500RL7"
+  ],
+  "source_url": "https://www.analog.com/media/en/technical-documentation/data-sheets/AD5601_5611_5621.pdf",
+  "source_revision": "Rev. I",
+  "pages": 21,
+  "local_source_sha256": "05bad4273b7f5318d1066ceff1e616c95ea982af6834a5f805c5d0653875d021",
+  "locator": "p3-4 Table 2; p5 Table 4; p6 Figure 3, Table 5; p14-16 serial interface, Table 6 power-down; p20 Figure 54 KS-6; p21 ordering guide",
+  "package": {
+    "name": "KS-6 6-lead SC70 (JEDEC MO-203-AB)",
+    "body_mm": [
+      2.0,
+      1.25
+    ],
+    "lead_span_mm": 2.1,
+    "pitch_mm": 0.65,
+    "lead_width_mm": [
+      0.15,
+      0.3
+    ],
+    "height_max_mm": 1.1,
+    "footprint": "Package_TO_SOT_SMD:SOT-363_SC-70-6",
+    "footprint_note": "KiCad SOT-363_SC-70-6 (kicad-footprints 7ebfa6b): 6 pads 0.65 x 0.40 mm at x = +/-0.95 mm, 0.65 mm pitch; pin order matches Figure 3"
+  },
+  "electrical": {
+    "vdd_v": [
+      2.7,
+      5.5
+    ],
+    "vdd_abs_max_v": 7.0,
+    "digital_inputs_abs_max": "VDD + 0.3 V",
+    "vinh_min_v_at_vdd_2v7_3v6": 1.4,
+    "vinl_max_v_at_vdd_2v7_3v6": 0.6,
+    "output_range": "0 V to VDD (reference derived from VDD)",
+    "transfer": "VOUT = VDD * D / 4096",
+    "inl_lsb_b_grade": 1,
+    "settling_us_typ": 6,
+    "capacitive_load_pf": {
+      "rl_open": 470,
+      "rl_2k": 1000
+    },
+    "power_on": "0 V with brownout detection",
+    "sclk_max_mhz": 30,
+    "spi_frame": "16 bits, MSB first, data on SCLK falling edges while SYNC_N low; DB15 PD1, DB14 PD0, DB13..DB2 = D11..D0, DB1..DB0 don't care; update after the 16th falling edge; SYNC_N high early aborts",
+    "power_down_modes": {
+      "00": "normal",
+      "01": "1 kohm to GND",
+      "10": "100 kohm to GND",
+      "11": "three-state"
+    }
+  },
+  "qualification": "Pin and package transcription only; DAC noise into the VCTCXO control node is a board question.",
+  "pins": [
+    [
+      1,
+      "SYNC_N",
+      "digital",
+      "input"
+    ],
+    [
+      2,
+      "SCLK",
+      "digital,clock",
+      "input"
+    ],
+    [
+      3,
+      "SDIN",
+      "digital",
+      "input"
+    ],
+    [
+      4,
+      "VDD",
+      "power",
+      "input"
+    ],
+    [
+      5,
+      "GND",
+      "ground",
+      "input"
+    ],
+    [
+      6,
+      "VOUT",
+      "analog",
+      "output"
+    ]
+  ]
+}

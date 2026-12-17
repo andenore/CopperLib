@@ -1,0 +1,26 @@
+{
+  "part": "BM04B-SRSS-TB(LF)(SN)",
+  "source_url": "https://www.jst-mfg.com/product/pdf/eng/eSH.pdf",
+  "source_revision": "undated web catalogue",
+  "source_sha256": "ea3071ca5ee5a6069eba534fa39a10f34c9fb742ee42135a69ab4156bfa0f5de",
+  "local_copy": "cache/sdr-power/dl2/eSH.pdf (identical to cache/sdr-power/dl/jst_esh.pdf)",
+  "specifications": {
+    "current_a": 1.0,
+    "current_condition": "AC/DC, AWG #28",
+    "voltage_v": 50,
+    "temperature_c": [-25, 85],
+    "contact_resistance_mohm_max": 20,
+    "withstanding_vac_1min": 500,
+    "wire_awg": [32, 28]
+  },
+  "header_drawing_mm": {"A_pin_span": 3.0, "B_body": 6.0, "pitch": 1.0, "height_top_entry": 4.25, "reel_qty": 1500},
+  "pins": [[1, "P1"], [2, "P2"], [3, "P3"], [4, "P4"], ["MP", "MP (two reinforcement lands)"]],
+  "footprint": "KiCad Connector_JST:JST_SH_BM04B-SRSS-TB_1x04-1MP_P1.00mm_Vertical at kicad-footprints 7ebfa6b23cc292a56f751b7b5f4a0e12eeef69dd; descr cites eSH.pdf; pads 1-4 0.6 x 1.55 mm at x = -1.5..1.5, y = 1.325; MP 1.2 x 1.8 mm at x = +/-2.8, y = -1.2",
+  "footprint_check": "Pad pitch and A = 3.0 mm match the catalogue. The catalogue has no PC-board layout for the SH header, so the land sizes and MP positions come from KiCad's generator and were not checked against a JST drawing.",
+  "cm5_fan_pinout": {
+    "source": "Raspberry Pi CM5 IO Board data sheet (https://datasheets.raspberrypi.com/cm5/cm5io-datasheet.pdf), J14 JST_SHBM04B-SRSS-TB",
+    "sha256": "4fd7f9edea384ccec4710943a886c5cd922dcdcd3b17f519325d3c70933f8f8e",
+    "pins": {"1": "+5V", "2": "PWM", "3": "GND", "4": "TACHO"}
+  },
+  "existing_library": "packages/parts/jst had only PH and XH headers; no SH part existed"
+}

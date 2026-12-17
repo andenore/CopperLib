@@ -1,0 +1,22 @@
+// SN74LVC1GU04 single unbuffered inverter, DBV (5-pin SOT-23) only; R = 3000-piece reel.
+// SCES215Y p3 DBV pins (NC: no internal connection); p5 absolute maximum and recommended
+// operating conditions; p10-11 unbuffered/oscillator use and Figure 5; p12 bypass; DBV0005A drawing.
+part SN74LVC1GU04DBVR {
+    category = "logic.inverter.unbuffered";
+    manufacturer = "Texas Instruments";
+    footprint = "Package_TO_SOT_SMD:SOT-23-5";
+    source_document = "SN74LVC1GU04 Single Inverter Gate";
+    source_revision = "SCES215Y, April 1999, revised December 2017";
+    source_location = "p3 DBV pin configuration and functions; p5 absolute maximum ratings and recommended operating conditions; p6 electrical characteristics; p10 unbuffered logic; p11 Figure 5 typical application; p12 power supply recommendations; DBV0005A drawing";
+    source_url = "https://www.ti.com/lit/ds/symlink/sn74lvc1gu04.pdf";
+    source_checksum = "sha256:09883f3753c1bb6eb8e749a813e03456056de7ab8d0880784ef3d435ae93fc58";
+    // p3: no internal connection; left open here.
+    pin NC { number = "1"; connection = do_not_connect; }
+    // p5: VI 0 to 5.5 V recommended, -0.5 to 6.5 V absolute; input overvoltage tolerant.
+    pin A { number = "2"; domains = "digital"; directions = "input"; voltage_min = 0V; voltage_max = 5.5V; absolute_max = 6.5V; }
+    pin GND { number = "3"; domains = "ground"; directions = "input"; }
+    // p5: VO 0 to VCC; absolute -0.5 V to VCC + 0.5 V; IO +/-50 mA continuous.
+    pin Y { number = "4"; domains = "digital"; directions = "output"; }
+    // p5: 1.65 V to 5.5 V; absolute -0.5 V to 6.5 V.
+    pin VCC { number = "5"; domains = "power"; directions = "input"; voltage_min = 1.65V; voltage_max = 5.5V; absolute_max = 6.5V; }
+}

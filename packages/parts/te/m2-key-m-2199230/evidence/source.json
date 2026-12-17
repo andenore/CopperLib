@@ -1,0 +1,181 @@
+{
+  "part": "1-2199230-4",
+  "description": "TE M.2 (NGFF) socket, 0.5 mm pitch, Key M, 4.2 mm high, 10 u-inch Au (TE: M.2 0.5PITCH 4.2H KEY M 10U'' AU)",
+  "product_page": "https://www.te.com/en/product-1-2199230-4.html",
+  "lifecycle": "TE product page: ACTIVE, in stock at distributors (checked 2026-12-03)",
+  "ratings": {
+    "voltage_vac": 50,
+    "current_a_per_contact": 0.5,
+    "temperature_c": [
+      -40,
+      85
+    ]
+  },
+  "sources": {
+    "application_spec": {
+      "doc": "114-115006 Rev C (04JAN23)",
+      "url": "https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=114-115006&DocType=Specification%20Or%20Standard&DocLang=English&DocFormat=pdf&PartCntxt=1-2199230-4",
+      "sha256": "3919d7af08573732ab864840b67a9a8520405a29e90d886ae5fef236d76586eb",
+      "note": "te.com refuses curl; fetched, hashed and read inside a browser page on te.com; not saved locally. Figure 2 is a raster image (833 px wide) and its dimensions were read from that image."
+    },
+    "quick_reference_guide": {
+      "doc": "1-1773702-1 (M.2 connector QRG)",
+      "sha256": "d8f58c5892aec2ef9505032a774ee9a4da52c3d9363604440bd3125a76f02012",
+      "note": "browser-read on te.com; not saved locally. 2199230 family: 4.2 mm max height (4.1 nominal), card centreline 2.94 mm above the PCB, card bottom 2.48 mm above the PCB.",
+      "url": "https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=1-1773702-1NGFFQRG-EN&DocType=Data%20Sheet&DocLang=English&DocFormat=pdf&PartCntxt=1-2199230-4"
+    },
+    "customer_drawing": "Not published: te.com returned HTTP 500 for the 1-2199230-4 customer drawing",
+    "pinout_host_table": {
+      "doc": "Radxa ROCK 5B v1.45 schematic, M.2 M key page",
+      "url": "https://dl.radxa.com/rock5/5b/docs/hw/radxa_rock_5b_v1450_schematic.pdf",
+      "sha256": "b4d67828ebcae0837a833b19d8791935f38d7246d2591cc99b2da63fbb400c82",
+      "local_copy": "cache/sdr-power/host/r5b.pdf"
+    },
+    "pinout_cross_check": {
+      "doc": "Raspberry Pi Compute Module 5 IO Board data sheet, Figure 6 (M.2 M key)",
+      "url": "https://datasheets.raspberrypi.com/cm5/cm5io-datasheet.pdf",
+      "sha256": "4fd7f9edea384ccec4710943a886c5cd922dcdcd3b17f519325d3c70933f8f8e",
+      "local_copy": "cache/sdr-power/dl2/cm5io-datasheet.pdf"
+    }
+  },
+  "land_pattern_figure2_mm": {
+    "origin": "centre line through the two locating holes; +y towards the even row and the solder pegs",
+    "odd_contacts": "1..75 at y = -1.55, x = -9.25 + (n - 1) * 0.25 (pin 1 at -9.25, pin 75 at +9.25)",
+    "even_contacts": "2..74 at y = +1.09, x = -9.25 + (n - 1) * 0.25 (pin 2 at -9.00, pin 74 at +9.00)",
+    "contact_land": "0.30 +/-0.03 x 1.50 +/-0.03",
+    "row_gap_reference": 1.14,
+    "key_m": "positions 59..66 have no contact; their lands are omitted (CopperLib inference: Figure 2 is the generic layout for all keys)",
+    "locating_holes_npth": [
+      {
+        "x": -11,
+        "y": 0,
+        "dia": "1.10 +/-0.05",
+        "side": "pin 1"
+      },
+      {
+        "x": 11,
+        "y": 0,
+        "dia": "1.60 +/-0.05",
+        "side": "pin 75"
+      }
+    ],
+    "solder_pegs": [
+      {
+        "x": -11.385,
+        "y": 4.97,
+        "size": "1.20 +/-0.03 x 2.75 +/-0.03"
+      },
+      {
+        "x": 11.385,
+        "y": 4.97,
+        "size": "1.20 +/-0.03 x 2.75 +/-0.03"
+      }
+    ],
+    "unresolved": "a 21 +/-0.05 dimension in Figure 2 whose reference could not be resolved from the image"
+  },
+  "pin_map": {
+    "GND": [
+      1,
+      3,
+      9,
+      15,
+      21,
+      27,
+      33,
+      39,
+      45,
+      51,
+      57,
+      71,
+      73,
+      75
+    ],
+    "3.3V": [
+      2,
+      4,
+      12,
+      14,
+      16,
+      18,
+      70,
+      72,
+      74
+    ],
+    "lane3": {
+      "PERn3": 5,
+      "PERp3": 7,
+      "PETn3": 11,
+      "PETp3": 13
+    },
+    "lane2": {
+      "PERn2": 17,
+      "PERp2": 19,
+      "PETn2": 23,
+      "PETp2": 25
+    },
+    "lane1": {
+      "PERn1": 29,
+      "PERp1": 31,
+      "PETn1": 35,
+      "PETp1": 37
+    },
+    "lane0": {
+      "PERn0/SATA-B+": 41,
+      "PERp0/SATA-B-": 43,
+      "PETn0/SATA-A-": 47,
+      "PETp0/SATA-A+": 49
+    },
+    "refclk": {
+      "REFCLKn": 53,
+      "REFCLKp": 55
+    },
+    "sideband": {
+      "DAS/DSS#/LED1#": 10,
+      "DEVSLP": 38,
+      "PERST#": 50,
+      "CLKREQ#": 52,
+      "PEWAKE#": 54,
+      "SUSCLK": 68,
+      "PEDET": 69
+    },
+    "NC": [
+      6,
+      8,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30,
+      32,
+      34,
+      36,
+      40,
+      42,
+      44,
+      46,
+      48,
+      56,
+      58,
+      67
+    ],
+    "key": [
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66
+    ],
+    "unverified": "Later M.2 revisions name 40/42/44 SMB_CLK/SMB_DATA/ALERT# and 56/58 MFG_DATA/MFG_CLOCK; the host tables used show them N/C"
+  },
+  "direction": "CM5IO Figure 6 wires CM5 PCIe TX to pins 47/49 (PET0) and RX to 41/43 (PER0), with intra-pair polarity swapped. PET is therefore host transmit and PER host receive; host AC-coupling capacitors go on PET.",
+  "standoffs": {
+    "status": "unresolved",
+    "reason": "The M.2 card mounting-hole positions for 2230/2242/2280 are in the PCI-SIG M.2 specification, which is member-only; only third-party mirrors exist, which this task may not use. TE does not publish a customer drawing for 1-2199230-4, and 114-115006 does not give standoff positions. The Raspberry Pi M.2 HAT+ product brief has only approximate outline dimensions.",
+    "unverified_lead": "A third-party design note puts the card datum 1.75 mm from the socket's locating-post line, with the standoff at the nominal card length from that datum; not used.",
+    "m2_hat_plus_brief_sha256": "8b3033e874997aa45b3921b2033948f8b5c83c1d3f9b6ca3fd6ba4b4bd9e0417"
+  }
+}

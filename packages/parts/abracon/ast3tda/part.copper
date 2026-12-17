@@ -1,0 +1,27 @@
+// Abracon AST3TDA-0000-T5: 38.4 MHz VCTCXO, HCMOS output, +/-0.28 ppm over -40 to +85 C,
+// 3.3 V supply, 7.0 x 5.0 x 2.2 mm ceramic SMD; T5 = 500 pieces per reel.
+// AST3TDA-0000-T data sheet revised 03-14-22: p1 maximum ratings and electrical
+// specifications, p2 continued (VOH/VOL, jitter, port impedance), p4 mechanical and solder pads.
+// The package also carries four no-connect terminals D1..D4 at the body edge midpoints; the
+// recommended solder-pad layout gives them no land, so they are not part pins.
+part AST3TDA_0000_T5 {
+    category = "clock.oscillator.vctcxo";
+    manufacturer = "Abracon";
+    // Exact MPN = "AST3TDA-0000-T5";
+    footprint = "footprints/Abracon_AST3TDA_7.0x5.0mm.kicad_mod";
+    // p4 side view and title block: 2.2 mm.
+    height = 2.2 mm;
+    source_document = "AST3TDA-0000-T Precision SMD VCTCXO";
+    source_revision = "Revised 03-14-22";
+    source_url = "https://abracon.com/datasheets/AST3TDA-0000.pdf";
+    source_location = "Revised 03-14-22 p1 maximum ratings and electrical specifications; p2 electrical continued; p4 mechanical dimensions, solder pad layout and pin functions";
+    source_checksum = "sha256:f35a8199a339bb4f2e5a14ba24366aaeeb379c1d1509727ae8db18b6df8686ab";
+    // Voltage control: 0 V to 3.3 V, centre 1.65 V, positive slope, >= 10 kohm, 6 kHz bandwidth,
+    // APR +/-5 ppm. Maximum rating 0 to 3.3 V: never drive Vc above 3.3 V.
+    pin VC { number = "1"; domains = "analog"; directions = "input"; voltage_min = 0V; voltage_max = 3.3V; absolute_max = 3.3V; }
+    pin GND { number = "2"; domains = "ground"; directions = "input"; }
+    // HCMOS output, VOH >= 2.97 V, VOL <= 0.4 V at 3.3 V into 10 pF; 45-55 % duty; 10 ns max rise/fall.
+    pin OUT { number = "3"; domains = "clock"; directions = "output"; }
+    // 3.13 V to 3.45 V (3.3 V typical), 15 mA max; maximum rating -0.5 V to 6 V.
+    pin VDD { number = "4"; domains = "power"; directions = "input"; voltage_min = 3.13V; voltage_max = 3.45V; absolute_max = 6V; }
+}

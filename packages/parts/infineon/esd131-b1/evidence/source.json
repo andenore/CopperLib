@@ -1,0 +1,70 @@
+{
+  "part": "ESD131_B1_W0201",
+  "scope": "ratings and land-pattern transcription; system ESD and RF loading not qualified",
+  "production_publishable": false,
+  "source_url": "https://www.infineon.com/assets/row/public/documents/30/49/infineon-esd131-b1-w0201-datasheet-en.pdf",
+  "source_revision": "v2.2, 2025-07-29",
+  "sha256": "d771d9f8bf156103a9e0c62c603e2a96b61dc7cf51f352551dfd9b568263c27e",
+  "cache_path": "cache/sdr-rf/infineon-esd131-b1-w0201-datasheet-en.pdf",
+  "verification": "re-downloaded from infineon.com on 2026-12-03; hash identical; package page footprint image downloaded and inspected",
+  "footprint_source": {
+    "url": "https://assets.infineon.com/is/image/infineon/infineon-sg-wll-2-3-fpd-png-footprint-en.png",
+    "page": "https://www.infineon.com/package/SG-WLL-2-3",
+    "sha256": "8cc3c3d44eaab303fb940d3d88b36b27891c20f3bd43ddda4d13b57291ff8f70",
+    "cache_path": "cache/sdr-rf/verify/wll23_fp.png (WebP content)"
+  },
+  "lifecycle": "infineon.com (2026-12-03): Active and preferred",
+  "replaces": {
+    "part": "ESD0P8RFL",
+    "status": "END OF LIFE (infineon.com product page)",
+    "datasheet": "https://www.infineon.com/assets/row/public/documents/30/49/infineon-esd0p8rfl-datasheet-en.pdf",
+    "datasheet_sha256": "f6b6dfce443ab2b1bda64e6913fb4a49f5dde977f85cabac2db7327c42b59694",
+    "facts": "TSLP-4-7 anti-parallel diode pair, 0.8 pF line capacitance at 1 GHz (0.4 pF per diode), 0.4 nH per diode, +/-20 kV, 2011-06-27"
+  },
+  "alternatives_rejected": {
+    "ESD101-B1-02EL": "not for new design (already in CopperLib as packages/parts/infineon/esd101-b1)",
+    "ESD103-B1-02ELS": "not for new design",
+    "ESD103-B1-02EL": "Active, but infineon.com links only the 02ELS data sheet; no 02EL source for its TSLP-2-20 data"
+  },
+  "electrical": {
+    "vwm_v": [
+      -5.5,
+      5.5
+    ],
+    "vbr_v": [
+      6,
+      8,
+      10.5
+    ],
+    "vh_v_typ": 1.9,
+    "ih_ma_typ": 25,
+    "leakage_na": {
+      "typ": 1,
+      "max": 100
+    },
+    "line_capacitance_pf": {
+      "1MHz_typ": 0.23,
+      "1MHz_max": 0.35,
+      "2.5GHz_typ": 0.2
+    },
+    "series_inductance_nh": "<0.1",
+    "vcl_tlp_v": {
+      "4A": 6,
+      "8A": 8.7,
+      "16A": 13.8,
+      "30A": 24.3
+    },
+    "rdyn_ohm": 0.66,
+    "iec61000_4_2_kv": 20,
+    "ipp_a": 3.5
+  },
+  "land_pattern_mm": {
+    "copper": "2 x 0.22 x 0.30, centres +/-0.185, NSMD",
+    "paste_lt_0.08mm_stencil": "0.18 x 0.25 R0.09",
+    "paste_0.08mm_stencil": "0.21 x 0.29 R0.1"
+  },
+  "pins": {
+    "1": "IO",
+    "2": "RETURN"
+  }
+}

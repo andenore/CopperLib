@@ -1,0 +1,87 @@
+{
+  "CYUSB3014_BZXC": {
+    "package": "121-ball FBGA 10 x 10 x 1.2 mm, 0.8 mm pitch (Cypress 001-54471 *F, package codes BK0AA/FBI121/T4A121)",
+    "footprint": "footprints/BGA-121_10x10mm_P0.8mm_Infineon.kicad_mod",
+    "footprint_sha256": "aeaafa29f1aeaf0ae25d3fdf83113f551fc33347f9fd50300383d27baee304e5",
+    "ball_table": "ball-table.json",
+    "counts": {
+      "balls": 121,
+      "VDD": 8,
+      "AVDD": 1,
+      "U3TXVDDQ": 1,
+      "U3RXVDDQ": 1,
+      "VIO1": 2,
+      "VIO2": 1,
+      "VIO3": 1,
+      "VIO4": 1,
+      "VIO5": 1,
+      "CVDDQ": 1,
+      "VBATT": 1,
+      "VBUS": 1,
+      "VSS": 14,
+      "AVSS": 1,
+      "U3VSSQ": 1,
+      "supply_balls": 20,
+      "ground_balls": 16,
+      "gpio_0_57": 58,
+      "no_connect": 1,
+      "unresolved": 1
+    },
+    "sources": [
+      {
+        "id": "datasheet",
+        "document": "CYUSB301X, CYUSB201X EZ-USB FX3 SuperSpeed USB Controller, 001-52136 Rev. *Z, 2022-09-29",
+        "url": "https://www.infineon.com/assets/row/public/documents/30/49/infineon-cyusb301x-cyusb201x-ez-usb-fx3-superspeed-usb-controller-datasheet-en.pdf",
+        "sha256": "50e75613444d8f4207a8234cf5f379485d2f0fc57ed4c1a329f74ad41af5ab37",
+        "cache": "cache/cyusb3014/fx3-datasheet.pdf",
+        "retrieved": "2026-12-03"
+      },
+      {
+        "id": "an70707",
+        "document": "AN70707 EZ-USB FX3/FX3S/SX3 hardware design guidelines and schematic checklist, 001-70707 Rev. *Q, 2021-10-26",
+        "url": "https://www.infineon.com/assets/row/public/documents/30/42/infineon-an70707---ez-usb-fx3-fx3s-sx3-hardware-design-guidelines-and-schematic-checklist-applicationnotes-en.pdf",
+        "sha256": "1099769817997cca4e1741cb4bcc4d5d0789b10aa6240d71f20d9f27af7ffa5d",
+        "cache": "cache/cyusb3014/an70707.pdf",
+        "retrieved": "2026-12-03"
+      },
+      {
+        "id": "an76405",
+        "document": "AN76405 EZ-USB FX3/FX3S boot options, 001-76405 Rev. *L, 2021-12-10",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-an76405--ez-usb-fx3-fx3s-boot-options-applicationnotes-en.pdf",
+        "sha256": "c19134464ab0f04794e1c419a3c729b8695d8039094f64e8e4024d03dc7ea944",
+        "cache": "cache/cyusb3014/an76405.pdf",
+        "retrieved": "2026-12-03"
+      }
+    ],
+    "facts": {
+      "ordering": "datasheet Table 24 p67: CYUSB3014-BZXC, USB 3.0, 512 kB SRAM, 32-bit GPIF II data bus, 0 to +70 degC, 121-ball BGA",
+      "package_drawing": "datasheet Figure 30 p66: A max 1.20, A1 min 0.15, D = E = 10.00 BSC, D1 = E1 = 8.00 BSC, MD = ME = 11, N = 121, ball b 0.25/0.30/0.35, eD = eE = 0.80 BSC, SD = SE = 0.00",
+      "land": "an70707 section 11 p20: BGA pad size 11 mil, solder mask size 11 mil, solder paste size 11 mil. Footprint land 0.28 mm (11 mil = 0.2794 mm) round, paste on the land; mask opening left to the board rule.",
+      "operating_supplies": "datasheet 17.2 p32 and Table 8 p33: VDD, AVDD, U3TXVDDQ, U3RXVDDQ 1.15..1.25 V; VIO1..VIO4, CVDDQ 1.7..3.6 V; VIO5 1.15..3.6 V; VBATT 3.2..6 V; VBUS 4.0..6 V",
+      "absolute_maximum": "datasheet 17.1 p32: VDD, AVDDQ 1.25 V; VIO1..VIO5 3.6 V; U3TXVDDQ, U3RXVDDQ 1.25 V; inputs and high-Z outputs VCC + 0.3 V; 20 mA per I/O; 100 mA cumulative short-circuit. CVDDQ, VBATT, VBUS not listed.",
+      "currents": "datasheet Table 8 p34: ICC core (AVDD + VDD) 200 mA max; ICC USB 60 mA max; suspend L1 core 1.5 mA / I/O 20 uA / USB 2 mA typ; L2 250 uA / 20 uA / 1.2 mA; standby L3 60 uA / 20 uA / 40 uA; L4 0 / 20 uA / 40 uA. an70707 4.2 p8: U3RXVDDQ/U3TXVDDQ inrush up to 800 mA for about 10 us. VIO currents depend on I/O use (datasheet p23 refers to KBA85505, not read).",
+      "supply_quality": "datasheet Table 8 p34: ramp 0.2..50 V/ms monotonic; noise 100 mV p-p on all supplies except AVDD, 20 mV p-p on AVDD. an70707 4.2: POR may fire if VDD is below 0.83 V for more than 200 ns; appendix B: AVDD, CVDD, U3TXVDDQ, U3RXVDDQ sources below 70 mV noise/ripple.",
+      "logic_levels": "datasheet Table 8 p33: VIH 0.625 x VCC (2.0 V <= VCC <= 3.6 V) or VCC - 0.4 V (1.7 V <= VCC <= 2.0 V), max VCC + 0.3 V; VIL -0.3 V..0.25 x VCC; VOH 0.9 x VCC at -100 uA; VOL 0.1 x VCC at +100 uA; leakage +-1 uA",
+      "pulls": "datasheet section 12 p24: firmware-controlled 50 k pull-up / 10 k pull-down on all digital I/O; TDI, TMS, TRST# fixed 50 k pull-up; TCK fixed 10 k pull-down",
+      "pmode": "datasheet Table 2 p17 (F = floating): F00 sync ADMux 16-bit; F11 USB boot; F1F I2C, USB on failure; 1FF I2C only; 0F1 SPI, USB on failure. an70707 Table 9 also lists Z01 async ADMUX 16-bit. an76405 Table 1: other combinations reserved.",
+      "spi_boot_pins": "an76405 Table 22 p29 and datasheet Table 7 p29: GPIO[53] SPI_SCK, GPIO[54] SPI_SSN, GPIO[55] SPI_MISO, GPIO[56] SPI_MOSI; CPOL = 0, CPHA = 0; about 10/20/30 MHz",
+      "fslc": "datasheet Table 3 p19, FSLC[2:0]: 000 19.2 MHz crystal; 100 19.2 MHz input clock; 101 26 MHz input clock; 110 38.4 MHz input clock; 111 52 MHz input clock",
+      "clock_input": "datasheet Table 4 p19: phase noise max -75 dB at 100 Hz, -104 at 1 kHz, -120 at 10 kHz, -128 at 100 kHz, -130 at 1 MHz offset; frequency deviation max 150 ppm; duty cycle 30..70 %; overshoot max 3 %; undershoot max -3 %; rise/fall max 3 ns. CVDDQ equals the CLKIN signal level, 1.8 V or 3.3 V (section 11 p21).",
+      "clk32": "datasheet Table 5 p20: optional 32 kHz watchdog clock; duty 40..60 %; deviation +-200 ppm; rise/fall max 200 ns",
+      "reset": "datasheet Table 23 p65: tRPW min 1 ms (clock or crystal); tRH min 5 ms; tRR 1 ms clock input / 5 ms crystal. Section 11 note p21: no specific power-up sequence; minimum power-on reset time 1 ms; domains must be stable.",
+      "usb_resistors": "datasheet Table 7 p29: R_usb3 200 ohm 1 % to GND; R_usb2 6.04 kohm 1 % to GND",
+      "vbus": "datasheet 3.3 p11: VBUS pin max 6 V, OVP needed above that. an70707 4 p7: USB I/O runs from an internal 3.3 V regulator fed by VBUS or VBATT; below 4.1 V on VBUS the device behaves as if no VBUS is connected and does not enumerate, or disconnects. datasheet errata 2 p71: self-powered USB boot needs a reset after the host connects.",
+      "decoupling": "an70707 Table 3 p8 and Figure 1 p6",
+      "ss_coupling": "an70707 12.1 pp21-22 and checklist p34-35: 0.1 uF AC coupling on the SS TX lines"
+    },
+    "unresolved": [
+      "D11: Table 7 lists O[60] (VIO5, output, description GPIO); Figure 6 labels the ball NC. Modeled as an unmodeled optional pad.",
+      "Table 7 prints nine PWR rows and one NC row with no ball number; Figure 6 accounts for all 121 balls.",
+      "VIH cannot be declared as one expression (two VCC ranges); thresholds for VIO5 below 1.7 V are not in Table 8.",
+      "Absolute maximum for CVDDQ, VBATT and VBUS is not listed in 17.1; VBUS 6 V is stated as the maximum input in section 3.3.",
+      "Drive mode of I2C_GPIO[58]/[59] is not stated in the pin list; no drive_modes declared.",
+      "Solder-mask opening, paste and assembly qualification of the 0.28 mm land; no 3D model bound.",
+      "Per-domain VIO current (KBA85505) and the IBIS model were not read."
+    ]
+  }
+}

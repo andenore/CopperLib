@@ -1,0 +1,130 @@
+{
+  "part": "TCM1_63AX_PLUS",
+  "scope": "pin map, ratings and typical data transcription; uses KiCad RF_Mini-Circuits:Mini-Circuits_DB1627 (pinned kicad-footprints 7ebfa6b) after comparison with PL-364 dimensions",
+  "production_publishable": false,
+  "source_url": "https://www.minicircuits.com/pdfs/TCM1-63AX+.pdf",
+  "source_revision": "REV. C, ECO-022395, 251120",
+  "sha256": "158414570e6f50235237b992fbfeb1eb8f45d4a801d636c39cbe6ac611a2f058",
+  "cache_path": "cache/sdr-rf/TCM1-63AX+.pdf",
+  "verification": "re-downloaded from minicircuits.com on 2026-12-03; hash identical to the earlier cache copy; pages 1-2 inspected as rendered pages",
+  "pin_connections": {
+    "primary_dot": "3",
+    "primary": "2",
+    "secondary_dot": "6",
+    "secondary": "4",
+    "gnd": "2",
+    "not_used": [
+      "1",
+      "5"
+    ]
+  },
+  "configuration": "K",
+  "electrical": {
+    "impedance_ratio": 1,
+    "frequency_mhz": [
+      10,
+      6000
+    ],
+    "insertion_loss_db": {
+      "typ": 1.3,
+      "max": 2.5
+    },
+    "amplitude_unbalance_db_typ": 0.5,
+    "phase_unbalance_deg_typ": 8,
+    "rf_power_w_max": 0.2,
+    "dc_current_ma_max": 30,
+    "operating_c": [
+      -40,
+      85
+    ]
+  },
+  "typical_data": [
+    {
+      "mhz": 10,
+      "il_db": 1.7,
+      "rl_db": 14.78,
+      "amp_db": 0.06,
+      "phase_deg": 1.15
+    },
+    {
+      "mhz": 100,
+      "il_db": 1.65,
+      "rl_db": 16.28,
+      "amp_db": 0.07,
+      "phase_deg": 1.32
+    },
+    {
+      "mhz": 500,
+      "il_db": 1.57,
+      "rl_db": 16.68,
+      "amp_db": 0.26,
+      "phase_deg": 5.05
+    },
+    {
+      "mhz": 1000,
+      "il_db": 1.4,
+      "rl_db": 16.9,
+      "amp_db": 0.46,
+      "phase_deg": 8.03
+    },
+    {
+      "mhz": 1500,
+      "il_db": 1.29,
+      "rl_db": 15.98,
+      "amp_db": 0.52,
+      "phase_deg": 9.87
+    },
+    {
+      "mhz": 2000,
+      "il_db": 1.29,
+      "rl_db": 13.74,
+      "amp_db": 0.57,
+      "phase_deg": 10.96
+    },
+    {
+      "mhz": 3000,
+      "il_db": 1.49,
+      "rl_db": 9.42,
+      "amp_db": 0.36,
+      "phase_deg": 10.99
+    },
+    {
+      "mhz": 4000,
+      "il_db": 1.2,
+      "rl_db": 11.09,
+      "amp_db": 0.28,
+      "phase_deg": 8.84
+    },
+    {
+      "mhz": 5000,
+      "il_db": 1.16,
+      "rl_db": 13.4,
+      "amp_db": 0.96,
+      "phase_deg": 5.19
+    },
+    {
+      "mhz": 6000,
+      "il_db": 1.8,
+      "rl_db": 10.73,
+      "amp_db": 1.39,
+      "phase_deg": 0.57
+    }
+  ],
+  "land_pattern_mm": {
+    "source": "page 2 PCB land pattern (PL-364)",
+    "pad": "0.76 x 1.65 (K x H)",
+    "pitch": 1.27,
+    "overall": 4.83,
+    "kicad_footprint": "RF_Mini-Circuits:Mini-Circuits_DB1627 pads 0.76 x 1.65 at x -1.27/0/1.27, y +/-1.59: matches"
+  },
+  "demo_layout": "PL-364: 0.044 in traces on Rogers RO4350B 0.020 in, ten 0.015 in ground vias, continuous bottom ground",
+  "dc": "Configuration K winding DC paths (secondary to ground) are not tabulated: unresolved",
+  "pins": {
+    "1": "NC_1",
+    "2": "PRI_GND",
+    "3": "PRI_DOT",
+    "4": "SEC",
+    "5": "NC_5",
+    "6": "SEC_DOT"
+  }
+}

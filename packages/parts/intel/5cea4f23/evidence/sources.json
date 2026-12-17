@@ -1,0 +1,157 @@
+{
+ "schema": "copperlib-source-manifest/v1",
+ "retrieved": "2026-12-03",
+ "note": "Downloaded from docs.altera.com (Altera's documentation centre; the former intel.com literature URLs now return 404). Files live in the ignored cache/5cea4/src/.",
+ "sources": [
+  {
+   "file": "5ceba4.txt",
+   "title": "Pin Information for the Cyclone V 5CEBA4 Device - TXT Format",
+   "revision": "PT-5CEBA4 1.1",
+   "bytes": 74683,
+   "sha256": "fbb503b1f31c18c341258873c7a4a7d4b261eee068af8b1fb37d56a3e051e8ec",
+   "download_url": "https://docs.altera.com/api/khub/documents/dPEs8B9W5ug3X87RWCnxOQ/content",
+   "page_url": "https://docs.altera.com/v/u/resources/655837/pin-information-for-the-cyclone-v-5ceba4-device-txt-format",
+   "used_for": "pin table (F484 section): evidence/pinout.json"
+  },
+  {
+   "file": "5ceba4.pdf",
+   "title": "Pin Information for the Cyclone V 5CEBA4 Device - PDF Format",
+   "revision": "PT-5CEBA4 1.1",
+   "bytes": 2184799,
+   "sha256": "1f90f10cfc820b6171a8f48d170a08fb0030477d306c916d2230430695854202",
+   "download_url": "https://docs.altera.com/api/khub/documents/1NKb_F4CYX7DE7fZeiacWA/content",
+   "page_url": "https://docs.altera.com/v/u/docs/771190/pin-information-for-the-cyclone-v-5ceba4-device-pdf-format",
+   "used_for": "same table as PDF; not parsed"
+  },
+  {
+   "file": "5cefa4.txt",
+   "title": "Pin Information for the Cyclone V 5CEFA4 Device - TXT Format",
+   "revision": "PT-5CEFA4 1.3",
+   "bytes": 71294,
+   "sha256": "fb984ad74da45f76eb602bcfc380e3056e0fb10e002536dc99ea4677391c345c",
+   "download_url": "https://docs.altera.com/api/khub/documents/oEJZ1BoBhZGGU1bQ0vwtTA/content",
+   "page_url": "https://docs.altera.com/v/u/resources/657101/pin-information-for-the-cyclone-v-5cefa4-device-txt-format",
+   "used_for": "5CEFA4F23 comparison (identical F484 ball functions)"
+  },
+  {
+   "file": "5ceba2.txt",
+   "title": "Pin Information for the Cyclone V 5CEBA2 Device - TXT Format",
+   "revision": "PT-5CEBA2 1.1",
+   "bytes": 74683,
+   "sha256": "4bb1b9360c7f18066724f3e7285a382da7c946fd710e911d0b9a0d35755da59b",
+   "download_url": "https://docs.altera.com/api/khub/documents/hoc4XYDgDwUrJwo_RQCu4w/content",
+   "page_url": "https://docs.altera.com/v/u/resources/655976/pin-information-for-the-cyclone-v-5ceba2-device-txt-format",
+   "used_for": "F484 migration comparison"
+  },
+  {
+   "file": "5ceba5.txt",
+   "title": "Pin Information for the Cyclone V 5CEBA5 Device - TXT Format",
+   "revision": "PT-5CEBA5 1.0",
+   "bytes": 46512,
+   "sha256": "e0a444b85f81de1267d0f1e7c34e16230367392671680a62399ee154e5b3edd1",
+   "download_url": "https://docs.altera.com/api/khub/documents/nSgk3NEY667vVHBcL9GVKA/content",
+   "page_url": "https://docs.altera.com/v/u/resources/656556/pin-information-for-the-cyclone-v-5ceba5-device-txt-format",
+   "used_for": "F484 migration comparison"
+  },
+  {
+   "file": "5ceba7.txt",
+   "title": "Pin Information for the Cyclone V 5CEBA7 Device - TXT Format",
+   "revision": "PT-5CEBA7 1.3",
+   "bytes": 148642,
+   "sha256": "9059b7de83b8ba2328c8d9e9eff55e343e12f4db059e8074deaf1c3c5e8a19c6",
+   "download_url": "https://docs.altera.com/api/khub/documents/aVHEdxaNM41Si1_Ldhe4vw/content",
+   "page_url": "https://docs.altera.com/v/u/resources/656628/pin-information-for-the-cyclone-v-5ceba7-device-txt-format",
+   "used_for": "F484 migration comparison"
+  },
+  {
+   "file": "5ceba9.txt",
+   "title": "Pin Information for the Cyclone V 5CEBA9 Device - TXT Format",
+   "revision": "PT-5CEBA9 1.2",
+   "bytes": 146955,
+   "sha256": "7ead117f361e4e864e82270899c23775f837b31dfee73c7bfcc3f0f2e21e58e0",
+   "download_url": "https://docs.altera.com/api/khub/documents/z2GaL3jXZJvAsrlIs20GCQ/content",
+   "page_url": "https://docs.altera.com/v/u/resources/656423/pin-information-for-the-cyclone-v-5ceba9-device-txt-format",
+   "used_for": "F484 migration comparison (first of its two F484 tables)"
+  },
+  {
+   "file": "cv_51002.pdf",
+   "title": "Cyclone V Device Datasheet",
+   "revision": "CV-51002 2023.05.23 (683801)",
+   "bytes": 1149608,
+   "sha256": "f425f231325c2d887f0b0da9f046c414fa1edb64a0f0c95246a0d6bbb826c2d6",
+   "download_url": "https://docs.altera.com/api/khub/maps/ntTO5vJ6KDUXytXn~tlAoA/attachments/QK3dxcxbO9rXCDOdJ3nW_w-ntTO5vJ6KDUXytXn~tlAoA/content",
+   "page_url": "https://docs.altera.com/v/u/docs/683801/current/cyclone-v-device-datasheet",
+   "used_for": "Table 4 recommended operating conditions pp. 8-9; Table 55 POR delay p. 69"
+  },
+  {
+   "file": "pcg-01014.pdf",
+   "title": "Cyclone V Device Family Pin Connection Guidelines",
+   "revision": "PCG-01014-3.2",
+   "bytes": 1288122,
+   "sha256": "c12b0b678b6133c8b723f77a3b825238a3e97b6d08ffd315df72a1e1ead4e343",
+   "download_url": "https://docs.altera.com/api/khub/documents/X_5uV7ALBVUdiiiPW8GoUA/content",
+   "page_url": "https://docs.altera.com/api/khub/documents/X_5uV7ALBVUdiiiPW8GoUA/content",
+   "used_for": "pin connection policy pp. 2-19, notes p. 39, Cyclone V E power example pp. 44-45"
+  },
+  {
+   "file": "cv_5v2.pdf",
+   "title": "Cyclone V Device Handbook Volume 1: Device Interfaces and Integration",
+   "revision": "CV-5V2 2023.10.18 (683375)",
+   "bytes": 2309203,
+   "sha256": "b9797fbd4f176f952e0a12e1e187ad3b179bc4f66fa3409bcf24db0a6eb498c4",
+   "download_url": "https://docs.altera.com/api/khub/maps/dvxWxDO1_JfCNh~DgmxAcw/attachments/ozHoJIyPFCMAkmEIi9_Cfw-dvxWxDO1_JfCNh~DgmxAcw/content",
+   "page_url": "https://docs.altera.com/v/u/docs/683375/current/cyclone-v-device-handbook-volume-1-device-interfaces-and-integration",
+   "used_for": "I/O chapter CV-52005 (Tables 5-9, 5-10, 5-14, 5-35, VCCPD sharing p. 5-19); configuration CV-52007 (Table 7-2 MSEL, Table 7-3, Figure 7-6); power CV-52010 Figure 10-3"
+  },
+  {
+   "file": "cv_51001.pdf",
+   "title": "Cyclone V Device Overview",
+   "revision": "683694 2026.03.16",
+   "bytes": 437841,
+   "sha256": "85f4aaa246bac245271706aa296dbd3643180fc4205ed7c8dc549f64318233b6",
+   "download_url": "https://docs.altera.com/api/khub/maps/uAn6p8hXRtTLPEJMe3CTsw/attachments/ya2~v8SUXxFXrtLIGD27Zw-uAn6p8hXRtTLPEJMe3CTsw/content",
+   "page_url": "https://docs.altera.com/v/u/docs/683694/current/cyclone-v-device-overview",
+   "used_for": "ordering code (B/F, F23 = 484-pin FBGA) and Table 5 package plan"
+  },
+  {
+   "file": "an114.pdf",
+   "title": "AN 114: Board Design Guidelines for Altera Programmable Device Packages",
+   "revision": "683481 2026.09.08",
+   "bytes": 2402229,
+   "sha256": "071e26f81ecce7a1f4bbd7268f576849cac7314f78a15f138a9f7163b690a9c0",
+   "download_url": "https://docs.altera.com/api/khub/maps/b8YxWlhmerIYOXuOqD_YEQ/attachments/WnVUIz6bkWHB9ILsFiOtdg-b8YxWlhmerIYOXuOqD_YEQ/content",
+   "page_url": "https://docs.altera.com/v/u/docs/683481/current/an-114-board-design-guidelines-for-altera-programmable-device-packages",
+   "used_for": "Table 3 p. 8: 1.00 mm wirebond, ball pad opening 0.45 mm, SMD 0.45 mm, NSMD 0.38 mm"
+  },
+  {
+   "file": "04r00434-01.pdf",
+   "title": "FPGA 04r00434-01 Package Mechanical Drawing: 484-Pin FBGA - Wire Bond - A:2.00",
+   "revision": "04R-00434-2.0 (December 2012)",
+   "bytes": 205769,
+   "sha256": "1a34e2b5c54adb68e43d046f98da1f7851a09fa50ba34c5d102d591b7f83dd74",
+   "download_url": "https://docs.altera.com/api/khub/documents/StiVCJe8Nqx~gkhktbuOJQ/content",
+   "page_url": "https://docs.altera.com/v/u/docs/649428/fpga-04r00434-01-package-mechanical-drawing",
+   "used_for": "D = E = 23.00 BSC, e = 1.00 BSC, b = 0.50/0.60/0.70, A max 2.00, MS-034 AAJ-1"
+  },
+  {
+   "file": "04r00473-00.pdf",
+   "title": "FPGA 04r00473-00 Package Mechanical Drawing: 484-Pin FBGA - Wire Bond - A:2.00",
+   "revision": "04R-00473-1.0 (April 2014)",
+   "bytes": 203099,
+   "sha256": "fbfe46a70a62cb8c90b3cbe4d48af54f6cc2801394e86cf3be27e13289d23efd",
+   "download_url": "https://docs.altera.com/api/khub/documents/Pd52aMBK2JzWXr39EXPfIQ/content",
+   "page_url": "https://docs.altera.com/v/u/docs/649409/fpga-04r00473-00-package-mechanical-drawing",
+   "used_for": "same dimension table as 04R-00434"
+  },
+  {
+   "file": "04r00505-00.pdf",
+   "title": "FPGA 04r00505-00 Package Mechanical Drawing: 484-Pin FBGA - Wire Bond - A:2.00",
+   "revision": "04R-00505-1.0 (February 2019)",
+   "bytes": 292142,
+   "sha256": "ff1ec2358638de0b334fd43a4ba3c91d1007b93584180d8e0c81deae1b8f2cfa",
+   "download_url": "https://docs.altera.com/api/khub/documents/LqzpOvkIlOa6~paisL9WvA/content",
+   "page_url": "https://docs.altera.com/v/u/docs/649361/fpga-04r00505-00-package-mechanical-drawing",
+   "used_for": "same dimension table as 04R-00434"
+  }
+ ]
+}

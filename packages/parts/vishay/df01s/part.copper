@@ -1,0 +1,28 @@
+// Vishay DF01S-E3/77: 100 V, 1.0 A single-phase glass-passivated bridge
+// rectifier, case DFS (surface-mount DIP-4), 13-inch reel of 1500.
+// Data sheet DF005S..DF10S, document 88573, revision 09-Jul-2020: maximum
+// ratings and electrical characteristics (page 1), package outline and
+// mounting pad layout (page 4). Polarity "as marked on body".
+// Pin numbers are CopperLib's (the data sheet does not number the leads):
+// 1 = "+" (top right in the page 4 top view), 2 = "~" below it,
+// 3 = "~" bottom left, 4 = "-" top left. Two are fitted for a PoE PD
+// (one per pair set) ahead of the Silvertel Ag5405.
+part DF01S {
+    category = "semiconductor.diode.bridge";
+    manufacturer = "Vishay";
+    footprint = "footprints/Vishay_DFS.kicad_mod";
+    // Page 4 side view: 3.05 to 3.3 mm overall height.
+    height = 3.3 mm;
+    source_document = "DF005S, DF01S, DF02S, DF04S, DF06S, DF08S, DF10S Glass Passivated Bridge Rectifiers";
+    source_revision = "09-Jul-2020 (document 88573)";
+    source_url = "https://www.vishay.com/docs/88573/dfs.pdf";
+    source_location = "page 1 ratings and characteristics; page 4 case DFS outline and mounting pad layout";
+    source_checksum = "sha256:6f8c45c5416b54ecf56f5b99c8ba619e5cc878b39b592d95c30119f396fbfc33";
+
+    // Pins are passive: two bridges are paralleled on PLUS / MINUS for a PoE PD.
+    // VRRM 100 V, VRMS 70 V, VDC 100 V; IF(AV) 1.0 A at TA = 40 C; IFSM 50 A.
+    pin PLUS { number = "1"; domains = "power"; directions = "passive"; }
+    pin AC_2 { number = "2"; domains = "power"; directions = "passive"; voltage_max = 100V; }
+    pin AC_3 { number = "3"; domains = "power"; directions = "passive"; voltage_max = 100V; }
+    pin MINUS { number = "4"; domains = "power,ground"; directions = "passive"; }
+}

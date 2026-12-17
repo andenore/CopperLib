@@ -1,0 +1,221 @@
+// Analog Devices AD9364BBCZ: 1T1R RF agile transceiver, 70 MHz to 6 GHz, 12-bit
+// converters, 144-ball CSP_BGA 10 x 10 mm, 0.8 mm pitch (BC-144-7), -40..+85 degC.
+// Source: data sheet AD9364 Rev. C (7/14, D11846-0-7/14(C)). Ball map Figure 2
+// (p11, top view) and Table 13 (pp11-14) agree on all 144 balls; ratings
+// Table 11 (p10); supply and logic limits Table 1 (pp5-7); package Figure 76
+// (p31). Layout and supply guidance is cited from UG-570 Rev. A, the reference
+// manual of the AD9361 (2T2R sibling in the same 10 x 10 mm 144-ball package);
+// the AD9364 manual UG-673 is only released through ADI's design-file request
+// form and was not obtained. Hashes, the ball table and every carrier
+// obligation: README.md and evidence/.
+//
+// Names: the Table 13 mnemonic, "/" written "_" (P0_D9/TX_D4_P is
+// P0_D9_TX_D4_P, TEST/ENABLE is TEST_ENABLE); the ball is appended only where
+// a mnemonic repeats (VSSA, VSSD, VDDA1P3_RX_TX, NC). Rows are lettered
+// A..H, J..M (no I). ENABLE (G6) is the state-machine input; TEST_ENABLE (C4)
+// is a test input that must be grounded.
+//
+// Supplies (Table 1 p7, Table 11 p10): every VDDA1P3_* ball and VDDD1P3_DIG
+// 1.267..1.33 V (1.3 V typical), absolute maximum 1.4 V. VDD_INTERFACE
+// 1.14..2.625 V in CMOS mode (1.2..2.5 V nominal with the +-5 % tolerance
+// already in the table's limits); LVDS mode needs 1.71 V or more, which one
+// range cannot hold: the board checks it. Absolute maximum 3.0 V. VDD_GPO
+// 1.3..3.3 V nominal with +-5 % tolerance, declared as 1.235..3.465 V;
+// absolute maximum 3.9 V; 1.3 V when the GPO/AUXDAC supply is unused. The
+// AD9364 has no VDDA_GPO ball. VDDA1P1_TX_VCO (A11) and VDDA1P1_RX_VCO (G3)
+// are fed only from TX_VCO_LDO_OUT (B11) and RX_VCO_LDO_OUT (G2); the data
+// sheet gives no voltage for them, so only the VDDx absolute maximum is
+// declared. No per-ball current is given: no current_max.
+//
+// Logic (Table 1 p5, CMOS): VIH 0.8 x and VIL 0.2 x VDD_INTERFACE, VOH 0.8 x
+// and VOL 0.2 x VDD_INTERFACE; inputs and outputs to VDD_INTERFACE + 0.3 V
+// (Table 11). These thresholds are declared on the CMOS-only balls (SPI,
+// CTRL_IN/OUT, ENABLE, TXNRX, EN_AGC, SYNC_IN, RESETB, CLK_OUT, TEST_ENABLE).
+// The data port (P0_D*, P1_D*, DATA_CLK, FB_CLK, RX_FRAME, TX_FRAME) is CMOS
+// or LVDS by register setting, so it carries io_supply and the absolute
+// limits but no thresholds and no drive mode. GPO_0..3 swing to VDD_GPO
+// (VOH 0.8 x, VOL 0.2 x VDD_GPO, 10 mA typical); their absolute maximum is
+// not listed. Internal pulls are not documented: none declared.
+// SPI_DI is typed I in Table 13; in 3-wire SPI mode it also returns read data
+// (p30) and SPI_DO is high-Z.
+//
+// connection = optional follows a source statement only: XTALP is left
+// unconnected with an external clock on XTALN; RX_FRAME_N and DATA_CLK_N are
+// left unconnected in CMOS mode (Table 13). NC (A3, M3): "Do not connect to
+// these pins". Every other unused ball has a stated termination (README.md):
+// unused RX*, TX_MON, AUXADC, SYNC_IN and the external LO inputs to ground,
+// unused TX* to 1.3 V, FB_CLK_N and TX_FRAME_N to ground in CMOS mode. The
+// data sheet says nothing about open AUXDAC, GPO, CTRL_OUT, CLK_OUT, SPI_DO,
+// CTRL_IN, EN_AGC or unused data-port balls: they keep the normal policy and
+// the board declares no_connect where it leaves one open. Every supply and
+// ground ball, TEST_ENABLE (grounded), RESETB (pulled high, UG-570 p120) and
+// RBIAS are required.
+//
+// TXA/TXB are differential open outputs biased from 1.3 V through chokes or a
+// balun centre tap (UG-570 p69); they are typed O in Table 13. XTALP/XTALN
+// (typed I in Table 13, declared passive for the crystal): crystal 19..50 MHz,
+// or an external oscillator 10..80 MHz AC-coupled to XTALN, signal level
+// 1.3 V p-p typical (Table 1 p4); UG-570 p15 and p120 make 1.3 V p-p the
+// maximum. VDD_GPO: Table 1 gives 1.3..3.3 V nominal, Table 13 B8 says
+// "2.5 V to 3.3 V supply"; the wider Table 1 range is declared.
+//
+// Footprint: authored from Figure 76 (12 x 12 balls, 0.8 mm pitch, 8.80 mm
+// matrix, 10.00 mm body, ball 0.40..0.50 mm) with the 14 mil (0.3556 mm) land
+// UG-570 p119 recommends. KiCad's Package_BGA LFBGA/UFBGA-144 10x10 P0.8
+// footprints have the same grid, pitch, body and row letters but a 0.40 mm
+// land, so they are not used. height is the 1.70 mm maximum of Figure 76.
+part AD9364BBCZ {
+    category = "rf.transceiver";
+    manufacturer = "Analog Devices";
+    footprint = "footprints/ADI_BC-144-7_CSP_BGA-144_10x10mm_P0.8mm.kicad_mod";
+    height = 1.7mm;
+    source_document = "AD9364 RF Agile Transceiver";
+    source_revision = "Rev. C (7/14)";
+    source_url = "https://www.analog.com/media/en/technical-documentation/data-sheets/AD9364.pdf";
+    source_location = "Rev. C p11 Figure 2; pp11-14 Table 13; pp5-7 Table 1; p10 Table 11; p31 Figure 76 (BC-144-7)";
+    source_checksum = "sha256:f4bfe46c00beb62c141c98f395e933d1f49412ad203d0a94e66bc9186dda571b";
+    pin VSSA_A1 { number = "A1"; domains = "ground"; directions = "input"; connection = required; }
+    pin VSSA_A2 { number = "A2"; domains = "ground"; directions = "input"; connection = required; }
+    pin NC_A3 { number = "A3"; connection = do_not_connect; }
+    pin VSSA_A4 { number = "A4"; domains = "ground"; directions = "input"; connection = required; }
+    pin VSSA_A5 { number = "A5"; domains = "ground"; directions = "input"; connection = required; }
+    pin VSSA_A6 { number = "A6"; domains = "ground"; directions = "input"; connection = required; }
+    pin VDDA1P3_RX_TX_A7 { number = "A7"; domains = "power"; directions = "input"; voltage_min = 1.267V; voltage_max = 1.33V; absolute_min = -0.3V; absolute_max = 1.4V; connection = required; }
+    pin VDDA1P3_RX_TX_A8 { number = "A8"; domains = "power"; directions = "input"; voltage_min = 1.267V; voltage_max = 1.33V; absolute_min = -0.3V; absolute_max = 1.4V; connection = required; }
+    pin VDDA1P3_RX_TX_A9 { number = "A9"; domains = "power"; directions = "input"; voltage_min = 1.267V; voltage_max = 1.33V; absolute_min = -0.3V; absolute_max = 1.4V; connection = required; }
+    pin VDDA1P3_RX_TX_A10 { number = "A10"; domains = "power"; directions = "input"; voltage_min = 1.267V; voltage_max = 1.33V; absolute_min = -0.3V; absolute_max = 1.4V; connection = required; }
+    pin VDDA1P1_TX_VCO { number = "A11"; domains = "power"; directions = "input"; absolute_min = -0.3V; absolute_max = 1.4V; connection = required; }
+    pin TX_EXT_LO_IN { number = "A12"; domains = "rf"; directions = "input"; }
+    pin VSSA_B1 { number = "B1"; domains = "ground"; directions = "input"; connection = required; }
+    pin VSSA_B2 { number = "B2"; domains = "ground"; directions = "input"; connection = required; }
+    pin AUXDAC1 { number = "B3"; domains = "analog"; directions = "output"; }
+    pin GPO_3 { number = "B4"; domains = "digital"; directions = "output"; drive_modes = "push_pull"; io_supply = VDD_GPO; voh = "0.8*VDD_GPO"; vol = "0.2*VDD_GPO"; }
+    pin GPO_2 { number = "B5"; domains = "digital"; directions = "output"; drive_modes = "push_pull"; io_supply = VDD_GPO; voh = "0.8*VDD_GPO"; vol = "0.2*VDD_GPO"; }
+    pin GPO_1 { number = "B6"; domains = "digital"; directions = "output"; drive_modes = "push_pull"; io_supply = VDD_GPO; voh = "0.8*VDD_GPO"; vol = "0.2*VDD_GPO"; }
+    pin GPO_0 { number = "B7"; domains = "digital"; directions = "output"; drive_modes = "push_pull"; io_supply = VDD_GPO; voh = "0.8*VDD_GPO"; vol = "0.2*VDD_GPO"; }
+    pin VDD_GPO { number = "B8"; domains = "power"; directions = "input"; voltage_min = 1.235V; voltage_max = 3.465V; absolute_min = -0.3V; absolute_max = 3.9V; connection = required; }
+    pin VDDA1P3_TX_LO { number = "B9"; domains = "power"; directions = "input"; voltage_min = 1.267V; voltage_max = 1.33V; absolute_min = -0.3V; absolute_max = 1.4V; connection = required; }
+    pin VDDA1P3_TX_VCO_LDO { number = "B10"; domains = "power"; directions = "input"; voltage_min = 1.267V; voltage_max = 1.33V; absolute_min = -0.3V; absolute_max = 1.4V; connection = required; }
+    pin TX_VCO_LDO_OUT { number = "B11"; domains = "power"; directions = "output"; connection = required; }
+    pin VSSA_B12 { number = "B12"; domains = "ground"; directions = "input"; connection = required; }
+    pin VSSA_C1 { number = "C1"; domains = "ground"; directions = "input"; connection = required; }
+    pin VSSA_C2 { number = "C2"; domains = "ground"; directions = "input"; connection = required; }
+    pin AUXDAC2 { number = "C3"; domains = "analog"; directions = "output"; }
+    pin TEST_ENABLE { number = "C4"; domains = "digital"; directions = "input"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; vih = "0.8*VDD_INTERFACE"; vil = "0.2*VDD_INTERFACE"; connection = required; }
+    pin CTRL_IN0 { number = "C5"; domains = "digital"; directions = "input"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; vih = "0.8*VDD_INTERFACE"; vil = "0.2*VDD_INTERFACE"; }
+    pin CTRL_IN1 { number = "C6"; domains = "digital"; directions = "input"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; vih = "0.8*VDD_INTERFACE"; vil = "0.2*VDD_INTERFACE"; }
+    pin VSSA_C7 { number = "C7"; domains = "ground"; directions = "input"; connection = required; }
+    pin VSSA_C8 { number = "C8"; domains = "ground"; directions = "input"; connection = required; }
+    pin VSSA_C9 { number = "C9"; domains = "ground"; directions = "input"; connection = required; }
+    pin VSSA_C10 { number = "C10"; domains = "ground"; directions = "input"; connection = required; }
+    pin VSSA_C11 { number = "C11"; domains = "ground"; directions = "input"; connection = required; }
+    pin VSSA_C12 { number = "C12"; domains = "ground"; directions = "input"; connection = required; }
+    pin VSSA_D1 { number = "D1"; domains = "ground"; directions = "input"; connection = required; }
+    pin VDDA1P3_RX_RF { number = "D2"; domains = "power"; directions = "input"; voltage_min = 1.267V; voltage_max = 1.33V; absolute_min = -0.3V; absolute_max = 1.4V; connection = required; }
+    pin VDDA1P3_RX_TX_D3 { number = "D3"; domains = "power"; directions = "input"; voltage_min = 1.267V; voltage_max = 1.33V; absolute_min = -0.3V; absolute_max = 1.4V; connection = required; }
+    pin CTRL_OUT0 { number = "D4"; domains = "digital"; directions = "output"; drive_modes = "push_pull"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; voh = "0.8*VDD_INTERFACE"; vol = "0.2*VDD_INTERFACE"; }
+    pin CTRL_IN3 { number = "D5"; domains = "digital"; directions = "input"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; vih = "0.8*VDD_INTERFACE"; vil = "0.2*VDD_INTERFACE"; }
+    pin CTRL_IN2 { number = "D6"; domains = "digital"; directions = "input"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; vih = "0.8*VDD_INTERFACE"; vil = "0.2*VDD_INTERFACE"; }
+    pin P0_D9_TX_D4_P { number = "D7"; domains = "digital"; directions = "bidirectional"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; }
+    pin P0_D7_TX_D3_P { number = "D8"; domains = "digital"; directions = "bidirectional"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; }
+    pin P0_D5_TX_D2_P { number = "D9"; domains = "digital"; directions = "bidirectional"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; }
+    pin P0_D3_TX_D1_P { number = "D10"; domains = "digital"; directions = "bidirectional"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; }
+    pin P0_D1_TX_D0_P { number = "D11"; domains = "digital"; directions = "bidirectional"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; }
+    pin VSSD_D12 { number = "D12"; domains = "ground"; directions = "input"; connection = required; }
+    pin VSSA_E1 { number = "E1"; domains = "ground"; directions = "input"; connection = required; }
+    pin VDDA1P3_RX_LO { number = "E2"; domains = "power"; directions = "input"; voltage_min = 1.267V; voltage_max = 1.33V; absolute_min = -0.3V; absolute_max = 1.4V; connection = required; }
+    pin VDDA1P3_TX_LO_BUFFER { number = "E3"; domains = "power"; directions = "input"; voltage_min = 1.267V; voltage_max = 1.33V; absolute_min = -0.3V; absolute_max = 1.4V; connection = required; }
+    pin CTRL_OUT1 { number = "E4"; domains = "digital"; directions = "output"; drive_modes = "push_pull"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; voh = "0.8*VDD_INTERFACE"; vol = "0.2*VDD_INTERFACE"; }
+    pin CTRL_OUT2 { number = "E5"; domains = "digital"; directions = "output"; drive_modes = "push_pull"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; voh = "0.8*VDD_INTERFACE"; vol = "0.2*VDD_INTERFACE"; }
+    pin CTRL_OUT3 { number = "E6"; domains = "digital"; directions = "output"; drive_modes = "push_pull"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; voh = "0.8*VDD_INTERFACE"; vol = "0.2*VDD_INTERFACE"; }
+    pin P0_D11_TX_D5_P { number = "E7"; domains = "digital"; directions = "bidirectional"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; }
+    pin P0_D8_TX_D4_N { number = "E8"; domains = "digital"; directions = "bidirectional"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; }
+    pin P0_D6_TX_D3_N { number = "E9"; domains = "digital"; directions = "bidirectional"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; }
+    pin P0_D4_TX_D2_N { number = "E10"; domains = "digital"; directions = "bidirectional"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; }
+    pin P0_D2_TX_D1_N { number = "E11"; domains = "digital"; directions = "bidirectional"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; }
+    pin P0_D0_TX_D0_N { number = "E12"; domains = "digital"; directions = "bidirectional"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; }
+    pin VSSA_F1 { number = "F1"; domains = "ground"; directions = "input"; connection = required; }
+    pin VDDA1P3_RX_VCO_LDO { number = "F2"; domains = "power"; directions = "input"; voltage_min = 1.267V; voltage_max = 1.33V; absolute_min = -0.3V; absolute_max = 1.4V; connection = required; }
+    pin VSSA_F3 { number = "F3"; domains = "ground"; directions = "input"; connection = required; }
+    pin CTRL_OUT6 { number = "F4"; domains = "digital"; directions = "output"; drive_modes = "push_pull"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; voh = "0.8*VDD_INTERFACE"; vol = "0.2*VDD_INTERFACE"; }
+    pin CTRL_OUT5 { number = "F5"; domains = "digital"; directions = "output"; drive_modes = "push_pull"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; voh = "0.8*VDD_INTERFACE"; vol = "0.2*VDD_INTERFACE"; }
+    pin CTRL_OUT4 { number = "F6"; domains = "digital"; directions = "output"; drive_modes = "push_pull"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; voh = "0.8*VDD_INTERFACE"; vol = "0.2*VDD_INTERFACE"; }
+    pin VSSD_F7 { number = "F7"; domains = "ground"; directions = "input"; connection = required; }
+    pin P0_D10_TX_D5_N { number = "F8"; domains = "digital"; directions = "bidirectional"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; }
+    pin VSSD_F9 { number = "F9"; domains = "ground"; directions = "input"; connection = required; }
+    pin FB_CLK_P { number = "F10"; domains = "clock,digital"; directions = "input"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; }
+    pin VSSD_F11 { number = "F11"; domains = "ground"; directions = "input"; connection = required; }
+    pin VDDD1P3_DIG { number = "F12"; domains = "power"; directions = "input"; voltage_min = 1.267V; voltage_max = 1.33V; absolute_min = -0.3V; absolute_max = 1.4V; connection = required; }
+    pin RX_EXT_LO_IN { number = "G1"; domains = "rf"; directions = "input"; }
+    pin RX_VCO_LDO_OUT { number = "G2"; domains = "power"; directions = "output"; connection = required; }
+    pin VDDA1P1_RX_VCO { number = "G3"; domains = "power"; directions = "input"; absolute_min = -0.3V; absolute_max = 1.4V; connection = required; }
+    pin CTRL_OUT7 { number = "G4"; domains = "digital"; directions = "output"; drive_modes = "push_pull"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; voh = "0.8*VDD_INTERFACE"; vol = "0.2*VDD_INTERFACE"; }
+    pin EN_AGC { number = "G5"; domains = "digital"; directions = "input"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; vih = "0.8*VDD_INTERFACE"; vil = "0.2*VDD_INTERFACE"; }
+    pin ENABLE { number = "G6"; domains = "digital"; directions = "input"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; vih = "0.8*VDD_INTERFACE"; vil = "0.2*VDD_INTERFACE"; }
+    pin RX_FRAME_N { number = "G7"; domains = "digital"; directions = "output"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; connection = optional; }
+    pin RX_FRAME_P { number = "G8"; domains = "digital"; directions = "output"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; }
+    pin TX_FRAME_P { number = "G9"; domains = "digital"; directions = "input"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; }
+    pin FB_CLK_N { number = "G10"; domains = "clock,digital"; directions = "input"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; }
+    pin DATA_CLK_P { number = "G11"; domains = "clock,digital"; directions = "output"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; }
+    pin VSSD_G12 { number = "G12"; domains = "ground"; directions = "input"; connection = required; }
+    pin RXB_P { number = "H1"; domains = "rf"; directions = "input"; }
+    pin VSSA_H2 { number = "H2"; domains = "ground"; directions = "input"; connection = required; }
+    pin VSSA_H3 { number = "H3"; domains = "ground"; directions = "input"; connection = required; }
+    pin TXNRX { number = "H4"; domains = "digital"; directions = "input"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; vih = "0.8*VDD_INTERFACE"; vil = "0.2*VDD_INTERFACE"; }
+    pin SYNC_IN { number = "H5"; domains = "digital"; directions = "input"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; vih = "0.8*VDD_INTERFACE"; vil = "0.2*VDD_INTERFACE"; }
+    pin VSSA_H6 { number = "H6"; domains = "ground"; directions = "input"; connection = required; }
+    pin VSSD_H7 { number = "H7"; domains = "ground"; directions = "input"; connection = required; }
+    pin P1_D11_RX_D5_P { number = "H8"; domains = "digital"; directions = "bidirectional"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; }
+    pin TX_FRAME_N { number = "H9"; domains = "digital"; directions = "input"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; }
+    pin VSSD_H10 { number = "H10"; domains = "ground"; directions = "input"; connection = required; }
+    pin DATA_CLK_N { number = "H11"; domains = "clock,digital"; directions = "output"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; connection = optional; }
+    pin VDD_INTERFACE { number = "H12"; domains = "power"; directions = "input"; voltage_min = 1.14V; voltage_max = 2.625V; absolute_min = -0.3V; absolute_max = 3.0V; connection = required; }
+    pin RXB_N { number = "J1"; domains = "rf"; directions = "input"; }
+    pin VSSA_J2 { number = "J2"; domains = "ground"; directions = "input"; connection = required; }
+    pin VDDA1P3_RX_SYNTH { number = "J3"; domains = "power"; directions = "input"; voltage_min = 1.267V; voltage_max = 1.33V; absolute_min = -0.3V; absolute_max = 1.4V; connection = required; }
+    pin SPI_DI { number = "J4"; domains = "digital"; directions = "input"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; vih = "0.8*VDD_INTERFACE"; vil = "0.2*VDD_INTERFACE"; }
+    pin SPI_CLK { number = "J5"; domains = "digital"; directions = "input"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; vih = "0.8*VDD_INTERFACE"; vil = "0.2*VDD_INTERFACE"; }
+    pin CLK_OUT { number = "J6"; domains = "clock,digital"; directions = "output"; drive_modes = "push_pull"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; voh = "0.8*VDD_INTERFACE"; vol = "0.2*VDD_INTERFACE"; }
+    pin P1_D10_RX_D5_N { number = "J7"; domains = "digital"; directions = "bidirectional"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; }
+    pin P1_D9_RX_D4_P { number = "J8"; domains = "digital"; directions = "bidirectional"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; }
+    pin P1_D7_RX_D3_P { number = "J9"; domains = "digital"; directions = "bidirectional"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; }
+    pin P1_D5_RX_D2_P { number = "J10"; domains = "digital"; directions = "bidirectional"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; }
+    pin P1_D3_RX_D1_P { number = "J11"; domains = "digital"; directions = "bidirectional"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; }
+    pin P1_D1_RX_D0_P { number = "J12"; domains = "digital"; directions = "bidirectional"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; }
+    pin RXC_P { number = "K1"; domains = "rf"; directions = "input"; }
+    pin VSSA_K2 { number = "K2"; domains = "ground"; directions = "input"; connection = required; }
+    pin VDDA1P3_TX_SYNTH { number = "K3"; domains = "power"; directions = "input"; voltage_min = 1.267V; voltage_max = 1.33V; absolute_min = -0.3V; absolute_max = 1.4V; connection = required; }
+    pin VDDA1P3_BB { number = "K4"; domains = "power"; directions = "input"; voltage_min = 1.267V; voltage_max = 1.33V; absolute_min = -0.3V; absolute_max = 1.4V; connection = required; }
+    pin RESETB { number = "K5"; domains = "digital"; directions = "input"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; vih = "0.8*VDD_INTERFACE"; vil = "0.2*VDD_INTERFACE"; connection = required; }
+    pin SPI_ENB { number = "K6"; domains = "digital"; directions = "input"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; vih = "0.8*VDD_INTERFACE"; vil = "0.2*VDD_INTERFACE"; }
+    pin P1_D8_RX_D4_N { number = "K7"; domains = "digital"; directions = "bidirectional"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; }
+    pin P1_D6_RX_D3_N { number = "K8"; domains = "digital"; directions = "bidirectional"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; }
+    pin P1_D4_RX_D2_N { number = "K9"; domains = "digital"; directions = "bidirectional"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; }
+    pin P1_D2_RX_D1_N { number = "K10"; domains = "digital"; directions = "bidirectional"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; }
+    pin P1_D0_RX_D0_N { number = "K11"; domains = "digital"; directions = "bidirectional"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; }
+    pin VSSD_K12 { number = "K12"; domains = "ground"; directions = "input"; connection = required; }
+    pin RXC_N { number = "L1"; domains = "rf"; directions = "input"; }
+    pin VSSA_L2 { number = "L2"; domains = "ground"; directions = "input"; connection = required; }
+    pin VSSA_L3 { number = "L3"; domains = "ground"; directions = "input"; connection = required; }
+    pin RBIAS { number = "L4"; domains = "analog"; directions = "input"; connection = required; }
+    pin AUXADC { number = "L5"; domains = "analog"; directions = "input"; }
+    pin SPI_DO { number = "L6"; domains = "digital"; directions = "output"; drive_modes = "push_pull,high_impedance"; io_supply = VDD_INTERFACE; absolute_min = -0.3V; absolute_max = "VDD_INTERFACE+0.3V"; voh = "0.8*VDD_INTERFACE"; vol = "0.2*VDD_INTERFACE"; }
+    pin VSSA_L7 { number = "L7"; domains = "ground"; directions = "input"; connection = required; }
+    pin VSSA_L8 { number = "L8"; domains = "ground"; directions = "input"; connection = required; }
+    pin VSSA_L9 { number = "L9"; domains = "ground"; directions = "input"; connection = required; }
+    pin VSSA_L10 { number = "L10"; domains = "ground"; directions = "input"; connection = required; }
+    pin VSSA_L11 { number = "L11"; domains = "ground"; directions = "input"; connection = required; }
+    pin VSSA_L12 { number = "L12"; domains = "ground"; directions = "input"; connection = required; }
+    pin RXA_P { number = "M1"; domains = "rf"; directions = "input"; }
+    pin RXA_N { number = "M2"; domains = "rf"; directions = "input"; }
+    pin NC_M3 { number = "M3"; connection = do_not_connect; }
+    pin VSSA_M4 { number = "M4"; domains = "ground"; directions = "input"; connection = required; }
+    pin TX_MON { number = "M5"; domains = "rf"; directions = "input"; }
+    pin VSSA_M6 { number = "M6"; domains = "ground"; directions = "input"; connection = required; }
+    pin TXA_P { number = "M7"; domains = "rf"; directions = "output"; }
+    pin TXA_N { number = "M8"; domains = "rf"; directions = "output"; }
+    pin TXB_P { number = "M9"; domains = "rf"; directions = "output"; }
+    pin TXB_N { number = "M10"; domains = "rf"; directions = "output"; }
+    pin XTALP { number = "M11"; domains = "clock,analog"; directions = "passive"; connection = optional; }
+    pin XTALN { number = "M12"; domains = "clock,analog"; directions = "passive"; }
+}

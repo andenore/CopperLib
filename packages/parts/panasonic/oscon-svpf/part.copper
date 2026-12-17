@@ -1,0 +1,26 @@
+// Panasonic 16SVPF560MX: OS-CON conductive polymer aluminium solid capacitor,
+// SVPF series, surface mount (vertical can), 560 uF +/-20 %, 16 V, size code
+// E10 (8.0 mm diameter, 10.0 mm length).
+// Panasonic SVPF series data sheet AAB8000C177 (characteristics list dated
+// 28-Jun-19): page 1 specifications and dimensions, page 2 characteristics
+// list. Land pattern: Panasonic AAB8000COL10 (31-Oct-25), size code E10.
+// Chosen as the Ag5405 output bulk capacitor. Silvertel asks for at least
+// 470 uF, 16 V, and Panasonic lists no 470 uF OS-CON of 10 V or more in a
+// 10 mm-class can; the 470 uF 16 V part (16SVPE470M) is 12.7 mm tall.
+part OSCON_16SVPF560MX {
+    category = "passive.capacitor";
+    manufacturer = "Panasonic";
+    footprint = "footprints/Panasonic_OSCON_E10.kicad_mod";
+    // Data sheet E10 length 10.0 mm with the +/-0.5 mm tolerance of note *1, so up to 10.5 mm.
+    height = 10.5 mm;
+    source_document = "Conductive Polymer Aluminum Solid Capacitors (OS-CON) Surface Mount Type SVPF series";
+    source_revision = "AAB8000C177 (characteristics list 28-Jun-19)";
+    source_url = "https://industrial.panasonic.com/cdbs/www-data/pdf/AAB8000/AAB8000C177.pdf";
+    source_location = "page 1 specifications and E10 dimensions; page 2 16SVPF560MX row";
+    source_checksum = "sha256:d9884e348623832afb8cbb12bbe979e4972fe4463f332ccbd3c0d173e2b03861";
+
+    // ESR 18 mOhm max (100 to 300 kHz, 20 C); ripple 3900 mA rms (100 kHz, 105 C);
+    // leakage 1792 uA max after 2 minutes; -55 to +105 C, 5000 h at 105 C.
+    pin PLUS { number = "1"; domains = "power"; directions = "passive"; voltage_max = 16V; }
+    pin MINUS { number = "2"; domains = "ground"; directions = "passive"; }
+}

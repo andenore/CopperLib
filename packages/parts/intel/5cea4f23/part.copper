@@ -1,0 +1,534 @@
+// Generated from evidence/pinout.json by generate.py; do not edit by hand.
+// Altera (Intel) Cyclone V E 5CEA4 in F23: 484-ball FineLine BGA, 23 x 23 mm, 1.0 mm pitch,
+// wire bond. Ordering codes 5CEBA4F23* (pin-out PT-5CEBA4) and 5CEFA4F23* (PT-5CEFA4 lists the
+// same F484 ball functions). User I/O is IO_<bank>_<ball>; the trailing comment on each pin gives
+// the true LVDS channel / emulated LVDS output channel, clock-input, PLL, OCT, configuration and
+// DQS group functions from the pin-out file. Carrier obligations are in README.md.
+part CYCLONE_5CEA4F23 {
+    category = "fpga";
+    manufacturer = "Altera";
+    footprint = "footprints/Altera_FBGA-484_23x23mm_P1.0mm_NSMD0.38.kicad_mod";
+    height = 2.0 mm;
+    source_document = "Pin Information for the Cyclone V 5CEBA4 Device";
+    source_revision = "1.1";
+    source_location = "F484 section; supply limits CV-51002 Table 4; connection policy PCG-01014-3.2";
+    source_url = "https://docs.altera.com/v/u/resources/655837/pin-information-for-the-cyclone-v-5ceba4-device-txt-format";
+    source_checksum = "sha256:fbb503b1f31c18c341258873c7a4a7d4b261eee068af8b1fb37d56a3e051e8ec";
+    // Bank 2A: 16 user I/O, each line is one half of a true LVDS channel
+    pin IO_2A_C2 { number = "C2"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_L9p / DIFFOUT_L9p; x8 DQ1L
+    pin IO_2A_C1 { number = "C1"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_L9n / DIFFOUT_L9n
+    pin IO_2A_G2 { number = "G2"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_L10p / DIFFOUT_L10p; x8 DQ1L
+    pin IO_2A_G1 { number = "G1"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_L10n / DIFFOUT_L10n; x8 DQ1L
+    pin IO_2A_D3 { number = "D3"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_L11p / DIFFOUT_L11p; x8 DQS1L
+    pin IO_2A_E2 { number = "E2"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_L11n / DIFFOUT_L11n; x8 DQSn1L
+    pin IO_2A_L2 { number = "L2"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_L12p / DIFFOUT_L12p
+    pin IO_2A_L1 { number = "L1"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_L12n / DIFFOUT_L12n; x8 DQ1L
+    pin IO_2A_N2 { number = "N2"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_L13p / DIFFOUT_L13p; x8 DQ1L
+    pin IO_2A_N1 { number = "N1"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_L13n / DIFFOUT_L13n; x8 DQ1L
+    pin IO_2A_U2 { number = "U2"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_L14p / DIFFOUT_L14p; x8 DQ1L
+    pin IO_2A_U1 { number = "U1"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_L14n / DIFFOUT_L14n; x8 DQ1L
+    pin IO_2A_Y3 { number = "Y3"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_L15p / DIFFOUT_L15p
+    pin IO_2A_W2 { number = "W2"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_L15n / DIFFOUT_L15n
+    pin IO_2A_AA2 { number = "AA2"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_L16p / DIFFOUT_L16p; x8 DQ1L
+    pin IO_2A_AA1 { number = "AA1"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_L16n / DIFFOUT_L16n; x8 DQ1L
+    // Bank 3A: 16 user I/O, each line is one half of a true LVDS channel
+    pin IO_3A_R5 { number = "R5"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B1p / DIFFOUT_B1p; config DATA8; x8 DQ1B
+    pin IO_3A_R6 { number = "R6"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B1n / DIFFOUT_B1n; config DATA6; x8 DQ1B
+    pin IO_3A_U8 { number = "U8"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B2p / DIFFOUT_B2p; config DATA7; x8 DQ1B
+    pin IO_3A_U7 { number = "U7"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B2n / DIFFOUT_B2n; config DATA5
+    pin IO_3A_N6 { number = "N6"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B3p / DIFFOUT_B3p; config DATA12; x8 DQS1B
+    pin IO_3A_P6 { number = "P6"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B3n / DIFFOUT_B3n; config DATA10; x8 DQSn1B
+    pin IO_3A_W9 { number = "W9"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B4p / DIFFOUT_B4p; config DATA11
+    pin IO_3A_W8 { number = "W8"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B4n / DIFFOUT_B4n; config DATA9; x8 DQ1B
+    pin IO_3A_T8 { number = "T8"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B5p / DIFFOUT_B5p; config CLKUSR; x8 DQ1B
+    pin IO_3A_T7 { number = "T7"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B5n / DIFFOUT_B5n; config DATA14; x8 DQ1B
+    pin IO_3A_V6 { number = "V6"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B6p / DIFFOUT_B6p; config DATA15; x8 DQ1B
+    pin IO_3A_U6 { number = "U6"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B6n / DIFFOUT_B6n; config DATA13; x8 DQ1B
+    pin IO_3A_M7 { number = "M7"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B7p / DIFFOUT_B7p; config PR_ERROR
+    pin IO_3A_M6 { number = "M6"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B7n / DIFFOUT_B7n; config PR_DONE
+    pin IO_3A_P7 { number = "P7"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B8p / DIFFOUT_B8p; x8 DQ1B
+    pin IO_3A_R7 { number = "R7"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B8n / DIFFOUT_B8n; config PR_READY; x8 DQ1B
+    // Bank 3B: 32 user I/O, each line is one half of a true LVDS channel
+    pin IO_3B_AB5 { number = "AB5"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B9p / DIFFOUT_B9p; x8 DQ2B
+    pin IO_3B_AB6 { number = "AB6"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B9n / DIFFOUT_B9n
+    pin IO_3B_V10 { number = "V10"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B10p / DIFFOUT_B10p; x8 DQ2B
+    pin IO_3B_V9 { number = "V9"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B10n / DIFFOUT_B10n; x8 DQ2B
+    pin IO_3B_N8 { number = "N8"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B11p / DIFFOUT_B11p; x8 DQS2B
+    pin IO_3B_P8 { number = "P8"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B11n / DIFFOUT_B11n; x8 DQSn2B
+    pin IO_3B_AB7 { number = "AB7"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B12p / DIFFOUT_B12p
+    pin IO_3B_AA7 { number = "AA7"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B12n / DIFFOUT_B12n; x8 DQ2B
+    pin IO_3B_AB8 { number = "AB8"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B13p / DIFFOUT_B13p; x8 DQ2B
+    pin IO_3B_AA8 { number = "AA8"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B13n / DIFFOUT_B13n; x8 DQ2B
+    pin IO_3B_U10 { number = "U10"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B14p / DIFFOUT_B14p; x8 DQ2B
+    pin IO_3B_T9 { number = "T9"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B14n / DIFFOUT_B14n; x8 DQ2B
+    pin IO_3B_M9 { number = "M9"; domains = "clock,digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B15p / DIFFOUT_B15p; CLK0p; FPLL_BL_FBp
+    pin IO_3B_M8 { number = "M8"; domains = "clock,digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B15n / DIFFOUT_B15n; CLK0n; FPLL_BL_FBn
+    pin IO_3B_AA9 { number = "AA9"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B16p / DIFFOUT_B16p; x8 DQ2B
+    pin IO_3B_AA10 { number = "AA10"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B16n / DIFFOUT_B16n; x8 DQ2B
+    pin IO_3B_Y9 { number = "Y9"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B17p / DIFFOUT_B17p; x8 DQ3B
+    pin IO_3B_Y10 { number = "Y10"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B17n / DIFFOUT_B17n
+    pin IO_3B_R9 { number = "R9"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B18p / DIFFOUT_B18p; x8 DQ3B
+    pin IO_3B_T10 { number = "T10"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B18n / DIFFOUT_B18n; x8 DQ3B
+    pin IO_3B_U12 { number = "U12"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B19p / DIFFOUT_B19p; x8 DQS3B
+    pin IO_3B_U11 { number = "U11"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B19n / DIFFOUT_B19n; x8 DQSn3B
+    pin IO_3B_P12 { number = "P12"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B20p / DIFFOUT_B20p
+    pin IO_3B_R12 { number = "R12"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B20n / DIFFOUT_B20n; x8 DQ3B
+    pin IO_3B_AB11 { number = "AB11"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B21p / DIFFOUT_B21p; FPLL_BL_CLKOUT0; FPLL_BL_CLKOUTp; FPLL_BL_FB; x8 DQ3B
+    pin IO_3B_AB10 { number = "AB10"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B21n / DIFFOUT_B21n; FPLL_BL_CLKOUT1; FPLL_BL_CLKOUTn; x8 DQ3B
+    pin IO_3B_R11 { number = "R11"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B22p / DIFFOUT_B22p; x8 DQ3B
+    pin IO_3B_R10 { number = "R10"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B22n / DIFFOUT_B22n; x8 DQ3B
+    pin IO_3B_N9 { number = "N9"; domains = "clock,digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B23p / DIFFOUT_B23p; CLK1p
+    pin IO_3B_P9 { number = "P9"; domains = "clock,digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B23n / DIFFOUT_B23n; CLK1n
+    pin IO_3B_AA12 { number = "AA12"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B24p / DIFFOUT_B24p; x8 DQ3B
+    pin IO_3B_Y11 { number = "Y11"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B24n / DIFFOUT_B24n; x8 DQ3B
+    // Bank 4A: 48 user I/O, each line is one half of a true LVDS channel
+    pin IO_4A_AB12 { number = "AB12"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B25p / DIFFOUT_B25p; x8 DQ4B
+    pin IO_4A_AB13 { number = "AB13"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B25n / DIFFOUT_B25n; RZQ_0
+    pin IO_4A_U13 { number = "U13"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B26p / DIFFOUT_B26p; x8 DQ4B
+    pin IO_4A_V13 { number = "V13"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B26n / DIFFOUT_B26n; x8 DQ4B
+    pin IO_4A_T13 { number = "T13"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B27p / DIFFOUT_B27p; x8 DQS4B
+    pin IO_4A_T12 { number = "T12"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B27n / DIFFOUT_B27n; x8 DQSn4B
+    pin IO_4A_AA13 { number = "AA13"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B28p / DIFFOUT_B28p
+    pin IO_4A_AA14 { number = "AA14"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B28n / DIFFOUT_B28n; x8 DQ4B
+    pin IO_4A_AA15 { number = "AA15"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B29p / DIFFOUT_B29p; x8 DQ4B
+    pin IO_4A_AB15 { number = "AB15"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B29n / DIFFOUT_B29n; x8 DQ4B
+    pin IO_4A_Y15 { number = "Y15"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B30p / DIFFOUT_B30p; x8 DQ4B
+    pin IO_4A_Y14 { number = "Y14"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B30n / DIFFOUT_B30n; x8 DQ4B
+    pin IO_4A_V15 { number = "V15"; domains = "clock,digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B31p / DIFFOUT_B31p; CLK2p
+    pin IO_4A_V14 { number = "V14"; domains = "clock,digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B31n / DIFFOUT_B31n; CLK2n
+    pin IO_4A_AB18 { number = "AB18"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B32p / DIFFOUT_B32p; x8 DQ4B
+    pin IO_4A_AB17 { number = "AB17"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B32n / DIFFOUT_B32n; x8 DQ4B
+    pin IO_4A_AB21 { number = "AB21"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B33p / DIFFOUT_B33p; x8 DQ5B; x16 DQ1B
+    pin IO_4A_AB20 { number = "AB20"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B33n / DIFFOUT_B33n
+    pin IO_4A_Y17 { number = "Y17"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B34p / DIFFOUT_B34p; x8 DQ5B; x16 DQ1B
+    pin IO_4A_Y16 { number = "Y16"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B34n / DIFFOUT_B34n; x8 DQ5B; x16 DQ1B
+    pin IO_4A_U15 { number = "U15"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B35p / DIFFOUT_B35p; x8 DQS5B; x16 DQ1B
+    pin IO_4A_T14 { number = "T14"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B35n / DIFFOUT_B35n; x8 DQSn5B; x16 DQ1B
+    pin IO_4A_AA18 { number = "AA18"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B36p / DIFFOUT_B36p
+    pin IO_4A_AA17 { number = "AA17"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B36n / DIFFOUT_B36n; x8 DQ5B; x16 DQ1B
+    pin IO_4A_AA20 { number = "AA20"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B37p / DIFFOUT_B37p; x8 DQ5B; x16 DQ1B
+    pin IO_4A_AA19 { number = "AA19"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B37n / DIFFOUT_B37n; x8 DQ5B; x16 DQ1B
+    pin IO_4A_W19 { number = "W19"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B38p / DIFFOUT_B38p; x8 DQ5B; x16 DQ1B
+    pin IO_4A_V20 { number = "V20"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B38n / DIFFOUT_B38n; x8 DQ5B; x16 DQ1B
+    pin IO_4A_W16 { number = "W16"; domains = "clock,digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B39p / DIFFOUT_B39p; CLK3p
+    pin IO_4A_V16 { number = "V16"; domains = "clock,digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B39n / DIFFOUT_B39n; CLK3n
+    pin IO_4A_AA22 { number = "AA22"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B40p / DIFFOUT_B40p; x8 DQ5B; x16 DQ1B
+    pin IO_4A_AB22 { number = "AB22"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B40n / DIFFOUT_B40n; x8 DQ5B; x16 DQ1B
+    pin IO_4A_W22 { number = "W22"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B41p / DIFFOUT_B41p; x8 DQ6B; x16 DQ1B
+    pin IO_4A_Y22 { number = "Y22"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B41n / DIFFOUT_B41n
+    pin IO_4A_Y19 { number = "Y19"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B42p / DIFFOUT_B42p; x8 DQ6B; x16 DQ1B
+    pin IO_4A_Y20 { number = "Y20"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B42n / DIFFOUT_B42n; x8 DQ6B; x16 DQ1B
+    pin IO_4A_R14 { number = "R14"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B43p / DIFFOUT_B43p; x8 DQS6B; x16 DQS1B
+    pin IO_4A_P14 { number = "P14"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B43n / DIFFOUT_B43n; x8 DQSn6B; x16 DQSn1B
+    pin IO_4A_W21 { number = "W21"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B44p / DIFFOUT_B44p
+    pin IO_4A_Y21 { number = "Y21"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B44n / DIFFOUT_B44n; x8 DQ6B; x16 DQ1B
+    pin IO_4A_V21 { number = "V21"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B45p / DIFFOUT_B45p; x8 DQ6B; x16 DQ1B
+    pin IO_4A_U22 { number = "U22"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B45n / DIFFOUT_B45n; x8 DQ6B; x16 DQ1B
+    pin IO_4A_V18 { number = "V18"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B46p / DIFFOUT_B46p; x8 DQ6B; x16 DQ1B
+    pin IO_4A_V19 { number = "V19"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B46n / DIFFOUT_B46n; x8 DQ6B; x16 DQ1B
+    pin IO_4A_U17 { number = "U17"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B47p / DIFFOUT_B47p
+    pin IO_4A_U16 { number = "U16"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_B47n / DIFFOUT_B47n
+    pin IO_4A_U20 { number = "U20"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B48p / DIFFOUT_B48p; x8 DQ6B; x16 DQ1B
+    pin IO_4A_U21 { number = "U21"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_B48n / DIFFOUT_B48n; x8 DQ6B; x16 DQ1B
+    // Bank 5A: 16 user I/O, each line is one half of a true LVDS channel
+    pin IO_5A_T19 { number = "T19"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_R1p / DIFFOUT_R1p; RZQ_1; x8 DQ1R
+    pin IO_5A_T20 { number = "T20"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_R1n / DIFFOUT_R1n; config PR_REQUEST; x8 DQ1R
+    pin IO_5A_T18 { number = "T18"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_R2p / DIFFOUT_R2p; config INIT_DONE
+    pin IO_5A_T17 { number = "T17"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_R2n / DIFFOUT_R2n; config CRC_ERROR
+    pin IO_5A_T22 { number = "T22"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_R3p / DIFFOUT_R3p; config nCEO; x8 DQ1R
+    pin IO_5A_R22 { number = "R22"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_R3n / DIFFOUT_R3n; config CvP_CONFDONE; x8 DQ1R
+    pin IO_5A_T15 { number = "T15"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_R4p / DIFFOUT_R4p; x8 DQ1R
+    pin IO_5A_R15 { number = "R15"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_R4n / DIFFOUT_R4n; x8 DQ1R
+    pin IO_5A_R21 { number = "R21"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_R5p / DIFFOUT_R5p; config DEV_OE
+    pin IO_5A_P22 { number = "P22"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_R5n / DIFFOUT_R5n; config DEV_CLRn; x8 DQ1R
+    pin IO_5A_R16 { number = "R16"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_R6p / DIFFOUT_R6p; x8 DQS1R
+    pin IO_5A_R17 { number = "R17"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_R6n / DIFFOUT_R6n; x8 DQSn1R
+    pin IO_5A_P19 { number = "P19"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_R7p / DIFFOUT_R7p; x8 DQ1R
+    pin IO_5A_P18 { number = "P18"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_R7n / DIFFOUT_R7n
+    pin IO_5A_P16 { number = "P16"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_R8p / DIFFOUT_R8p; x8 DQ1R
+    pin IO_5A_P17 { number = "P17"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_R8n / DIFFOUT_R8n; x8 DQ1R
+    // Bank 5B: 16 user I/O, each line is one half of a true LVDS channel
+    pin IO_5B_N16 { number = "N16"; domains = "clock,digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_R9p / DIFFOUT_R9p; CLK6p
+    pin IO_5B_M16 { number = "M16"; domains = "clock,digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_R9n / DIFFOUT_R9n; CLK6n
+    pin IO_5B_N20 { number = "N20"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_R10p / DIFFOUT_R10p; x8 DQ2R
+    pin IO_5B_N21 { number = "N21"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_R10n / DIFFOUT_R10n; x8 DQ2R
+    pin IO_5B_N19 { number = "N19"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_R11p / DIFFOUT_R11p; x8 DQ2R
+    pin IO_5B_M18 { number = "M18"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_R11n / DIFFOUT_R11n; x8 DQ2R
+    pin IO_5B_M22 { number = "M22"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_R12p / DIFFOUT_R12p; FPLL_BR_CLKOUT0; FPLL_BR_CLKOUTp; FPLL_BR_FB; x8 DQ2R
+    pin IO_5B_L22 { number = "L22"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_R12n / DIFFOUT_R12n; FPLL_BR_CLKOUT1; FPLL_BR_CLKOUTn; x8 DQ2R
+    pin IO_5B_K17 { number = "K17"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_R13p / DIFFOUT_R13p; x8 DQS2R
+    pin IO_5B_L17 { number = "L17"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_R13n / DIFFOUT_R13n; x8 DQSn2R
+    pin IO_5B_M20 { number = "M20"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_R14p / DIFFOUT_R14p
+    pin IO_5B_M21 { number = "M21"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_R14n / DIFFOUT_R14n; x8 DQ2R
+    pin IO_5B_L19 { number = "L19"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_R15p / DIFFOUT_R15p; x8 DQ2R
+    pin IO_5B_L18 { number = "L18"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_R15n / DIFFOUT_R15n; x8 DQ2R
+    pin IO_5B_K21 { number = "K21"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_R16p / DIFFOUT_R16p; x8 DQ2R
+    pin IO_5B_K22 { number = "K22"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_R16n / DIFFOUT_R16n
+    // Bank 7A: 48 user I/O, each line is one half of a true LVDS channel
+    pin IO_7A_K20 { number = "K20"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T1p / DIFFOUT_T1p
+    pin IO_7A_K19 { number = "K19"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T1n / DIFFOUT_T1n
+    pin IO_7A_B16 { number = "B16"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T2p / DIFFOUT_T2p; x8 DQ1T; x16 DQ1T
+    pin IO_7A_C16 { number = "C16"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T2n / DIFFOUT_T2n; x8 DQ1T; x16 DQ1T
+    pin IO_7A_D17 { number = "D17"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T3p / DIFFOUT_T3p; x8 DQ1T; x16 DQ1T
+    pin IO_7A_E16 { number = "E16"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T3n / DIFFOUT_T3n; x8 DQ1T; x16 DQ1T
+    pin IO_7A_G17 { number = "G17"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T4p / DIFFOUT_T4p; x8 DQ1T; x16 DQ1T
+    pin IO_7A_G16 { number = "G16"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T4n / DIFFOUT_T4n; x8 DQ1T; x16 DQ1T
+    pin IO_7A_G18 { number = "G18"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T5p / DIFFOUT_T5p; x8 DQS1T; x16 DQS1T
+    pin IO_7A_H18 { number = "H18"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T5n / DIFFOUT_T5n; x8 DQSn1T; x16 DQSn1T
+    pin IO_7A_J19 { number = "J19"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T6p / DIFFOUT_T6p
+    pin IO_7A_J18 { number = "J18"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T6n / DIFFOUT_T6n; x8 DQ1T; x16 DQ1T
+    pin IO_7A_E15 { number = "E15"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T7p / DIFFOUT_T7p; x8 DQ1T; x16 DQ1T
+    pin IO_7A_F15 { number = "F15"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T7n / DIFFOUT_T7n; x8 DQ1T; x16 DQ1T
+    pin IO_7A_A15 { number = "A15"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T8p / DIFFOUT_T8p; x8 DQ1T; x16 DQ1T
+    pin IO_7A_A14 { number = "A14"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T8n / DIFFOUT_T8n
+    pin IO_7A_H16 { number = "H16"; domains = "clock,digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T9p / DIFFOUT_T9p; CLK11p
+    pin IO_7A_H15 { number = "H15"; domains = "clock,digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T9n / DIFFOUT_T9n; CLK11n
+    pin IO_7A_J17 { number = "J17"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T10p / DIFFOUT_T10p; x8 DQ2T; x16 DQ1T
+    pin IO_7A_K16 { number = "K16"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T10n / DIFFOUT_T10n; x8 DQ2T; x16 DQ1T
+    pin IO_7A_C15 { number = "C15"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T11p / DIFFOUT_T11p; x8 DQ2T; x16 DQ1T
+    pin IO_7A_B15 { number = "B15"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T11n / DIFFOUT_T11n; x8 DQ2T; x16 DQ1T
+    pin IO_7A_G15 { number = "G15"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T12p / DIFFOUT_T12p; x8 DQ2T; x16 DQ1T
+    pin IO_7A_F14 { number = "F14"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T12n / DIFFOUT_T12n; x8 DQ2T; x16 DQ1T
+    pin IO_7A_H14 { number = "H14"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T13p / DIFFOUT_T13p; x8 DQS2T; x16 DQ1T
+    pin IO_7A_J13 { number = "J13"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T13n / DIFFOUT_T13n; x8 DQSn2T; x16 DQ1T
+    pin IO_7A_B13 { number = "B13"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T14p / DIFFOUT_T14p
+    pin IO_7A_A13 { number = "A13"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T14n / DIFFOUT_T14n; x8 DQ2T; x16 DQ1T
+    pin IO_7A_E14 { number = "E14"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T15p / DIFFOUT_T15p; x8 DQ2T; x16 DQ1T
+    pin IO_7A_F13 { number = "F13"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T15n / DIFFOUT_T15n; x8 DQ2T; x16 DQ1T
+    pin IO_7A_J11 { number = "J11"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T16p / DIFFOUT_T16p; x8 DQ2T; x16 DQ1T
+    pin IO_7A_H10 { number = "H10"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T16n / DIFFOUT_T16n
+    pin IO_7A_H13 { number = "H13"; domains = "clock,digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T17p / DIFFOUT_T17p; CLK10p
+    pin IO_7A_G13 { number = "G13"; domains = "clock,digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T17n / DIFFOUT_T17n; CLK10n
+    pin IO_7A_G11 { number = "G11"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T18p / DIFFOUT_T18p; x8 DQ3T
+    pin IO_7A_F12 { number = "F12"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T18n / DIFFOUT_T18n; x8 DQ3T
+    pin IO_7A_D13 { number = "D13"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T19p / DIFFOUT_T19p; x8 DQ3T
+    pin IO_7A_C13 { number = "C13"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T19n / DIFFOUT_T19n; x8 DQ3T
+    pin IO_7A_B12 { number = "B12"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T20p / DIFFOUT_T20p; x8 DQ3T
+    pin IO_7A_A12 { number = "A12"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T20n / DIFFOUT_T20n; x8 DQ3T
+    pin IO_7A_H11 { number = "H11"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T21p / DIFFOUT_T21p; x8 DQS3T
+    pin IO_7A_G12 { number = "G12"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T21n / DIFFOUT_T21n; x8 DQSn3T
+    pin IO_7A_L8 { number = "L8"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T22p / DIFFOUT_T22p
+    pin IO_7A_K9 { number = "K9"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T22n / DIFFOUT_T22n; x8 DQ3T
+    pin IO_7A_D12 { number = "D12"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T23p / DIFFOUT_T23p; x8 DQ3T
+    pin IO_7A_E12 { number = "E12"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T23n / DIFFOUT_T23n; x8 DQ3T
+    pin IO_7A_C11 { number = "C11"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T24p / DIFFOUT_T24p; x8 DQ3T
+    pin IO_7A_B11 { number = "B11"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T24n / DIFFOUT_T24n; RZQ_2
+    // Bank 8A: 32 user I/O, each line is one half of a true LVDS channel
+    pin IO_8A_G10 { number = "G10"; domains = "clock,digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T25p / DIFFOUT_T25p; CLK9p
+    pin IO_8A_F10 { number = "F10"; domains = "clock,digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T25n / DIFFOUT_T25n; CLK9n
+    pin IO_8A_L7 { number = "L7"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T26p / DIFFOUT_T26p; x8 DQ4T
+    pin IO_8A_K7 { number = "K7"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T26n / DIFFOUT_T26n; x8 DQ4T
+    pin IO_8A_J7 { number = "J7"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T27p / DIFFOUT_T27p; x8 DQ4T
+    pin IO_8A_J8 { number = "J8"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T27n / DIFFOUT_T27n; x8 DQ4T
+    pin IO_8A_H8 { number = "H8"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T28p / DIFFOUT_T28p; FPLL_TL_CLKOUT0; FPLL_TL_CLKOUTp; FPLL_TL_FB; x8 DQ4T
+    pin IO_8A_G8 { number = "G8"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T28n / DIFFOUT_T28n; FPLL_TL_CLKOUT1; FPLL_TL_CLKOUTn; x8 DQ4T
+    pin IO_8A_J9 { number = "J9"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T29p / DIFFOUT_T29p; x8 DQS4T
+    pin IO_8A_H9 { number = "H9"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T29n / DIFFOUT_T29n; x8 DQSn4T
+    pin IO_8A_A10 { number = "A10"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T30p / DIFFOUT_T30p
+    pin IO_8A_A9 { number = "A9"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T30n / DIFFOUT_T30n; x8 DQ4T
+    pin IO_8A_B10 { number = "B10"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T31p / DIFFOUT_T31p; x8 DQ4T
+    pin IO_8A_C9 { number = "C9"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T31n / DIFFOUT_T31n; x8 DQ4T
+    pin IO_8A_A5 { number = "A5"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T32p / DIFFOUT_T32p; x8 DQ4T
+    pin IO_8A_B5 { number = "B5"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T32n / DIFFOUT_T32n
+    pin IO_8A_E10 { number = "E10"; domains = "clock,digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T33p / DIFFOUT_T33p; CLK8p; FPLL_TL_FBp
+    pin IO_8A_F9 { number = "F9"; domains = "clock,digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T33n / DIFFOUT_T33n; CLK8n; FPLL_TL_FBn
+    pin IO_8A_B6 { number = "B6"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T34p / DIFFOUT_T34p; x8 DQ5T
+    pin IO_8A_B7 { number = "B7"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T34n / DIFFOUT_T34n; x8 DQ5T
+    pin IO_8A_A8 { number = "A8"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T35p / DIFFOUT_T35p; x8 DQ5T
+    pin IO_8A_A7 { number = "A7"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T35n / DIFFOUT_T35n; x8 DQ5T
+    pin IO_8A_C6 { number = "C6"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T36p / DIFFOUT_T36p; x8 DQ5T
+    pin IO_8A_D6 { number = "D6"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T36n / DIFFOUT_T36n; x8 DQ5T
+    pin IO_8A_E9 { number = "E9"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T37p / DIFFOUT_T37p; x8 DQS5T
+    pin IO_8A_D9 { number = "D9"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T37n / DIFFOUT_T37n; x8 DQSn5T
+    pin IO_8A_D7 { number = "D7"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T38p / DIFFOUT_T38p
+    pin IO_8A_C8 { number = "C8"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T38n / DIFFOUT_T38n; x8 DQ5T
+    pin IO_8A_G6 { number = "G6"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T39p / DIFFOUT_T39p; x8 DQ5T
+    pin IO_8A_H6 { number = "H6"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_RX_T39n / DIFFOUT_T39n; x8 DQ5T
+    pin IO_8A_F7 { number = "F7"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T40p / DIFFOUT_T40p; x8 DQ5T
+    pin IO_8A_E7 { number = "E7"; domains = "digital"; directions = "bidirectional"; connection = optional; } // DIFFIO_TX_T40n / DIFFOUT_T40n
+    // Dedicated configuration pins (bank 9A, VCCPGM)
+    pin MSEL0 { number = "L6"; domains = "digital"; directions = "input"; connection = required; } // bank 9A
+    pin MSEL1 { number = "J6"; domains = "digital"; directions = "input"; connection = required; } // bank 9A
+    pin MSEL2 { number = "A2"; domains = "digital"; directions = "input"; connection = required; } // bank 9A
+    pin MSEL3 { number = "E5"; domains = "digital"; directions = "input"; connection = required; } // bank 9A
+    pin MSEL4 { number = "F3"; domains = "digital"; directions = "input"; connection = required; } // bank 9A
+    pin nCE { number = "G5"; domains = "digital"; directions = "input"; connection = required; } // bank 9A
+    pin nCONFIG { number = "A4"; domains = "digital"; directions = "input"; connection = required; } // bank 9A
+    pin nSTATUS { number = "H5"; domains = "digital"; directions = "bidirectional"; connection = required; } // bank 9A
+    pin CONF_DONE { number = "K6"; domains = "digital"; directions = "bidirectional"; connection = required; } // bank 9A
+    // Dedicated configuration and JTAG pins (bank 3A; configuration inputs VCCPGM, JTAG VCCPD3A)
+    pin DCLK { number = "V3"; domains = "clock,digital"; directions = "bidirectional"; connection = required; } // bank 3A
+    pin AS_DATA0 { number = "AB4"; domains = "digital"; directions = "bidirectional"; connection = optional; } // config DATA0; also ASDO; bank 3A
+    pin AS_DATA1 { number = "AB3"; domains = "digital"; directions = "bidirectional"; connection = optional; } // config DATA1; bank 3A
+    pin AS_DATA2 { number = "AA5"; domains = "digital"; directions = "bidirectional"; connection = optional; } // config DATA2; bank 3A
+    pin AS_DATA3 { number = "T4"; domains = "digital"; directions = "bidirectional"; connection = optional; } // config DATA3; bank 3A
+    pin nCSO { number = "R4"; domains = "digital"; directions = "bidirectional"; connection = optional; } // config DATA4; bank 3A
+    pin TCK { number = "V5"; domains = "clock,digital"; directions = "input"; connection = required; } // bank 3A
+    pin TMS { number = "P5"; domains = "digital"; directions = "input"; connection = required; } // bank 3A
+    pin TDI { number = "W5"; domains = "digital"; directions = "input"; connection = required; } // bank 3A
+    pin TDO { number = "M5"; domains = "digital"; directions = "output"; connection = optional; } // bank 3A
+    // Bank reference inputs and PLL reference resistor
+    pin VREFB2AN0 { number = "W1"; domains = "analog"; directions = "input"; connection = required; } // bank 2A
+    pin VREFB3AN0 { number = "Y7"; domains = "analog"; directions = "input"; connection = required; } // bank 3A
+    pin VREFB3BN0 { number = "Y12"; domains = "analog"; directions = "input"; connection = required; } // bank 3B
+    pin VREFB4AN0 { number = "AB16"; domains = "analog"; directions = "input"; connection = required; } // bank 4A
+    pin VREFB5AN0 { number = "R20"; domains = "analog"; directions = "input"; connection = required; } // bank 5A
+    pin VREFB5BN0 { number = "L20"; domains = "analog"; directions = "input"; connection = required; } // bank 5B
+    pin VREFB7AN0 { number = "C14"; domains = "analog"; directions = "input"; connection = required; } // bank 7A
+    pin VREFB8AN0 { number = "B8"; domains = "analog"; directions = "input"; connection = required; } // bank 8A
+    pin RREF { number = "A1"; domains = "analog"; directions = "passive"; connection = required; }
+    // VCC: 26 balls
+    pin VCC_J4 { number = "J4"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.07 V; voltage_max = 1.13 V; }
+    pin VCC_J10 { number = "J10"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.07 V; voltage_max = 1.13 V; }
+    pin VCC_J12 { number = "J12"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.07 V; voltage_max = 1.13 V; }
+    pin VCC_J14 { number = "J14"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.07 V; voltage_max = 1.13 V; }
+    pin VCC_J16 { number = "J16"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.07 V; voltage_max = 1.13 V; }
+    pin VCC_K3 { number = "K3"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.07 V; voltage_max = 1.13 V; }
+    pin VCC_K5 { number = "K5"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.07 V; voltage_max = 1.13 V; }
+    pin VCC_K11 { number = "K11"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.07 V; voltage_max = 1.13 V; }
+    pin VCC_K13 { number = "K13"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.07 V; voltage_max = 1.13 V; }
+    pin VCC_K15 { number = "K15"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.07 V; voltage_max = 1.13 V; }
+    pin VCC_L4 { number = "L4"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.07 V; voltage_max = 1.13 V; }
+    pin VCC_L10 { number = "L10"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.07 V; voltage_max = 1.13 V; }
+    pin VCC_L12 { number = "L12"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.07 V; voltage_max = 1.13 V; }
+    pin VCC_L14 { number = "L14"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.07 V; voltage_max = 1.13 V; }
+    pin VCC_L16 { number = "L16"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.07 V; voltage_max = 1.13 V; }
+    pin VCC_M11 { number = "M11"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.07 V; voltage_max = 1.13 V; }
+    pin VCC_M13 { number = "M13"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.07 V; voltage_max = 1.13 V; }
+    pin VCC_M15 { number = "M15"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.07 V; voltage_max = 1.13 V; }
+    pin VCC_N4 { number = "N4"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.07 V; voltage_max = 1.13 V; }
+    pin VCC_N10 { number = "N10"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.07 V; voltage_max = 1.13 V; }
+    pin VCC_N12 { number = "N12"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.07 V; voltage_max = 1.13 V; }
+    pin VCC_N14 { number = "N14"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.07 V; voltage_max = 1.13 V; }
+    pin VCC_P3 { number = "P3"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.07 V; voltage_max = 1.13 V; }
+    pin VCC_P11 { number = "P11"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.07 V; voltage_max = 1.13 V; }
+    pin VCC_P13 { number = "P13"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.07 V; voltage_max = 1.13 V; }
+    pin VCC_P15 { number = "P15"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.07 V; voltage_max = 1.13 V; }
+    // VCCIO2A: 4 balls
+    pin VCCIO2A_D4 { number = "D4"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.14 V; voltage_max = 3.465 V; }
+    pin VCCIO2A_J1 { number = "J1"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.14 V; voltage_max = 3.465 V; }
+    pin VCCIO2A_R1 { number = "R1"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.14 V; voltage_max = 3.465 V; }
+    pin VCCIO2A_Y4 { number = "Y4"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.14 V; voltage_max = 3.465 V; }
+    // VCCIO3A: 2 balls
+    pin VCCIO3A_T6 { number = "T6"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.14 V; voltage_max = 3.465 V; }
+    pin VCCIO3A_Y8 { number = "Y8"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.14 V; voltage_max = 3.465 V; }
+    // VCCIO3B: 4 balls
+    pin VCCIO3B_R8 { number = "R8"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.14 V; voltage_max = 3.465 V; }
+    pin VCCIO3B_T11 { number = "T11"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.14 V; voltage_max = 3.465 V; }
+    pin VCCIO3B_W10 { number = "W10"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.14 V; voltage_max = 3.465 V; }
+    pin VCCIO3B_Y13 { number = "Y13"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.14 V; voltage_max = 3.465 V; }
+    // VCCIO4A: 6 balls
+    pin VCCIO4A_U14 { number = "U14"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.14 V; voltage_max = 3.465 V; }
+    pin VCCIO4A_U19 { number = "U19"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.14 V; voltage_max = 3.465 V; }
+    pin VCCIO4A_W15 { number = "W15"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.14 V; voltage_max = 3.465 V; }
+    pin VCCIO4A_W20 { number = "W20"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.14 V; voltage_max = 3.465 V; }
+    pin VCCIO4A_AA16 { number = "AA16"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.14 V; voltage_max = 3.465 V; }
+    pin VCCIO4A_AA21 { number = "AA21"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.14 V; voltage_max = 3.465 V; }
+    // VCCIO5A: 2 balls
+    pin VCCIO5A_P20 { number = "P20"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.14 V; voltage_max = 3.465 V; }
+    pin VCCIO5A_R18 { number = "R18"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.14 V; voltage_max = 3.465 V; }
+    // VCCIO5B: 2 balls
+    pin VCCIO5B_K18 { number = "K18"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.14 V; voltage_max = 3.465 V; }
+    pin VCCIO5B_M19 { number = "M19"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.14 V; voltage_max = 3.465 V; }
+    // VCCIO7A: 10 balls
+    pin VCCIO7A_A16 { number = "A16"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.14 V; voltage_max = 3.465 V; }
+    pin VCCIO7A_B19 { number = "B19"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.14 V; voltage_max = 3.465 V; }
+    pin VCCIO7A_C12 { number = "C12"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.14 V; voltage_max = 3.465 V; }
+    pin VCCIO7A_C22 { number = "C22"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.14 V; voltage_max = 3.465 V; }
+    pin VCCIO7A_D15 { number = "D15"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.14 V; voltage_max = 3.465 V; }
+    pin VCCIO7A_E18 { number = "E18"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.14 V; voltage_max = 3.465 V; }
+    pin VCCIO7A_F11 { number = "F11"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.14 V; voltage_max = 3.465 V; }
+    pin VCCIO7A_F21 { number = "F21"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.14 V; voltage_max = 3.465 V; }
+    pin VCCIO7A_G14 { number = "G14"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.14 V; voltage_max = 3.465 V; }
+    pin VCCIO7A_H17 { number = "H17"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.14 V; voltage_max = 3.465 V; }
+    // VCCIO8A: 4 balls
+    pin VCCIO8A_A6 { number = "A6"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.14 V; voltage_max = 3.465 V; }
+    pin VCCIO8A_C7 { number = "C7"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.14 V; voltage_max = 3.465 V; }
+    pin VCCIO8A_E8 { number = "E8"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.14 V; voltage_max = 3.465 V; }
+    pin VCCIO8A_G7 { number = "G7"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.14 V; voltage_max = 3.465 V; }
+    // VCCPD1A2A: 3 balls
+    pin VCCPD1A2A_E1 { number = "E1"; domains = "power"; directions = "input"; connection = required; voltage_min = 2.375 V; voltage_max = 3.465 V; }
+    pin VCCPD1A2A_J2 { number = "J2"; domains = "power"; directions = "input"; connection = required; voltage_min = 2.375 V; voltage_max = 3.465 V; }
+    pin VCCPD1A2A_R2 { number = "R2"; domains = "power"; directions = "input"; connection = required; voltage_min = 2.375 V; voltage_max = 3.465 V; }
+    // VCCPD3A: 1 ball
+    pin VCCPD3A_W6 { number = "W6"; domains = "power"; directions = "input"; connection = required; voltage_min = 2.375 V; voltage_max = 3.465 V; }
+    // VCCPD3B4A: 4 balls
+    pin VCCPD3B4A_W11 { number = "W11"; domains = "power"; directions = "input"; connection = required; voltage_min = 2.375 V; voltage_max = 3.465 V; }
+    pin VCCPD3B4A_W12 { number = "W12"; domains = "power"; directions = "input"; connection = required; voltage_min = 2.375 V; voltage_max = 3.465 V; }
+    pin VCCPD3B4A_W14 { number = "W14"; domains = "power"; directions = "input"; connection = required; voltage_min = 2.375 V; voltage_max = 3.465 V; }
+    pin VCCPD3B4A_W17 { number = "W17"; domains = "power"; directions = "input"; connection = required; voltage_min = 2.375 V; voltage_max = 3.465 V; }
+    // VCCPD5A: 1 ball
+    pin VCCPD5A_P21 { number = "P21"; domains = "power"; directions = "input"; connection = required; voltage_min = 2.375 V; voltage_max = 3.465 V; }
+    // VCCPD5B: 2 balls
+    pin VCCPD5B_M17 { number = "M17"; domains = "power"; directions = "input"; connection = required; voltage_min = 2.375 V; voltage_max = 3.465 V; }
+    pin VCCPD5B_N18 { number = "N18"; domains = "power"; directions = "input"; connection = required; voltage_min = 2.375 V; voltage_max = 3.465 V; }
+    // VCCPD7A8A: 5 balls
+    pin VCCPD7A8A_C10 { number = "C10"; domains = "power"; directions = "input"; connection = required; voltage_min = 2.375 V; voltage_max = 3.465 V; }
+    pin VCCPD7A8A_D8 { number = "D8"; domains = "power"; directions = "input"; connection = required; voltage_min = 2.375 V; voltage_max = 3.465 V; }
+    pin VCCPD7A8A_D14 { number = "D14"; domains = "power"; directions = "input"; connection = required; voltage_min = 2.375 V; voltage_max = 3.465 V; }
+    pin VCCPD7A8A_D16 { number = "D16"; domains = "power"; directions = "input"; connection = required; voltage_min = 2.375 V; voltage_max = 3.465 V; }
+    pin VCCPD7A8A_E11 { number = "E11"; domains = "power"; directions = "input"; connection = required; voltage_min = 2.375 V; voltage_max = 3.465 V; }
+    // VCCPGM: 3 balls
+    pin VCCPGM_F8 { number = "F8"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.71 V; voltage_max = 3.465 V; }
+    pin VCCPGM_R19 { number = "R19"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.71 V; voltage_max = 3.465 V; }
+    pin VCCPGM_V8 { number = "V8"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.71 V; voltage_max = 3.465 V; }
+    // VCCA_FPLL: 6 balls
+    pin VCCA_FPLL_F4 { number = "F4"; domains = "power"; directions = "input"; connection = required; voltage_min = 2.375 V; voltage_max = 2.625 V; }
+    pin VCCA_FPLL_H19 { number = "H19"; domains = "power"; directions = "input"; connection = required; voltage_min = 2.375 V; voltage_max = 2.625 V; }
+    pin VCCA_FPLL_M3 { number = "M3"; domains = "power"; directions = "input"; connection = required; voltage_min = 2.375 V; voltage_max = 2.625 V; }
+    pin VCCA_FPLL_T3 { number = "T3"; domains = "power"; directions = "input"; connection = required; voltage_min = 2.375 V; voltage_max = 2.625 V; }
+    pin VCCA_FPLL_T5 { number = "T5"; domains = "power"; directions = "input"; connection = required; voltage_min = 2.375 V; voltage_max = 2.625 V; }
+    pin VCCA_FPLL_U18 { number = "U18"; domains = "power"; directions = "input"; connection = required; voltage_min = 2.375 V; voltage_max = 2.625 V; }
+    // VCC_AUX: 6 balls
+    pin VCC_AUX_D11 { number = "D11"; domains = "power"; directions = "input"; connection = required; voltage_min = 2.375 V; voltage_max = 2.625 V; }
+    pin VCC_AUX_D18 { number = "D18"; domains = "power"; directions = "input"; connection = required; voltage_min = 2.375 V; voltage_max = 2.625 V; }
+    pin VCC_AUX_E6 { number = "E6"; domains = "power"; directions = "input"; connection = required; voltage_min = 2.375 V; voltage_max = 2.625 V; }
+    pin VCC_AUX_W7 { number = "W7"; domains = "power"; directions = "input"; connection = required; voltage_min = 2.375 V; voltage_max = 2.625 V; }
+    pin VCC_AUX_W13 { number = "W13"; domains = "power"; directions = "input"; connection = required; voltage_min = 2.375 V; voltage_max = 2.625 V; }
+    pin VCC_AUX_W18 { number = "W18"; domains = "power"; directions = "input"; connection = required; voltage_min = 2.375 V; voltage_max = 2.625 V; }
+    // VCCBAT: 1 ball
+    pin VCCBAT { number = "A3"; domains = "power"; directions = "input"; connection = required; voltage_min = 1.2 V; voltage_max = 3.0 V; }
+    // Ground: 102 balls
+    pin GND_A11 { number = "A11"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_A21 { number = "A21"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_B1 { number = "B1"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_B2 { number = "B2"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_B9 { number = "B9"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_B14 { number = "B14"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_C3 { number = "C3"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_C4 { number = "C4"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_C5 { number = "C5"; domains = "ground"; directions = "passive"; connection = required; } // bank 9A
+    pin GND_C17 { number = "C17"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_D1 { number = "D1"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_D2 { number = "D2"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_D5 { number = "D5"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_D10 { number = "D10"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_D20 { number = "D20"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_E3 { number = "E3"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_E4 { number = "E4"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_E13 { number = "E13"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_F1 { number = "F1"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_F2 { number = "F2"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_F5 { number = "F5"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_F6 { number = "F6"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_F16 { number = "F16"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_F17 { number = "F17"; domains = "ground"; directions = "passive"; connection = required; } // bank 7A
+    pin GND_G3 { number = "G3"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_G4 { number = "G4"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_G9 { number = "G9"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_G19 { number = "G19"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_H1 { number = "H1"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_H2 { number = "H2"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_H3 { number = "H3"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_H4 { number = "H4"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_H7 { number = "H7"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_H12 { number = "H12"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_H22 { number = "H22"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_J3 { number = "J3"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_J5 { number = "J5"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_J15 { number = "J15"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_J20 { number = "J20"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_K1 { number = "K1"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_K2 { number = "K2"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_K4 { number = "K4"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_K8 { number = "K8"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_K10 { number = "K10"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_K12 { number = "K12"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_K14 { number = "K14"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_L3 { number = "L3"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_L5 { number = "L5"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_L11 { number = "L11"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_L13 { number = "L13"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_L15 { number = "L15"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_L21 { number = "L21"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_M1 { number = "M1"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_M2 { number = "M2"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_M4 { number = "M4"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_M10 { number = "M10"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_M12 { number = "M12"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_M14 { number = "M14"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_N3 { number = "N3"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_N5 { number = "N5"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_N7 { number = "N7"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_N11 { number = "N11"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_N13 { number = "N13"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_N15 { number = "N15"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_N17 { number = "N17"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_N22 { number = "N22"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_P1 { number = "P1"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_P2 { number = "P2"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_P4 { number = "P4"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_P10 { number = "P10"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_R3 { number = "R3"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_R13 { number = "R13"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_T1 { number = "T1"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_T2 { number = "T2"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_T16 { number = "T16"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_T21 { number = "T21"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_U3 { number = "U3"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_U4 { number = "U4"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_U5 { number = "U5"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_U9 { number = "U9"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_V1 { number = "V1"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_V2 { number = "V2"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_V4 { number = "V4"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_V7 { number = "V7"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_V12 { number = "V12"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_V17 { number = "V17"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_V22 { number = "V22"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_W3 { number = "W3"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_W4 { number = "W4"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_Y1 { number = "Y1"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_Y2 { number = "Y2"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_Y5 { number = "Y5"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_Y18 { number = "Y18"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_AA3 { number = "AA3"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_AA4 { number = "AA4"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_AA6 { number = "AA6"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_AA11 { number = "AA11"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_AB1 { number = "AB1"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_AB2 { number = "AB2"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_AB9 { number = "AB9"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_AB14 { number = "AB14"; domains = "ground"; directions = "passive"; connection = required; }
+    pin GND_AB19 { number = "AB19"; domains = "ground"; directions = "passive"; connection = required; }
+    // Do not use: leave floating: 4 balls
+    pin DNU_B3 { number = "B3"; connection = do_not_connect; }
+    pin DNU_B4 { number = "B4"; connection = do_not_connect; }
+    pin DNU_E17 { number = "E17"; connection = do_not_connect; }
+    pin DNU_L9 { number = "L9"; connection = do_not_connect; }
+    // No connect in A2/A4; bank 7A I/O or DNU in larger F23 densities (README): 34 balls
+    pin NC_A17 { number = "A17"; connection = do_not_connect; }
+    pin NC_A18 { number = "A18"; connection = do_not_connect; }
+    pin NC_A19 { number = "A19"; connection = do_not_connect; }
+    pin NC_A20 { number = "A20"; connection = do_not_connect; }
+    pin NC_A22 { number = "A22"; connection = do_not_connect; }
+    pin NC_B17 { number = "B17"; connection = do_not_connect; }
+    pin NC_B18 { number = "B18"; connection = do_not_connect; }
+    pin NC_B20 { number = "B20"; connection = do_not_connect; }
+    pin NC_B21 { number = "B21"; connection = do_not_connect; }
+    pin NC_B22 { number = "B22"; connection = do_not_connect; }
+    pin NC_C18 { number = "C18"; connection = do_not_connect; }
+    pin NC_C19 { number = "C19"; connection = do_not_connect; }
+    pin NC_C20 { number = "C20"; connection = do_not_connect; }
+    pin NC_C21 { number = "C21"; connection = do_not_connect; }
+    pin NC_D19 { number = "D19"; connection = do_not_connect; }
+    pin NC_D21 { number = "D21"; connection = do_not_connect; }
+    pin NC_D22 { number = "D22"; connection = do_not_connect; }
+    pin NC_E19 { number = "E19"; connection = do_not_connect; }
+    pin NC_E20 { number = "E20"; connection = do_not_connect; }
+    pin NC_E21 { number = "E21"; connection = do_not_connect; }
+    pin NC_E22 { number = "E22"; connection = do_not_connect; }
+    pin NC_F18 { number = "F18"; connection = do_not_connect; }
+    pin NC_F19 { number = "F19"; connection = do_not_connect; }
+    pin NC_F20 { number = "F20"; connection = do_not_connect; }
+    pin NC_F22 { number = "F22"; connection = do_not_connect; }
+    pin NC_G20 { number = "G20"; connection = do_not_connect; }
+    pin NC_G21 { number = "G21"; connection = do_not_connect; }
+    pin NC_G22 { number = "G22"; connection = do_not_connect; }
+    pin NC_H20 { number = "H20"; connection = do_not_connect; }
+    pin NC_H21 { number = "H21"; connection = do_not_connect; }
+    pin NC_J21 { number = "J21"; connection = do_not_connect; }
+    pin NC_J22 { number = "J22"; connection = do_not_connect; }
+    pin NC_V11 { number = "V11"; connection = do_not_connect; }
+    pin NC_Y6 { number = "Y6"; connection = do_not_connect; }
+}

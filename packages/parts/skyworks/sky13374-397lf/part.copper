@@ -1,0 +1,38 @@
+// Skyworks SKY13374-397LF: 300 kHz to 6.0 GHz SOI SPDT switch, 12-pin 2 x 2 mm QFN.
+// Data sheet 201447L, September 18, 2015:
+//   Table 1 / Figure 2: pins; note 1: the exposed pad must be grounded through a low-impedance path.
+//   Table 2: VBATT 2.5..4.8 V, VCTL 1.65..3.00 V, input power +39 dBm max, -40..+85 C operating.
+//   Table 3: IL 0.35 dB (<1 GHz), 0.45 (1-2.2), 0.50 (2.2-3), 0.8 dB (4.9-6 GHz) typ;
+//     isolation 34 / 28 / 22 dB typ; |S11| 17 dB; IP0.1dB +39 dBm; IIP3 +68 dBm.
+//     Control high 1.65..3.00 V, low 0..0.30 V; IBATT 40 uA, ICTL 2 uA typ.
+//   Table 4 truth table: V1=0,V2=0 shutdown (5 uA); V1=1,V2=0 RF1-RF2; V1=0,V2=1 RF1-RF3;
+//     V1=V2=1 is undefined. Table 4 note gives logic 0 as -0.1..0 V (Table 3 says 0..0.30 V).
+//   Functional description: an internal negative voltage generator removes the need for
+//     external DC blocking capacitors on the RF ports; no maximum DC level on an RF port
+//     is specified, so do not apply DC to RF1/RF2/RF3.
+//   Figure 8: PCB layout footprint (authored in footprints/).
+part SKY13374_397LF {
+    category = "rf.switch";
+    manufacturer = "Skyworks";
+    footprint = "footprints/Skyworks_SKY13374-397LF_QFN-12_2x2mm.kicad_mod";
+    // Figure 10: 0.55 +0.05/-0.04 mm seated height (0.60 mm max).
+    height = 0.6 mm;
+    source_document = "SKY13374-397LF: 300 kHz to 6.0 GHz SPDT Switch (201447L)";
+    source_revision = "201447L, September 18, 2015";
+    source_location = "Figure 2, Tables 1-4 pp1-3; Figure 8 p6 (PCB footprint); Figure 10 p7 (package)";
+    source_url = "https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/601-700/SKY13374_397LF_201447L.pdf";
+    source_checksum = "sha256:fd2aff57e27adddaaa0d7e6d3e393ec9bc8c587876ab2b21790c06180e37426a";
+    pin NC { number = "1"; domains = "rf"; directions = "passive"; connection = optional; }
+    pin RF1 { number = "2"; domains = "rf"; directions = "passive"; }
+    pin GND_3 { number = "3"; domains = "ground"; directions = "input"; }
+    pin GND_4 { number = "4"; domains = "ground"; directions = "input"; }
+    pin RF3 { number = "5"; domains = "rf"; directions = "passive"; }
+    pin GND_6 { number = "6"; domains = "ground"; directions = "input"; }
+    pin V1 { number = "7"; domains = "digital"; directions = "input"; voltage_max = 3V; }
+    pin V2 { number = "8"; domains = "digital"; directions = "input"; voltage_max = 3V; }
+    pin VBATT { number = "9"; domains = "power"; directions = "input"; voltage_min = 2.5V; voltage_max = 4.8V; }
+    pin GND_10 { number = "10"; domains = "ground"; directions = "input"; }
+    pin RF2 { number = "11"; domains = "rf"; directions = "passive"; }
+    pin GND_12 { number = "12"; domains = "ground"; directions = "input"; }
+    pin EP { number = "13"; domains = "ground"; directions = "input"; }
+}

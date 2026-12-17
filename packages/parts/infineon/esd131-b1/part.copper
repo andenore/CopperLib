@@ -1,0 +1,24 @@
+// Infineon ESD131-B1-W0201: one-line bidirectional ESD protection, SG-WLL-2-3 (0.58 x 0.28 x 0.15 mm, 0201).
+// Selected in place of the ESD0P8RFL (END OF LIFE on infineon.com).
+// Data sheet v2.2, 2025-07-29:
+//   Table 2: VWM +/-5.5 V; IEC 61000-4-2 +/-20 kV contact and air; IPP +/-3.5 A (8/20 us); -55..+125 C.
+//     Note 1: the device snaps back to a low holding voltage (Vh 1.9 V typ, Ih 25 mA typ):
+//     a DC source on the line that can supply Ih may hold it on (AN525). Use it on DC-free RF lines.
+//   Table 4: Vbr 6/8/10.5 V at 1 mA; leakage 1 nA typ, 100 nA max at 5.5 V.
+//   Table 5: line capacitance 0.23 pF typ / 0.35 pF max at 1 MHz, 0.20 pF typ at 2.5 GHz;
+//     series inductance < 0.1 nH.
+//   Table 6: Vcl 6 V at 4 A, 13.8 V at 16 A (TLP); Rdyn 0.66 ohm.
+// Symmetric: either pin can be the line.
+part ESD131_B1_W0201 {
+    category = "protection.esd";
+    manufacturer = "Infineon";
+    footprint = "footprints/Infineon_WLL-2-3.kicad_mod";
+    height = 0.16 mm;
+    source_document = "ESD131-B1-W0201 data sheet";
+    source_revision = "v2.2, 2025-07-29";
+    source_location = "Tables 1-6 pp1-5; Figure 12 p12 (WLL-2-3 package); footprint from the SG-WLL-2-3 package page";
+    source_url = "https://www.infineon.com/assets/row/public/documents/30/49/infineon-esd131-b1-w0201-datasheet-en.pdf";
+    source_checksum = "sha256:d771d9f8bf156103a9e0c62c603e2a96b61dc7cf51f352551dfd9b568263c27e";
+    pin IO { number = "1"; domains = "rf,analog,digital"; directions = "passive"; voltage_min = -5.5V; voltage_max = 5.5V; }
+    pin RETURN { number = "2"; domains = "ground"; directions = "passive"; }
+}

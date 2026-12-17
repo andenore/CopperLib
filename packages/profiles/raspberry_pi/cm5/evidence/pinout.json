@@ -1,0 +1,906 @@
+{
+  "source": {
+    "url": "https://datasheets.raspberrypi.com/cm5/cm5-datasheet.pdf",
+    "sha256": "47f4eada50a7e0cf4807ecb60a02774b9c151739e2d2b4df1c5315ac7ff21f92",
+    "document": "RP-008180-DS-8, documentation history entry 19 November 2026",
+    "location": "Table 4, printed pages 17-22 (PDF pages 18-23); Table 7 printed page 25; Table 14 printed page 34",
+    "retrieved": "2026-12-03"
+  },
+  "cross_check": {
+    "url": "https://pip-assets.raspberrypi.com/categories/1098-design-files/documents/RP-008099-DD-1-CM5%20IO%20Board,%20revision%202,%20KiCAD%20files..zip",
+    "sha256": "48b14a6757b0edc0ac110331445f35a4212b5ce432bdcec6605c99431b59496b",
+    "member": "CM5IO.kicad_sym symbol ComputeModule5-CM5",
+    "member_sha256": "4e1e9690b249e4a4765b4a4571fe1affc5c4e7a0439d515476b5a91cfc8b7e20",
+    "result": "all 200 pin functions agree with Table 4; the symbol spells 15 names differently (for example USB2_N, PCIe_nCLKREQ, PWR_BUT, USB3-0-D_N) and Table 4 spelling is kept"
+  },
+  "naming": {
+    "GND": "GND_<pin>",
+    "5V (Input)": "V5_<pin>",
+    "CM5_3.3V (Output)": "V3V3_<pin>",
+    "CM5_1.8V (Output)": "V1V8_<pin>",
+    "other": "Table 4 signal name with '-' replaced by '_' (USB3-0-RX_N is exported as USB3_0_RX_N)"
+  },
+  "pins": [
+    {
+      "cm5_pin": 1,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 2,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 3,
+      "signal": "Ethernet_Pair3_P"
+    },
+    {
+      "cm5_pin": 4,
+      "signal": "Ethernet_Pair1_P"
+    },
+    {
+      "cm5_pin": 5,
+      "signal": "Ethernet_Pair3_N"
+    },
+    {
+      "cm5_pin": 6,
+      "signal": "Ethernet_Pair1_N"
+    },
+    {
+      "cm5_pin": 7,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 8,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 9,
+      "signal": "Ethernet_Pair2_N"
+    },
+    {
+      "cm5_pin": 10,
+      "signal": "Ethernet_Pair0_N"
+    },
+    {
+      "cm5_pin": 11,
+      "signal": "Ethernet_Pair2_P"
+    },
+    {
+      "cm5_pin": 12,
+      "signal": "Ethernet_Pair0_P"
+    },
+    {
+      "cm5_pin": 13,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 14,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 15,
+      "signal": "Ethernet_nLED3",
+      "note": "active-low activity LED drive, CM5_3.3V signal, IOL 8 mA at VOL < 0.4 V"
+    },
+    {
+      "cm5_pin": 16,
+      "signal": "Fan_Tacho",
+      "note": "input, 1.8 kohm pull-up to CM5_3.3V on module; RP1 GPIO29 (section 2.11)"
+    },
+    {
+      "cm5_pin": 17,
+      "signal": "Ethernet_nLED2",
+      "note": "active-low speed LED drive (low = 1 Gbit or 100 Mbit link), CM5_3.3V signal, IOL 8 mA at VOL < 0.4 V"
+    },
+    {
+      "cm5_pin": 18,
+      "signal": "Ethernet_SYNC_OUT",
+      "note": "IEEE 1588 SYNC output, may be configured as input, CM5_3.3V signal, IOL 8 mA at VOL < 0.4 V"
+    },
+    {
+      "cm5_pin": 19,
+      "signal": "Fan_PWM",
+      "note": "open-drain output; unpowered during CM5 shutdown (section 2.11)"
+    },
+    {
+      "cm5_pin": 20,
+      "signal": "EEPROM_nWP",
+      "note": "100 kohm pull-up to CM5_3.3V on module, VIL < 0.8 V; ground to write-protect boot EEPROM, low before power-up"
+    },
+    {
+      "cm5_pin": 21,
+      "signal": "LED_nACT",
+      "note": "active-low, 20 mA max, 5 V tolerant, VOL < 0.4 V"
+    },
+    {
+      "cm5_pin": 22,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 23,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 24,
+      "signal": "GPIO26"
+    },
+    {
+      "cm5_pin": 25,
+      "signal": "GPIO21"
+    },
+    {
+      "cm5_pin": 26,
+      "signal": "GPIO19"
+    },
+    {
+      "cm5_pin": 27,
+      "signal": "GPIO20"
+    },
+    {
+      "cm5_pin": 28,
+      "signal": "GPIO13"
+    },
+    {
+      "cm5_pin": 29,
+      "signal": "GPIO16"
+    },
+    {
+      "cm5_pin": 30,
+      "signal": "GPIO6"
+    },
+    {
+      "cm5_pin": 31,
+      "signal": "GPIO12"
+    },
+    {
+      "cm5_pin": 32,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 33,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 34,
+      "signal": "GPIO5"
+    },
+    {
+      "cm5_pin": 35,
+      "signal": "ID_SC",
+      "note": "RP1 GPIO1; GPIO_VREF signalling"
+    },
+    {
+      "cm5_pin": 36,
+      "signal": "ID_SD",
+      "note": "RP1 GPIO0; GPIO_VREF signalling"
+    },
+    {
+      "cm5_pin": 37,
+      "signal": "GPIO7"
+    },
+    {
+      "cm5_pin": 38,
+      "signal": "GPIO11"
+    },
+    {
+      "cm5_pin": 39,
+      "signal": "GPIO8"
+    },
+    {
+      "cm5_pin": 40,
+      "signal": "GPIO9"
+    },
+    {
+      "cm5_pin": 41,
+      "signal": "GPIO25"
+    },
+    {
+      "cm5_pin": 42,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 43,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 44,
+      "signal": "GPIO10"
+    },
+    {
+      "cm5_pin": 45,
+      "signal": "GPIO24"
+    },
+    {
+      "cm5_pin": 46,
+      "signal": "GPIO22"
+    },
+    {
+      "cm5_pin": 47,
+      "signal": "GPIO23"
+    },
+    {
+      "cm5_pin": 48,
+      "signal": "GPIO27"
+    },
+    {
+      "cm5_pin": 49,
+      "signal": "GPIO18"
+    },
+    {
+      "cm5_pin": 50,
+      "signal": "GPIO17"
+    },
+    {
+      "cm5_pin": 51,
+      "signal": "GPIO15"
+    },
+    {
+      "cm5_pin": 52,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 53,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 54,
+      "signal": "GPIO4"
+    },
+    {
+      "cm5_pin": 55,
+      "signal": "GPIO14"
+    },
+    {
+      "cm5_pin": 56,
+      "signal": "GPIO3",
+      "note": "1.8 kohm pull-up to GPIO_VREF on module"
+    },
+    {
+      "cm5_pin": 57,
+      "signal": "SD_CLK",
+      "note": "CM5Lite only"
+    },
+    {
+      "cm5_pin": 58,
+      "signal": "GPIO2",
+      "note": "1.8 kohm pull-up to GPIO_VREF on module"
+    },
+    {
+      "cm5_pin": 59,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 60,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 61,
+      "signal": "SD_DAT3",
+      "note": "CM5Lite only"
+    },
+    {
+      "cm5_pin": 62,
+      "signal": "SD_CMD",
+      "note": "CM5Lite only"
+    },
+    {
+      "cm5_pin": 63,
+      "signal": "SD_DAT0",
+      "note": "CM5Lite only"
+    },
+    {
+      "cm5_pin": 64,
+      "signal": "SD_DAT5",
+      "note": "CM5Lite only"
+    },
+    {
+      "cm5_pin": 65,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 66,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 67,
+      "signal": "SD_DAT1",
+      "note": "CM5Lite only"
+    },
+    {
+      "cm5_pin": 68,
+      "signal": "SD_DAT4",
+      "note": "CM5Lite only"
+    },
+    {
+      "cm5_pin": 69,
+      "signal": "SD_DAT2",
+      "note": "CM5Lite only"
+    },
+    {
+      "cm5_pin": 70,
+      "signal": "SD_DAT7",
+      "note": "CM5Lite only"
+    },
+    {
+      "cm5_pin": 71,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 72,
+      "signal": "SD_DAT6",
+      "note": "CM5Lite only"
+    },
+    {
+      "cm5_pin": 73,
+      "signal": "SD_VDD_OVERRIDE",
+      "note": "tie to CM5_3.3V to force 1.8 V SD/eMMC signalling, otherwise leave open"
+    },
+    {
+      "cm5_pin": 74,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 75,
+      "signal": "SD_PWR_ON",
+      "note": "CM5Lite only; high (3.3 V) = SD power on; 4.53 kohm pull-up to CM5_3.3V on module"
+    },
+    {
+      "cm5_pin": 76,
+      "signal": "VBAT",
+      "note": "RTC battery input 2.5 V to 3.5 V, typically 3 V"
+    },
+    {
+      "cm5_pin": 77,
+      "signal": "5V (Input)",
+      "note": "main power input, 4.75 V to 5.25 V; absolute -0.5 V to 6.0 V"
+    },
+    {
+      "cm5_pin": 78,
+      "signal": "GPIO_VREF",
+      "note": "tie to CM5_3.3V (84, 86) or CM5_1.8V (88, 90); never floating or grounded; absolute -0.5 V to 3.6 V"
+    },
+    {
+      "cm5_pin": 79,
+      "signal": "5V (Input)",
+      "note": "main power input, 4.75 V to 5.25 V; absolute -0.5 V to 6.0 V"
+    },
+    {
+      "cm5_pin": 80,
+      "signal": "SCL0",
+      "note": "RP1 GPIO39; 1.8 kohm pull-up to CM5_3.3V on module"
+    },
+    {
+      "cm5_pin": 81,
+      "signal": "5V (Input)",
+      "note": "main power input, 4.75 V to 5.25 V; absolute -0.5 V to 6.0 V"
+    },
+    {
+      "cm5_pin": 82,
+      "signal": "SDA0",
+      "note": "RP1 GPIO38; 1.8 kohm pull-up to CM5_3.3V on module"
+    },
+    {
+      "cm5_pin": 83,
+      "signal": "5V (Input)",
+      "note": "main power input, 4.75 V to 5.25 V; absolute -0.5 V to 6.0 V"
+    },
+    {
+      "cm5_pin": 84,
+      "signal": "CM5_3.3V (Output)",
+      "note": "3.3 V +/-5 % output, max 300 mA per pin, 600 mA per rail; off during power-off or PMIC_Enable low"
+    },
+    {
+      "cm5_pin": 85,
+      "signal": "5V (Input)",
+      "note": "main power input, 4.75 V to 5.25 V; absolute -0.5 V to 6.0 V"
+    },
+    {
+      "cm5_pin": 86,
+      "signal": "CM5_3.3V (Output)",
+      "note": "3.3 V +/-5 % output, max 300 mA per pin, 600 mA per rail; off during power-off or PMIC_Enable low"
+    },
+    {
+      "cm5_pin": 87,
+      "signal": "5V (Input)",
+      "note": "main power input, 4.75 V to 5.25 V; absolute -0.5 V to 6.0 V"
+    },
+    {
+      "cm5_pin": 88,
+      "signal": "CM5_1.8V (Output)",
+      "note": "1.8 V +/-5 % output, max 300 mA per pin, 600 mA per rail; off during power-off or PMIC_Enable low"
+    },
+    {
+      "cm5_pin": 89,
+      "signal": "WL_nDisable",
+      "note": "may float; drive low only, never high; 1.8 kohm pull-up to CM5_3.3V on module"
+    },
+    {
+      "cm5_pin": 90,
+      "signal": "CM5_1.8V (Output)",
+      "note": "1.8 V +/-5 % output, max 300 mA per pin, 600 mA per rail; off during power-off or PMIC_Enable low"
+    },
+    {
+      "cm5_pin": 91,
+      "signal": "BT_nDisable",
+      "note": "may float; drive low only, never high; 1.8 kohm pull-up to CM5_3.3V on module"
+    },
+    {
+      "cm5_pin": 92,
+      "signal": "PWR_Button",
+      "note": "pull low to power on/off; 10 kohm pull-up to 5 V on module"
+    },
+    {
+      "cm5_pin": 93,
+      "signal": "nRPIBOOT",
+      "note": "low forces rpiboot (USB 2.0 boot), within 2 ms of 5 V rising; 10 kohm pull-up to CM5_3.3V on module; float if unused"
+    },
+    {
+      "cm5_pin": 94,
+      "signal": "CC1",
+      "note": "USB-C PD CC line for 5 A at 5 V negotiation"
+    },
+    {
+      "cm5_pin": 95,
+      "signal": "LED_nPWR",
+      "note": "3.3 V active-low power LED signal; must be buffered"
+    },
+    {
+      "cm5_pin": 96,
+      "signal": "CC2",
+      "note": "USB-C PD CC line for 5 A at 5 V negotiation"
+    },
+    {
+      "cm5_pin": 97,
+      "signal": "CAM_GPIO0",
+      "note": "3.3 V signal; RP1 GPIO34"
+    },
+    {
+      "cm5_pin": 98,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 99,
+      "signal": "PMIC_Enable",
+      "note": "input; drive low to power off; 100 kohm pull-up to 5 V on module"
+    },
+    {
+      "cm5_pin": 100,
+      "signal": "CAM_GPIO1",
+      "note": "3.3 V signal; RP1 GPIO35; 15 kohm pull-up to CM5_3.3V on module; driven low during boot (Table 14)"
+    },
+    {
+      "cm5_pin": 101,
+      "signal": "USB_OTG_ID",
+      "note": "3.3 V input, pulled up on module; ground for USB host role"
+    },
+    {
+      "cm5_pin": 102,
+      "signal": "PCIe_CLK_nREQ",
+      "note": "3.3 V input, pulled up on module; low requests the PCIe clock; must be connected for clock output"
+    },
+    {
+      "cm5_pin": 103,
+      "signal": "USB_N",
+      "note": "USB 2.0 D-; no P/N swap"
+    },
+    {
+      "cm5_pin": 104,
+      "signal": "PCIE_nWAKE",
+      "note": "3.3 V signal, pulled up on module (8.2 kohm to CM5_3.3V per Table 14); may be left open; unsupported in software"
+    },
+    {
+      "cm5_pin": 105,
+      "signal": "USB_P",
+      "note": "USB 2.0 D+; no P/N swap"
+    },
+    {
+      "cm5_pin": 106,
+      "signal": "PCIE_PWR_EN",
+      "note": "3.3 V signal, active high; low = PCIe device may be powered down"
+    },
+    {
+      "cm5_pin": 107,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 108,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 109,
+      "signal": "PCIe_nRST",
+      "note": "3.3 V output, active-low PCIe reset"
+    },
+    {
+      "cm5_pin": 110,
+      "signal": "PCIe_CLK_P",
+      "note": "100 MHz clock output; not capacitively coupled on CM5 (appendix B.1.2)"
+    },
+    {
+      "cm5_pin": 111,
+      "signal": "VBUS_EN",
+      "note": "3.3 V active-high output for an external USB 3.0 VBUS power switch; RP1 GPIO42"
+    },
+    {
+      "cm5_pin": 112,
+      "signal": "PCIe_CLK_N",
+      "note": "100 MHz clock output; not capacitively coupled on CM5 (appendix B.1.2)"
+    },
+    {
+      "cm5_pin": 113,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 114,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 115,
+      "signal": "MIPI0_D0_N"
+    },
+    {
+      "cm5_pin": 116,
+      "signal": "PCIe_RX_P",
+      "note": "input; external AC coupling capacitor required near the peripheral transmitter"
+    },
+    {
+      "cm5_pin": 117,
+      "signal": "MIPI0_D0_P"
+    },
+    {
+      "cm5_pin": 118,
+      "signal": "PCIe_RX_N",
+      "note": "input; external AC coupling capacitor required near the peripheral transmitter"
+    },
+    {
+      "cm5_pin": 119,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 120,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 121,
+      "signal": "MIPI0_D1_N"
+    },
+    {
+      "cm5_pin": 122,
+      "signal": "PCIe_TX_P",
+      "note": "output; AC coupling capacitor on CM5"
+    },
+    {
+      "cm5_pin": 123,
+      "signal": "MIPI0_D1_P"
+    },
+    {
+      "cm5_pin": 124,
+      "signal": "PCIe_TX_N",
+      "note": "output; AC coupling capacitor on CM5 (Table 4 description says 'positive'; name is authoritative)"
+    },
+    {
+      "cm5_pin": 125,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 126,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 127,
+      "signal": "MIPI0_C_N"
+    },
+    {
+      "cm5_pin": 128,
+      "signal": "USB3-0-RX_N",
+      "note": "input; P/N swap allowed"
+    },
+    {
+      "cm5_pin": 129,
+      "signal": "MIPI0_C_P"
+    },
+    {
+      "cm5_pin": 130,
+      "signal": "USB3-0-RX_P",
+      "note": "input; P/N swap allowed"
+    },
+    {
+      "cm5_pin": 131,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 132,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 133,
+      "signal": "MIPI0_D2_N"
+    },
+    {
+      "cm5_pin": 134,
+      "signal": "USB3-0-DP",
+      "note": "USB 2.0 D+ of USB 3.0 port 0; no P/N swap"
+    },
+    {
+      "cm5_pin": 135,
+      "signal": "MIPI0_D2_P"
+    },
+    {
+      "cm5_pin": 136,
+      "signal": "USB3-0-DM",
+      "note": "USB 2.0 D- of USB 3.0 port 0; no P/N swap"
+    },
+    {
+      "cm5_pin": 137,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 138,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 139,
+      "signal": "MIPI0_D3_N"
+    },
+    {
+      "cm5_pin": 140,
+      "signal": "USB3-0-TX_N",
+      "note": "output; AC coupling capacitor on CM5; P/N swap allowed"
+    },
+    {
+      "cm5_pin": 141,
+      "signal": "MIPI0_D3_P"
+    },
+    {
+      "cm5_pin": 142,
+      "signal": "USB3-0-TX_P",
+      "note": "output; AC coupling capacitor on CM5; P/N swap allowed"
+    },
+    {
+      "cm5_pin": 143,
+      "signal": "HDMI1_HOTPLUG",
+      "note": "input; 100 kohm pull-down on module; 5 V tolerant"
+    },
+    {
+      "cm5_pin": 144,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 145,
+      "signal": "HDMI1_SDA",
+      "note": "1.8 kohm pull-up on module; 5 V tolerant"
+    },
+    {
+      "cm5_pin": 146,
+      "signal": "HDMI1_TX2_P"
+    },
+    {
+      "cm5_pin": 147,
+      "signal": "HDMI1_SCL",
+      "note": "1.8 kohm pull-up on module; 5 V tolerant"
+    },
+    {
+      "cm5_pin": 148,
+      "signal": "HDMI1_TX2_N"
+    },
+    {
+      "cm5_pin": 149,
+      "signal": "HDMI1_CEC",
+      "note": "27 kohm pull-up on module; 5 V tolerant"
+    },
+    {
+      "cm5_pin": 150,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 151,
+      "signal": "HDMI0_CEC",
+      "note": "27 kohm pull-up on module; 5 V tolerant"
+    },
+    {
+      "cm5_pin": 152,
+      "signal": "HDMI1_TX1_P"
+    },
+    {
+      "cm5_pin": 153,
+      "signal": "HDMI0_HOTPLUG",
+      "note": "input; 100 kohm pull-down on module; 5 V tolerant"
+    },
+    {
+      "cm5_pin": 154,
+      "signal": "HDMI1_TX1_N"
+    },
+    {
+      "cm5_pin": 155,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 156,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 157,
+      "signal": "USB3-1-RX_N",
+      "note": "input; P/N swap allowed"
+    },
+    {
+      "cm5_pin": 158,
+      "signal": "HDMI1_TX0_P"
+    },
+    {
+      "cm5_pin": 159,
+      "signal": "USB3-1-RX_P",
+      "note": "input; P/N swap allowed"
+    },
+    {
+      "cm5_pin": 160,
+      "signal": "HDMI1_TX0_N"
+    },
+    {
+      "cm5_pin": 161,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 162,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 163,
+      "signal": "USB3-1-DP",
+      "note": "USB 2.0 D+ of USB 3.0 port 1; no P/N swap"
+    },
+    {
+      "cm5_pin": 164,
+      "signal": "HDMI1_CLK_P"
+    },
+    {
+      "cm5_pin": 165,
+      "signal": "USB3-1-DM",
+      "note": "USB 2.0 D- of USB 3.0 port 1; no P/N swap"
+    },
+    {
+      "cm5_pin": 166,
+      "signal": "HDMI1_CLK_N"
+    },
+    {
+      "cm5_pin": 167,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 168,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 169,
+      "signal": "USB3-1-TX_N",
+      "note": "output; AC coupling capacitor on CM5; P/N swap allowed"
+    },
+    {
+      "cm5_pin": 170,
+      "signal": "HDMI0_TX2_P"
+    },
+    {
+      "cm5_pin": 171,
+      "signal": "USB3-1-TX_P",
+      "note": "output; AC coupling capacitor on CM5; P/N swap allowed"
+    },
+    {
+      "cm5_pin": 172,
+      "signal": "HDMI0_TX2_N"
+    },
+    {
+      "cm5_pin": 173,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 174,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 175,
+      "signal": "MIPI1_D0_N"
+    },
+    {
+      "cm5_pin": 176,
+      "signal": "HDMI0_TX1_P"
+    },
+    {
+      "cm5_pin": 177,
+      "signal": "MIPI1_D0_P"
+    },
+    {
+      "cm5_pin": 178,
+      "signal": "HDMI0_TX1_N"
+    },
+    {
+      "cm5_pin": 179,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 180,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 181,
+      "signal": "MIPI1_D1_N"
+    },
+    {
+      "cm5_pin": 182,
+      "signal": "HDMI0_TX0_P"
+    },
+    {
+      "cm5_pin": 183,
+      "signal": "MIPI1_D1_P"
+    },
+    {
+      "cm5_pin": 184,
+      "signal": "HDMI0_TX0_N"
+    },
+    {
+      "cm5_pin": 185,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 186,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 187,
+      "signal": "MIPI1_C_N"
+    },
+    {
+      "cm5_pin": 188,
+      "signal": "HDMI0_CLK_P"
+    },
+    {
+      "cm5_pin": 189,
+      "signal": "MIPI1_C_P"
+    },
+    {
+      "cm5_pin": 190,
+      "signal": "HDMI0_CLK_N"
+    },
+    {
+      "cm5_pin": 191,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 192,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 193,
+      "signal": "MIPI1_D2_N"
+    },
+    {
+      "cm5_pin": 194,
+      "signal": "MIPI1_D3_N"
+    },
+    {
+      "cm5_pin": 195,
+      "signal": "MIPI1_D2_P"
+    },
+    {
+      "cm5_pin": 196,
+      "signal": "MIPI1_D3_P"
+    },
+    {
+      "cm5_pin": 197,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 198,
+      "signal": "GND"
+    },
+    {
+      "cm5_pin": 199,
+      "signal": "HDMI0_SDA",
+      "note": "1.8 kohm pull-up on module; 5 V tolerant"
+    },
+    {
+      "cm5_pin": 200,
+      "signal": "HDMI0_SCL",
+      "note": "1.8 kohm pull-up on module; 5 V tolerant"
+    }
+  ]
+}

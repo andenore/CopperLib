@@ -1,0 +1,119 @@
+{
+  "source_url": "http://silvertel.com/images/datasheets/Ag5400-datasheet-high%20Efficiency-30W-Power-Over-Ethernet-Plus-Module-PoE+PD.pdf",
+  "source_revision": "V1.3 November 2023",
+  "local_source_sha256": "74d91d8bbc5a8de81e3fbcf3b725919680a96572233737f227900a803b61d7d6",
+  "pins": [
+    [
+      1,
+      "VIN_P",
+      "power",
+      "input"
+    ],
+    [
+      2,
+      "VIN_N",
+      "power",
+      "input"
+    ],
+    [
+      3,
+      "AT_DET",
+      "digital",
+      "output"
+    ],
+    [
+      4,
+      "IC_4",
+      "nc",
+      "do_not_connect"
+    ],
+    [
+      5,
+      "IC_5",
+      "nc",
+      "do_not_connect"
+    ],
+    [
+      6,
+      "IC_6",
+      "nc",
+      "do_not_connect"
+    ],
+    [
+      7,
+      "VDC_N_7",
+      "ground",
+      "output"
+    ],
+    [
+      8,
+      "VDC_P",
+      "power",
+      "output"
+    ],
+    [
+      9,
+      "ADJ",
+      "analog",
+      "input"
+    ],
+    [
+      10,
+      "VDC_N_10",
+      "ground",
+      "output"
+    ]
+  ],
+  "pin_positions_mm_from_pin1": [
+    0.0,
+    2.54,
+    5.08,
+    7.62,
+    10.16,
+    12.7,
+    43.18,
+    45.72,
+    48.26,
+    50.8
+  ],
+  "pin_geometry": {
+    "pin_square_mm": 0.64,
+    "recommended_hole_mm": 1.1,
+    "pad_mm": 1.9,
+    "pad_note": "1.9 mm land is a CopperLib choice; the datasheet gives only the hole"
+  },
+  "body": {
+    "module_length_mm": 57.3,
+    "keep_out_length_mm": 62,
+    "keep_out_width_mm": 19.5,
+    "pin_row_from_keep_out_edge_mm": 9,
+    "height_mm": 14,
+    "pin1_from_module_end_mm": 5.11
+  },
+  "courtyard_note": "Figure 14 does not fix which side of the pin row the 9 mm / 10.5 mm keep-out portions lie on relative to pin 1; the courtyard is 10.5 mm on both sides (21 mm) until checked against the STEP file or a module",
+  "isolation_barrier_mm_from_pin1": [
+    15.3,
+    42.1
+  ],
+  "ag5405": {
+    "output_v": [
+      4.75,
+      5,
+      5.25
+    ],
+    "continuous_a": 5.1,
+    "continuous_w": 25.5,
+    "peak_w": 30,
+    "ripple_mvpp_typ": 40,
+    "peak_efficiency_pct": 91.5,
+    "min_load_ma": 0,
+    "output_capacitor_uf_min": 470,
+    "input_v": [
+      40,
+      57
+    ],
+    "isolation_vpk": 1500
+  },
+  "external_parts": "Two bridge rectifiers, 470 uF output capacitor at the output pins, opto-coupler on AT-DET if used; Figure 13 EMC option: six MPZ2012S102A beads, 2 x 4.7 nF 2 kV Y-capacitors, 10 nF 100 V",
+  "qualification": "Package and pin transcription only; isolation, thermal, EMC and conducted-noise qualification remain with the board."
+}

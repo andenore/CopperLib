@@ -1,0 +1,28 @@
+// Abracon ASVTX-13-D-38.400MHZ-I05-T: 38.4 MHz VCTCXO, clipped-sine output, 2.0 x 1.6 x 0.8 mm
+// ceramic SMD, 4 pads. Ordering code (p2): D = Vdd 3.3 V +/-5 %, 38.400MHZ, I05 = +/-0.5 ppm over
+// -40 to +85 C (Table 1), T = 1000 pieces per reel.
+// ASVTX-13/ASTX-13 data sheet revised 01.27.2017, stamped EOL on every page: p1 standard
+// specifications, p2 tuning/output/phase noise and part identification, p3 test circuit,
+// mechanical dimensions, land pattern and pin connection. The sheet has no absolute maximum
+// ratings table, so no pin carries absolute_max.
+part ASVTX_13_D_38_400MHZ_I05_T {
+    category = "clock.oscillator.vctcxo";
+    manufacturer = "Abracon";
+    // Exact MPN = "ASVTX-13-D-38.400MHZ-I05-T";
+    footprint = "footprints/Abracon_ASVTX-13_2.0x1.6mm.kicad_mod";
+    // p3 side view: 0.8 mm max.
+    height = 0.8 mm;
+    source_document = "ASVTX-13/ASTX-13 Ultra Miniature SMD VC/TCXO";
+    source_revision = "Revised 01.27.2017 (EOL stamp)";
+    source_url = "https://abracon.com/Oscillators/ASVTX13.pdf";
+    source_location = "Revised 01.27.2017 p1 standard specifications; p2 tuning range, output, phase noise, options and part identification; p3 recommended test circuit, mechanical dimensions, recommended land pattern and pin connection";
+    source_checksum = "sha256:3546c4b09e7389b589b5d0915bce633f5342583656953481fbd62eb202945bab";
+    // p1 at Vdd = 3.3 V: Vcon 0.5 V min, 1.5 V typ, 2.5 V max; p2 positive slope, pull
+    // +/-5.5 ppm min to +/-9.5 ppm max at Vcon min/max. Input impedance and maximum rating not given.
+    pin VCON { number = "1"; domains = "analog"; directions = "input"; voltage_min = 0.5V; voltage_max = 2.5V; }
+    pin GND { number = "2"; domains = "ground"; directions = "input"; }
+    // p2: clipped sine, 0.8 V p-p min into 10 kohm // 10 pF; p3 note: 0.01 uF AC-coupling capacitor in series.
+    pin OUT { number = "3"; domains = "clock"; directions = "output"; }
+    // p1 option D: 3.135 V to 3.465 V (3.3 V typ); 2.0 mA max at 38.4 MHz.
+    pin VDD { number = "4"; domains = "power"; directions = "input"; voltage_min = 3.135V; voltage_max = 3.465V; }
+}

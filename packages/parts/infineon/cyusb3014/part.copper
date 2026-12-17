@@ -1,0 +1,175 @@
+// Infineon (Cypress) EZ-USB FX3 CYUSB3014-BZXC: USB 3.0 SuperSpeed peripheral
+// controller, 512 kB SRAM, 32-bit GPIF II, 0..70 degC, 121-ball FBGA
+// 10 x 10 x 1.2 mm, 0.8 mm pitch.
+// Source: datasheet 001-52136 Rev. *Z (2022-09-29). Ball map Figure 6 (p27, top
+// view), pin list Table 7 (pp28-31), ratings 17.1/17.2 (p32), DC Table 8
+// (pp33-34), package Figure 30 (p66, 001-54471 *F). Hardware guidance: AN70707
+// 001-70707 Rev. *Q; boot: AN76405 001-76405 Rev. *L. Hashes, the ball table
+// and every carrier obligation: README.md and evidence/.
+//
+// Names: GPIO[n] is GPIOn with its role in the CYUSB3014 32-bit GPIF II
+// column of Table 7 (DQn, PCLK, CTLn, PMODEn, I2S_*). GPIO53..56 carry the SPI
+// names of the boot interface (AN76405 Table 22; Table 7 16-bit columns); in
+// the 32-bit column the same balls are UART_RTS/CTS/TX/RX, and SPI is not
+// available while GPIF II runs 32-bit (AN70707 section 6 note). GPIO46..49
+// are DQ28..31 (UART in the 16-bit configurations). GPIO45 is GPIO only.
+//
+// Supplies (Table 8): VDD, AVDD, U3TXVDDQ, U3RXVDDQ 1.15..1.25 V (absolute
+// maximum 1.25 V); VIO1..VIO4 and CVDDQ 1.7..3.6 V; VIO5 1.15..3.6 V; VBATT
+// 3.2..6 V; VBUS 4.0..6 V. ICC core (VDD + AVDD) 200 mA max, ICC USB 60 mA
+// max; U3TXVDDQ/U3RXVDDQ inrush up to 800 mA for about 10 us (AN70707 4.2).
+// No per-pin current is given, so no current_max is declared. The absolute
+// maximum for CVDDQ, VBATT and VBUS is not listed in 17.1: undeclared.
+// XTALIN/XTALOUT are in the AVDD (1.2 V) domain; XTALOUT swings to 1.32 V.
+// I/O thresholds: VIL 0.25 x VCC, VOH 0.9 x VCC and VOL 0.1 x VCC at 100 uA,
+// inputs to VCC + 0.3 V. VIH is 0.625 x VCC for 2.0..3.6 V but VCC - 0.4 V for
+// 1.7..2.0 V, which one expression cannot hold: vih is left undeclared.
+// Thresholds below 1.7 V (VIO5 at 1.2 V) are not specified.
+//
+// connection = optional follows a source statement: XTALIN, XTALOUT, CLKIN and
+// CLKIN_32 may be left unconnected when unused (section 10); OTG_ID when
+// device-only (AN70707 7); INT# floats or pulls up to VIO1 and is never a GPIO
+// (AN70707 6); JTAG needs no external pulls (TDI, TMS, TRST# fixed 50 k up,
+// TCK fixed 10 k down); unused I/Os use the internal firmware pull-ups and
+// unused outputs float (section 12). GPIO30..32 are the PMODE straps and are
+// not optional: floating is a strap state. One of VBATT and VBUS is enough
+// (AN70707 4), so VBATT is optional and VBUS is not. FSLC[2:0] must be tied.
+// The SuperSpeed pins and R_USB3 may stay open only on a USB 2.0-only design,
+// DP/DM and R_USB2 only on a USB 3.0-only design (AN70707 appendix C, D):
+// declare that with no_connect on the board.
+// D11: Table 7 prints O[60] (VIO5, output, "GPIO"), Figure 6 prints NC.
+// Unresolved, so the ball is an unmodeled optional pad; leave it open.
+// A11 is NC (No Connect).
+part CYUSB3014_BZXC {
+    category = "interface.usb.peripheral_controller";
+    manufacturer = "Infineon Technologies";
+    footprint = "footprints/BGA-121_10x10mm_P0.8mm_Infineon.kicad_mod";
+    height = 1.2mm;
+    source_document = "CYUSB301X, CYUSB201X EZ-USB FX3 SuperSpeed USB Controller datasheet";
+    source_revision = "001-52136 Rev. *Z";
+    source_location = "Figure 6 p27; Table 7 pp28-31; 17.1-17.2 p32; Table 8 pp33-34; Figure 30 p66";
+    source_url = "https://www.infineon.com/assets/row/public/documents/30/49/infineon-cyusb301x-cyusb201x-ez-usb-fx3-superspeed-usb-controller-datasheet-en.pdf";
+    source_checksum = "sha256:50e75613444d8f4207a8234cf5f379485d2f0fc57ed4c1a329f74ad41af5ab37";
+
+    pin U3VSSQ { number = "A1"; domains = "ground"; directions = "input"; connection = required; }
+    pin U3RXVDDQ { number = "A2"; domains = "power"; directions = "input"; voltage_min = 1.15V; voltage_max = 1.25V; absolute_max = 1.25V; connection = required; }
+    pin SSRXM { number = "A3"; domains = "digital"; directions = "input"; traits = "differential_negative"; }
+    pin SSRXP { number = "A4"; domains = "digital"; directions = "input"; traits = "differential_positive"; }
+    pin SSTXP { number = "A5"; domains = "digital"; directions = "output"; traits = "differential_positive"; }
+    pin SSTXM { number = "A6"; domains = "digital"; directions = "output"; traits = "differential_negative"; }
+    pin AVDD { number = "A7"; domains = "power"; directions = "input"; voltage_min = 1.15V; voltage_max = 1.25V; absolute_max = 1.25V; connection = required; }
+    pin VSS_A8 { number = "A8"; domains = "ground"; directions = "input"; connection = required; }
+    pin DP { number = "A9"; domains = "digital"; directions = "bidirectional"; traits = "usb_dp"; }
+    pin DM { number = "A10"; domains = "digital"; directions = "bidirectional"; traits = "usb_dm"; }
+    pin NC_A11 { number = "A11"; connection = do_not_connect; }
+    pin VIO4 { number = "B1"; domains = "power"; directions = "input"; voltage_min = 1.7V; voltage_max = 3.6V; absolute_max = 3.6V; }
+    pin FSLC0 { number = "B2"; domains = "digital"; directions = "input"; io_supply = CVDDQ; vil = "0.25*CVDDQ"; voh = "0.9*CVDDQ"; vol = "0.1*CVDDQ"; absolute_max = "CVDDQ+0.3V"; }
+    pin R_USB3 { number = "B3"; domains = "analog"; directions = "passive"; }
+    pin FSLC1 { number = "B4"; domains = "digital"; directions = "input"; io_supply = CVDDQ; vil = "0.25*CVDDQ"; voh = "0.9*CVDDQ"; vol = "0.1*CVDDQ"; absolute_max = "CVDDQ+0.3V"; }
+    pin U3TXVDDQ { number = "B5"; domains = "power"; directions = "input"; voltage_min = 1.15V; voltage_max = 1.25V; absolute_max = 1.25V; connection = required; }
+    pin CVDDQ { number = "B6"; domains = "power"; directions = "input"; voltage_min = 1.7V; voltage_max = 3.6V; connection = required; }
+    pin AVSS { number = "B7"; domains = "ground"; directions = "input"; connection = required; }
+    pin VSS_B8 { number = "B8"; domains = "ground"; directions = "input"; connection = required; }
+    pin VSS_B9 { number = "B9"; domains = "ground"; directions = "input"; connection = required; }
+    pin VDD_B10 { number = "B10"; domains = "power"; directions = "input"; voltage_min = 1.15V; voltage_max = 1.25V; absolute_max = 1.25V; connection = required; }
+    pin TRST_N { number = "B11"; domains = "digital"; directions = "input"; io_supply = VIO5; vil = "0.25*VIO5"; voh = "0.9*VIO5"; vol = "0.1*VIO5"; absolute_max = "VIO5+0.3V"; internal_pull = "up"; connection = optional; }
+    pin GPIO54_SPI_SSN { number = "C1"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO4; vil = "0.25*VIO4"; voh = "0.9*VIO4"; vol = "0.1*VIO4"; absolute_max = "VIO4+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO55_SPI_MISO { number = "C2"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO4; vil = "0.25*VIO4"; voh = "0.9*VIO4"; vol = "0.1*VIO4"; absolute_max = "VIO4+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin VDD_C3 { number = "C3"; domains = "power"; directions = "input"; voltage_min = 1.15V; voltage_max = 1.25V; absolute_max = 1.25V; connection = required; }
+    pin GPIO57_I2S_MCLK { number = "C4"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO4; vil = "0.25*VIO4"; voh = "0.9*VIO4"; vol = "0.1*VIO4"; absolute_max = "VIO4+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin RESET_N { number = "C5"; domains = "digital"; directions = "input"; traits = "reset"; io_supply = CVDDQ; vil = "0.25*CVDDQ"; voh = "0.9*CVDDQ"; vol = "0.1*CVDDQ"; absolute_max = "CVDDQ+0.3V"; }
+    pin XTALIN { number = "C6"; domains = "clock"; directions = "passive"; connection = optional; }
+    pin XTALOUT { number = "C7"; domains = "clock"; directions = "passive"; connection = optional; }
+    pin R_USB2 { number = "C8"; domains = "analog"; directions = "passive"; }
+    pin OTG_ID { number = "C9"; domains = "analog,digital"; directions = "input"; connection = optional; }
+    pin TDO { number = "C10"; domains = "digital"; directions = "output"; drive_modes = "push_pull"; io_supply = VIO5; vil = "0.25*VIO5"; voh = "0.9*VIO5"; vol = "0.1*VIO5"; absolute_max = "VIO5+0.3V"; connection = optional; }
+    pin VIO5 { number = "C11"; domains = "power"; directions = "input"; voltage_min = 1.15V; voltage_max = 3.6V; absolute_max = 3.6V; }
+    pin GPIO50_I2S_CLK { number = "D1"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO3; vil = "0.25*VIO3"; voh = "0.9*VIO3"; vol = "0.1*VIO3"; absolute_max = "VIO3+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO51_I2S_SD { number = "D2"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO3; vil = "0.25*VIO3"; voh = "0.9*VIO3"; vol = "0.1*VIO3"; absolute_max = "VIO3+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO52_I2S_WS { number = "D3"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO3; vil = "0.25*VIO3"; voh = "0.9*VIO3"; vol = "0.1*VIO3"; absolute_max = "VIO3+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO53_SPI_SCK { number = "D4"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO4; vil = "0.25*VIO4"; voh = "0.9*VIO4"; vol = "0.1*VIO4"; absolute_max = "VIO4+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO56_SPI_MOSI { number = "D5"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO4; vil = "0.25*VIO4"; voh = "0.9*VIO4"; vol = "0.1*VIO4"; absolute_max = "VIO4+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin CLKIN_32 { number = "D6"; domains = "digital,clock"; directions = "input"; io_supply = CVDDQ; vil = "0.25*CVDDQ"; voh = "0.9*CVDDQ"; vol = "0.1*CVDDQ"; absolute_max = "CVDDQ+0.3V"; connection = optional; }
+    pin CLKIN { number = "D7"; domains = "digital,clock"; directions = "input"; io_supply = CVDDQ; vil = "0.25*CVDDQ"; voh = "0.9*CVDDQ"; vol = "0.1*CVDDQ"; absolute_max = "CVDDQ+0.3V"; connection = optional; }
+    pin VSS_D8 { number = "D8"; domains = "ground"; directions = "input"; connection = required; }
+    pin I2C_GPIO58_SCL { number = "D9"; domains = "digital"; directions = "bidirectional"; traits = "gpio"; io_supply = VIO5; vil = "0.25*VIO5"; voh = "0.9*VIO5"; vol = "0.1*VIO5"; absolute_max = "VIO5+0.3V"; connection = optional; }
+    pin I2C_GPIO59_SDA { number = "D10"; domains = "digital"; directions = "bidirectional"; traits = "gpio"; io_supply = VIO5; vil = "0.25*VIO5"; voh = "0.9*VIO5"; vol = "0.1*VIO5"; absolute_max = "VIO5+0.3V"; connection = optional; }
+    pin O60_D11 { number = "D11"; connection = optional; }
+    pin GPIO47_DQ29 { number = "E1"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO3; vil = "0.25*VIO3"; voh = "0.9*VIO3"; vol = "0.1*VIO3"; absolute_max = "VIO3+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin VSS_E2 { number = "E2"; domains = "ground"; directions = "input"; connection = required; }
+    pin VIO3 { number = "E3"; domains = "power"; directions = "input"; voltage_min = 1.7V; voltage_max = 3.6V; absolute_max = 3.6V; }
+    pin GPIO49_DQ31 { number = "E4"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO3; vil = "0.25*VIO3"; voh = "0.9*VIO3"; vol = "0.1*VIO3"; absolute_max = "VIO3+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO48_DQ30 { number = "E5"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO3; vil = "0.25*VIO3"; voh = "0.9*VIO3"; vol = "0.1*VIO3"; absolute_max = "VIO3+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin FSLC2 { number = "E6"; domains = "digital"; directions = "input"; io_supply = CVDDQ; vil = "0.25*CVDDQ"; voh = "0.9*CVDDQ"; vol = "0.1*CVDDQ"; absolute_max = "CVDDQ+0.3V"; }
+    pin TDI { number = "E7"; domains = "digital"; directions = "input"; io_supply = VIO5; vil = "0.25*VIO5"; voh = "0.9*VIO5"; vol = "0.1*VIO5"; absolute_max = "VIO5+0.3V"; internal_pull = "up"; connection = optional; }
+    pin TMS { number = "E8"; domains = "digital"; directions = "input"; io_supply = VIO5; vil = "0.25*VIO5"; voh = "0.9*VIO5"; vol = "0.1*VIO5"; absolute_max = "VIO5+0.3V"; internal_pull = "up"; connection = optional; }
+    pin VDD_E9 { number = "E9"; domains = "power"; directions = "input"; voltage_min = 1.15V; voltage_max = 1.25V; absolute_max = 1.25V; connection = required; }
+    pin VBATT { number = "E10"; domains = "power"; directions = "input"; voltage_min = 3.2V; voltage_max = 6V; connection = optional; }
+    pin VBUS { number = "E11"; domains = "power"; directions = "input"; voltage_min = 4.0V; voltage_max = 6V; }
+    pin VIO2 { number = "F1"; domains = "power"; directions = "input"; voltage_min = 1.7V; voltage_max = 3.6V; absolute_max = 3.6V; }
+    pin GPIO45 { number = "F2"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO2; vil = "0.25*VIO2"; voh = "0.9*VIO2"; vol = "0.1*VIO2"; absolute_max = "VIO2+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO44_DQ27 { number = "F3"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO2; vil = "0.25*VIO2"; voh = "0.9*VIO2"; vol = "0.1*VIO2"; absolute_max = "VIO2+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO41_DQ24 { number = "F4"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO2; vil = "0.25*VIO2"; voh = "0.9*VIO2"; vol = "0.1*VIO2"; absolute_max = "VIO2+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO46_DQ28 { number = "F5"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO3; vil = "0.25*VIO3"; voh = "0.9*VIO3"; vol = "0.1*VIO3"; absolute_max = "VIO3+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin TCK { number = "F6"; domains = "digital"; directions = "input"; io_supply = VIO5; vil = "0.25*VIO5"; voh = "0.9*VIO5"; vol = "0.1*VIO5"; absolute_max = "VIO5+0.3V"; internal_pull = "down"; connection = optional; }
+    pin GPIO2_DQ2 { number = "F7"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO1_H11; vil = "0.25*VIO1_H11"; voh = "0.9*VIO1_H11"; vol = "0.1*VIO1_H11"; absolute_max = "VIO1_H11+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO5_DQ5 { number = "F8"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO1_H11; vil = "0.25*VIO1_H11"; voh = "0.9*VIO1_H11"; vol = "0.1*VIO1_H11"; absolute_max = "VIO1_H11+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO1_DQ1 { number = "F9"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO1_H11; vil = "0.25*VIO1_H11"; voh = "0.9*VIO1_H11"; vol = "0.1*VIO1_H11"; absolute_max = "VIO1_H11+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO0_DQ0 { number = "F10"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO1_H11; vil = "0.25*VIO1_H11"; voh = "0.9*VIO1_H11"; vol = "0.1*VIO1_H11"; absolute_max = "VIO1_H11+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin VDD_F11 { number = "F11"; domains = "power"; directions = "input"; voltage_min = 1.15V; voltage_max = 1.25V; absolute_max = 1.25V; connection = required; }
+    pin VSS_G1 { number = "G1"; domains = "ground"; directions = "input"; connection = required; }
+    pin GPIO42_DQ25 { number = "G2"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO2; vil = "0.25*VIO2"; voh = "0.9*VIO2"; vol = "0.1*VIO2"; absolute_max = "VIO2+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO43_DQ26 { number = "G3"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO2; vil = "0.25*VIO2"; voh = "0.9*VIO2"; vol = "0.1*VIO2"; absolute_max = "VIO2+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO30_PMODE0 { number = "G4"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO1_H11; vil = "0.25*VIO1_H11"; voh = "0.9*VIO1_H11"; vol = "0.1*VIO1_H11"; absolute_max = "VIO1_H11+0.3V"; internal_pull = "up,down"; }
+    pin GPIO25_CTL8 { number = "G5"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO1_H11; vil = "0.25*VIO1_H11"; voh = "0.9*VIO1_H11"; vol = "0.1*VIO1_H11"; absolute_max = "VIO1_H11+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO22_CTL5 { number = "G6"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO1_H11; vil = "0.25*VIO1_H11"; voh = "0.9*VIO1_H11"; vol = "0.1*VIO1_H11"; absolute_max = "VIO1_H11+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO21_CTL4 { number = "G7"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO1_H11; vil = "0.25*VIO1_H11"; voh = "0.9*VIO1_H11"; vol = "0.1*VIO1_H11"; absolute_max = "VIO1_H11+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO15_DQ15 { number = "G8"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO1_H11; vil = "0.25*VIO1_H11"; voh = "0.9*VIO1_H11"; vol = "0.1*VIO1_H11"; absolute_max = "VIO1_H11+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO4_DQ4 { number = "G9"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO1_H11; vil = "0.25*VIO1_H11"; voh = "0.9*VIO1_H11"; vol = "0.1*VIO1_H11"; absolute_max = "VIO1_H11+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO3_DQ3 { number = "G10"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO1_H11; vil = "0.25*VIO1_H11"; voh = "0.9*VIO1_H11"; vol = "0.1*VIO1_H11"; absolute_max = "VIO1_H11+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin VSS_G11 { number = "G11"; domains = "ground"; directions = "input"; connection = required; }
+    pin VDD_H1 { number = "H1"; domains = "power"; directions = "input"; voltage_min = 1.15V; voltage_max = 1.25V; absolute_max = 1.25V; connection = required; }
+    pin GPIO39_DQ22 { number = "H2"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO2; vil = "0.25*VIO2"; voh = "0.9*VIO2"; vol = "0.1*VIO2"; absolute_max = "VIO2+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO40_DQ23 { number = "H3"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO2; vil = "0.25*VIO2"; voh = "0.9*VIO2"; vol = "0.1*VIO2"; absolute_max = "VIO2+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO31_PMODE1 { number = "H4"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO1_H11; vil = "0.25*VIO1_H11"; voh = "0.9*VIO1_H11"; vol = "0.1*VIO1_H11"; absolute_max = "VIO1_H11+0.3V"; internal_pull = "up,down"; }
+    pin GPIO29_CTL12 { number = "H5"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO1_H11; vil = "0.25*VIO1_H11"; voh = "0.9*VIO1_H11"; vol = "0.1*VIO1_H11"; absolute_max = "VIO1_H11+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO26_CTL9 { number = "H6"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO1_H11; vil = "0.25*VIO1_H11"; voh = "0.9*VIO1_H11"; vol = "0.1*VIO1_H11"; absolute_max = "VIO1_H11+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO20_CTL3 { number = "H7"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO1_H11; vil = "0.25*VIO1_H11"; voh = "0.9*VIO1_H11"; vol = "0.1*VIO1_H11"; absolute_max = "VIO1_H11+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO24_CTL7 { number = "H8"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO1_H11; vil = "0.25*VIO1_H11"; voh = "0.9*VIO1_H11"; vol = "0.1*VIO1_H11"; absolute_max = "VIO1_H11+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO7_DQ7 { number = "H9"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO1_H11; vil = "0.25*VIO1_H11"; voh = "0.9*VIO1_H11"; vol = "0.1*VIO1_H11"; absolute_max = "VIO1_H11+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO6_DQ6 { number = "H10"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO1_H11; vil = "0.25*VIO1_H11"; voh = "0.9*VIO1_H11"; vol = "0.1*VIO1_H11"; absolute_max = "VIO1_H11+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin VIO1_H11 { number = "H11"; domains = "power"; directions = "input"; voltage_min = 1.7V; voltage_max = 3.6V; absolute_max = 3.6V; connection = required; }
+    pin GPIO38_DQ21 { number = "J1"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO2; vil = "0.25*VIO2"; voh = "0.9*VIO2"; vol = "0.1*VIO2"; absolute_max = "VIO2+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO36_DQ19 { number = "J2"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO2; vil = "0.25*VIO2"; voh = "0.9*VIO2"; vol = "0.1*VIO2"; absolute_max = "VIO2+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO37_DQ20 { number = "J3"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO2; vil = "0.25*VIO2"; voh = "0.9*VIO2"; vol = "0.1*VIO2"; absolute_max = "VIO2+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO34_DQ17 { number = "J4"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO2; vil = "0.25*VIO2"; voh = "0.9*VIO2"; vol = "0.1*VIO2"; absolute_max = "VIO2+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO28_CTL11 { number = "J5"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO1_H11; vil = "0.25*VIO1_H11"; voh = "0.9*VIO1_H11"; vol = "0.1*VIO1_H11"; absolute_max = "VIO1_H11+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO16_PCLK { number = "J6"; domains = "digital,clock"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO1_H11; vil = "0.25*VIO1_H11"; voh = "0.9*VIO1_H11"; vol = "0.1*VIO1_H11"; absolute_max = "VIO1_H11+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO19_CTL2 { number = "J7"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO1_H11; vil = "0.25*VIO1_H11"; voh = "0.9*VIO1_H11"; vol = "0.1*VIO1_H11"; absolute_max = "VIO1_H11+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO14_DQ14 { number = "J8"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO1_H11; vil = "0.25*VIO1_H11"; voh = "0.9*VIO1_H11"; vol = "0.1*VIO1_H11"; absolute_max = "VIO1_H11+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO9_DQ9 { number = "J9"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO1_H11; vil = "0.25*VIO1_H11"; voh = "0.9*VIO1_H11"; vol = "0.1*VIO1_H11"; absolute_max = "VIO1_H11+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO8_DQ8 { number = "J10"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO1_H11; vil = "0.25*VIO1_H11"; voh = "0.9*VIO1_H11"; vol = "0.1*VIO1_H11"; absolute_max = "VIO1_H11+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin VDD_J11 { number = "J11"; domains = "power"; directions = "input"; voltage_min = 1.15V; voltage_max = 1.25V; absolute_max = 1.25V; connection = required; }
+    pin GPIO35_DQ18 { number = "K1"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO2; vil = "0.25*VIO2"; voh = "0.9*VIO2"; vol = "0.1*VIO2"; absolute_max = "VIO2+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO33_DQ16 { number = "K2"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO2; vil = "0.25*VIO2"; voh = "0.9*VIO2"; vol = "0.1*VIO2"; absolute_max = "VIO2+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin VSS_K3 { number = "K3"; domains = "ground"; directions = "input"; connection = required; }
+    pin VSS_K4 { number = "K4"; domains = "ground"; directions = "input"; connection = required; }
+    pin GPIO27_CTL10 { number = "K5"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO1_H11; vil = "0.25*VIO1_H11"; voh = "0.9*VIO1_H11"; vol = "0.1*VIO1_H11"; absolute_max = "VIO1_H11+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO23_CTL6 { number = "K6"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO1_H11; vil = "0.25*VIO1_H11"; voh = "0.9*VIO1_H11"; vol = "0.1*VIO1_H11"; absolute_max = "VIO1_H11+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO18_CTL1 { number = "K7"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO1_H11; vil = "0.25*VIO1_H11"; voh = "0.9*VIO1_H11"; vol = "0.1*VIO1_H11"; absolute_max = "VIO1_H11+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO17_CTL0 { number = "K8"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO1_H11; vil = "0.25*VIO1_H11"; voh = "0.9*VIO1_H11"; vol = "0.1*VIO1_H11"; absolute_max = "VIO1_H11+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO13_DQ13 { number = "K9"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO1_H11; vil = "0.25*VIO1_H11"; voh = "0.9*VIO1_H11"; vol = "0.1*VIO1_H11"; absolute_max = "VIO1_H11+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO12_DQ12 { number = "K10"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO1_H11; vil = "0.25*VIO1_H11"; voh = "0.9*VIO1_H11"; vol = "0.1*VIO1_H11"; absolute_max = "VIO1_H11+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin GPIO10_DQ10 { number = "K11"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO1_H11; vil = "0.25*VIO1_H11"; voh = "0.9*VIO1_H11"; vol = "0.1*VIO1_H11"; absolute_max = "VIO1_H11+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin VSS_L1 { number = "L1"; domains = "ground"; directions = "input"; connection = required; }
+    pin VSS_L2 { number = "L2"; domains = "ground"; directions = "input"; connection = required; }
+    pin VSS_L3 { number = "L3"; domains = "ground"; directions = "input"; connection = required; }
+    pin GPIO32_PMODE2 { number = "L4"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO1_H11; vil = "0.25*VIO1_H11"; voh = "0.9*VIO1_H11"; vol = "0.1*VIO1_H11"; absolute_max = "VIO1_H11+0.3V"; internal_pull = "up,down"; }
+    pin VDD_L5 { number = "L5"; domains = "power"; directions = "input"; voltage_min = 1.15V; voltage_max = 1.25V; absolute_max = 1.25V; connection = required; }
+    pin VSS_L6 { number = "L6"; domains = "ground"; directions = "input"; connection = required; }
+    pin VDD_L7 { number = "L7"; domains = "power"; directions = "input"; voltage_min = 1.15V; voltage_max = 1.25V; absolute_max = 1.25V; connection = required; }
+    pin INT_N_CTL15 { number = "L8"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; io_supply = VIO1_H11; vil = "0.25*VIO1_H11"; voh = "0.9*VIO1_H11"; vol = "0.1*VIO1_H11"; absolute_max = "VIO1_H11+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin VIO1_L9 { number = "L9"; domains = "power"; directions = "input"; voltage_min = 1.7V; voltage_max = 3.6V; absolute_max = 3.6V; connection = required; }
+    pin GPIO11_DQ11 { number = "L10"; domains = "digital"; directions = "bidirectional"; drive_modes = "push_pull,high_impedance"; traits = "gpio"; io_supply = VIO1_H11; vil = "0.25*VIO1_H11"; voh = "0.9*VIO1_H11"; vol = "0.1*VIO1_H11"; absolute_max = "VIO1_H11+0.3V"; internal_pull = "up,down"; connection = optional; }
+    pin VSS_L11 { number = "L11"; domains = "ground"; directions = "input"; connection = required; }
+}

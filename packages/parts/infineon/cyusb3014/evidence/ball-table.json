@@ -1,0 +1,1226 @@
+{
+ "source": "001-52136 Rev. *Z, Table 7 pp28-31 (ball, power domain, I/O, name, roles) cross-checked against Figure 6 p27 (ball map, top view)",
+ "extraction": "PyMuPDF word positions; every one of the 121 Table 7 ball cells matched the Figure 6 label except D11 (see unresolved)",
+ "unnumbered_table7_rows": [
+  "NC"
+ ],
+ "unnumbered_table7_rows_note": "Table 7 pp30-31 prints nine PWR rows (VDD, VIO1, VSS, VIO2, VSS on p30; VSS, VDD, VSS, VSS on p31) and one NC row with an empty BGA cell. Figure 6 accounts for all 121 balls without them; they are not modeled.",
+ "balls": [
+  {
+   "ball": "A1",
+   "pin": "U3VSSQ",
+   "datasheet_name": "U3VSSQ",
+   "figure6_name": "U3VSSQ",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 30
+  },
+  {
+   "ball": "A2",
+   "pin": "U3RXVDDQ",
+   "datasheet_name": "U3RXVDDQ",
+   "figure6_name": "U3RXVDDQ",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 30
+  },
+  {
+   "ball": "A3",
+   "pin": "SSRXM",
+   "datasheet_name": "SSRXM",
+   "figure6_name": "SSRXM",
+   "power_domain": "U3RXVDDQ",
+   "io": "I",
+   "table7_page": 29
+  },
+  {
+   "ball": "A4",
+   "pin": "SSRXP",
+   "datasheet_name": "SSRXP",
+   "figure6_name": "SSRXP",
+   "power_domain": "U3RXVDDQ",
+   "io": "I",
+   "table7_page": 29
+  },
+  {
+   "ball": "A5",
+   "pin": "SSTXP",
+   "datasheet_name": "SSTXP",
+   "figure6_name": "SSTXP",
+   "power_domain": "U3TXVDDQ",
+   "io": "O",
+   "table7_page": 29
+  },
+  {
+   "ball": "A6",
+   "pin": "SSTXM",
+   "datasheet_name": "SSTXM",
+   "figure6_name": "SSTXM",
+   "power_domain": "U3TXVDDQ",
+   "io": "O",
+   "table7_page": 29
+  },
+  {
+   "ball": "A7",
+   "pin": "AVDD",
+   "datasheet_name": "AVDD",
+   "figure6_name": "AVDD",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 30
+  },
+  {
+   "ball": "A8",
+   "pin": "VSS_A8",
+   "datasheet_name": "VSS",
+   "figure6_name": "VSS",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 31
+  },
+  {
+   "ball": "A9",
+   "pin": "DP",
+   "datasheet_name": "DP",
+   "figure6_name": "DP",
+   "power_domain": "VBUS/VBATT",
+   "io": "I/O",
+   "table7_page": 29
+  },
+  {
+   "ball": "A10",
+   "pin": "DM",
+   "datasheet_name": "DM",
+   "figure6_name": "DM",
+   "power_domain": "VBUS/VBATT",
+   "io": "I/O",
+   "table7_page": 29
+  },
+  {
+   "ball": "A11",
+   "pin": "NC_A11",
+   "datasheet_name": "NC",
+   "figure6_name": "NC",
+   "power_domain": "",
+   "io": "",
+   "table7_page": 31
+  },
+  {
+   "ball": "B1",
+   "pin": "VIO4",
+   "datasheet_name": "VIO4",
+   "figure6_name": "VIO4",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 30
+  },
+  {
+   "ball": "B2",
+   "pin": "FSLC0",
+   "datasheet_name": "FSLC[0]",
+   "figure6_name": "FSLC[0]",
+   "power_domain": "CVDDQ",
+   "io": "I",
+   "table7_page": 30
+  },
+  {
+   "ball": "B3",
+   "pin": "R_USB3",
+   "datasheet_name": "R_usb3",
+   "figure6_name": "R_USB3",
+   "power_domain": "U3TXVDDQ",
+   "io": "I/O",
+   "table7_page": 29
+  },
+  {
+   "ball": "B4",
+   "pin": "FSLC1",
+   "datasheet_name": "FSLC[1]",
+   "figure6_name": "FSLC[1]",
+   "power_domain": "CVDDQ",
+   "io": "I",
+   "table7_page": 30
+  },
+  {
+   "ball": "B5",
+   "pin": "U3TXVDDQ",
+   "datasheet_name": "U3TXVDDQ",
+   "figure6_name": "U3TXVDDQ",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 30
+  },
+  {
+   "ball": "B6",
+   "pin": "CVDDQ",
+   "datasheet_name": "CVDDQ",
+   "figure6_name": "CVDDQ",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 30
+  },
+  {
+   "ball": "B7",
+   "pin": "AVSS",
+   "datasheet_name": "AVSS",
+   "figure6_name": "AVSS",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 31
+  },
+  {
+   "ball": "B8",
+   "pin": "VSS_B8",
+   "datasheet_name": "VSS",
+   "figure6_name": "VSS",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 31
+  },
+  {
+   "ball": "B9",
+   "pin": "VSS_B9",
+   "datasheet_name": "VSS",
+   "figure6_name": "VSS",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 31
+  },
+  {
+   "ball": "B10",
+   "pin": "VDD_B10",
+   "datasheet_name": "VDD",
+   "figure6_name": "VDD",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 30
+  },
+  {
+   "ball": "B11",
+   "pin": "TRST_N",
+   "datasheet_name": "TRST#",
+   "figure6_name": "TRST#",
+   "power_domain": "VIO5",
+   "io": "I",
+   "table7_page": 30
+  },
+  {
+   "ball": "C1",
+   "pin": "GPIO54_SPI_SSN",
+   "datasheet_name": "GPIO[54]",
+   "figure6_name": "GPIO[54]",
+   "power_domain": "VIO4",
+   "io": "I/O",
+   "table7_page": 29,
+   "gpif2_32bit_role": "UART_CTS"
+  },
+  {
+   "ball": "C2",
+   "pin": "GPIO55_SPI_MISO",
+   "datasheet_name": "GPIO[55]",
+   "figure6_name": "GPIO[55]",
+   "power_domain": "VIO4",
+   "io": "I/O",
+   "table7_page": 29,
+   "gpif2_32bit_role": "UART_TX"
+  },
+  {
+   "ball": "C3",
+   "pin": "VDD_C3",
+   "datasheet_name": "VDD",
+   "figure6_name": "VDD",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 31
+  },
+  {
+   "ball": "C4",
+   "pin": "GPIO57_I2S_MCLK",
+   "datasheet_name": "GPIO[57]",
+   "figure6_name": "GPIO[57]",
+   "power_domain": "VIO4",
+   "io": "I/O",
+   "table7_page": 29,
+   "gpif2_32bit_role": "I2S_MCLK"
+  },
+  {
+   "ball": "C5",
+   "pin": "RESET_N",
+   "datasheet_name": "RESET#",
+   "figure6_name": "RESET#",
+   "power_domain": "CVDDQ",
+   "io": "I",
+   "table7_page": 30
+  },
+  {
+   "ball": "C6",
+   "pin": "XTALIN",
+   "datasheet_name": "XTALIN",
+   "figure6_name": "XTALIN",
+   "power_domain": "AVDD",
+   "io": "I/O",
+   "table7_page": 30
+  },
+  {
+   "ball": "C7",
+   "pin": "XTALOUT",
+   "datasheet_name": "XTALOUT",
+   "figure6_name": "XTALOUT",
+   "power_domain": "AVDD",
+   "io": "I/O",
+   "table7_page": 30
+  },
+  {
+   "ball": "C8",
+   "pin": "R_USB2",
+   "datasheet_name": "R_usb2",
+   "figure6_name": "R_USB2",
+   "power_domain": "VBUS/VBATT",
+   "io": "I/O",
+   "table7_page": 29
+  },
+  {
+   "ball": "C9",
+   "pin": "OTG_ID",
+   "datasheet_name": "OTG_ID",
+   "figure6_name": "OTG_ID",
+   "power_domain": "VBUS/VBATT",
+   "io": "I",
+   "table7_page": 29
+  },
+  {
+   "ball": "C10",
+   "pin": "TDO",
+   "datasheet_name": "TDO",
+   "figure6_name": "TDO",
+   "power_domain": "VIO5",
+   "io": "O",
+   "table7_page": 30
+  },
+  {
+   "ball": "C11",
+   "pin": "VIO5",
+   "datasheet_name": "VIO5",
+   "figure6_name": "VIO5",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 30
+  },
+  {
+   "ball": "D1",
+   "pin": "GPIO50_I2S_CLK",
+   "datasheet_name": "GPIO[50]",
+   "figure6_name": "GPIO[50]",
+   "power_domain": "VIO3",
+   "io": "I/O",
+   "table7_page": 29,
+   "gpif2_32bit_role": "I2S_CLK"
+  },
+  {
+   "ball": "D2",
+   "pin": "GPIO51_I2S_SD",
+   "datasheet_name": "GPIO[51]",
+   "figure6_name": "GPIO[51]",
+   "power_domain": "VIO3",
+   "io": "I/O",
+   "table7_page": 29,
+   "gpif2_32bit_role": "I2S_SD"
+  },
+  {
+   "ball": "D3",
+   "pin": "GPIO52_I2S_WS",
+   "datasheet_name": "GPIO[52]",
+   "figure6_name": "GPIO[52]",
+   "power_domain": "VIO3",
+   "io": "I/O",
+   "table7_page": 29,
+   "gpif2_32bit_role": "I2S_WS"
+  },
+  {
+   "ball": "D4",
+   "pin": "GPIO53_SPI_SCK",
+   "datasheet_name": "GPIO[53]",
+   "figure6_name": "GPIO[53]",
+   "power_domain": "VIO4",
+   "io": "I/O",
+   "table7_page": 29,
+   "gpif2_32bit_role": "UART_RTS"
+  },
+  {
+   "ball": "D5",
+   "pin": "GPIO56_SPI_MOSI",
+   "datasheet_name": "GPIO[56]",
+   "figure6_name": "GPIO[56]",
+   "power_domain": "VIO4",
+   "io": "I/O",
+   "table7_page": 29,
+   "gpif2_32bit_role": "UART_RX"
+  },
+  {
+   "ball": "D6",
+   "pin": "CLKIN_32",
+   "datasheet_name": "CLKIN_32",
+   "figure6_name": "CLKIN_32",
+   "power_domain": "CVDDQ",
+   "io": "I",
+   "table7_page": 30
+  },
+  {
+   "ball": "D7",
+   "pin": "CLKIN",
+   "datasheet_name": "CLKIN",
+   "figure6_name": "CLKIN",
+   "power_domain": "CVDDQ",
+   "io": "I",
+   "table7_page": 30
+  },
+  {
+   "ball": "D8",
+   "pin": "VSS_D8",
+   "datasheet_name": "VSS",
+   "figure6_name": "VSS",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 30
+  },
+  {
+   "ball": "D9",
+   "pin": "I2C_GPIO58_SCL",
+   "datasheet_name": "I2C_GPIO[58]",
+   "figure6_name": "I2C_GPIO[58]",
+   "power_domain": "VIO5",
+   "io": "I/O",
+   "table7_page": 30
+  },
+  {
+   "ball": "D10",
+   "pin": "I2C_GPIO59_SDA",
+   "datasheet_name": "I2C_GPIO[59]",
+   "figure6_name": "I2C_GPIO[59]",
+   "power_domain": "VIO5",
+   "io": "I/O",
+   "table7_page": 30
+  },
+  {
+   "ball": "D11",
+   "pin": "O60_D11",
+   "datasheet_name": "O[60]",
+   "figure6_name": "NC",
+   "power_domain": "VIO5",
+   "io": "O",
+   "table7_page": 30,
+   "unresolved": "Table 7 p30 lists D11 as O[60] (VIO5, output, 'GPIO'); Figure 6 p27 labels D11 NC. Unresolved: unmodeled, leave open."
+  },
+  {
+   "ball": "E1",
+   "pin": "GPIO47_DQ29",
+   "datasheet_name": "GPIO[47]",
+   "figure6_name": "GPIO[47]",
+   "power_domain": "VIO3",
+   "io": "I/O",
+   "table7_page": 29,
+   "gpif2_32bit_role": "DQ[29]"
+  },
+  {
+   "ball": "E2",
+   "pin": "VSS_E2",
+   "datasheet_name": "VSS",
+   "figure6_name": "VSS",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 30
+  },
+  {
+   "ball": "E3",
+   "pin": "VIO3",
+   "datasheet_name": "VIO3",
+   "figure6_name": "VIO3",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 30
+  },
+  {
+   "ball": "E4",
+   "pin": "GPIO49_DQ31",
+   "datasheet_name": "GPIO[49]",
+   "figure6_name": "GPIO[49]",
+   "power_domain": "VIO3",
+   "io": "I/O",
+   "table7_page": 29,
+   "gpif2_32bit_role": "DQ[31]"
+  },
+  {
+   "ball": "E5",
+   "pin": "GPIO48_DQ30",
+   "datasheet_name": "GPIO[48]",
+   "figure6_name": "GPIO[48]",
+   "power_domain": "VIO3",
+   "io": "I/O",
+   "table7_page": 29,
+   "gpif2_32bit_role": "DQ[30]"
+  },
+  {
+   "ball": "E6",
+   "pin": "FSLC2",
+   "datasheet_name": "FSLC[2]",
+   "figure6_name": "FSLC[2]",
+   "power_domain": "CVDDQ",
+   "io": "I",
+   "table7_page": 30
+  },
+  {
+   "ball": "E7",
+   "pin": "TDI",
+   "datasheet_name": "TDI",
+   "figure6_name": "TDI",
+   "power_domain": "VIO5",
+   "io": "I",
+   "table7_page": 30
+  },
+  {
+   "ball": "E8",
+   "pin": "TMS",
+   "datasheet_name": "TMS",
+   "figure6_name": "TMS",
+   "power_domain": "VIO5",
+   "io": "I",
+   "table7_page": 30
+  },
+  {
+   "ball": "E9",
+   "pin": "VDD_E9",
+   "datasheet_name": "VDD",
+   "figure6_name": "VDD",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 31
+  },
+  {
+   "ball": "E10",
+   "pin": "VBATT",
+   "datasheet_name": "VBATT",
+   "figure6_name": "VBATT",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 30
+  },
+  {
+   "ball": "E11",
+   "pin": "VBUS",
+   "datasheet_name": "VBUS",
+   "figure6_name": "VBUS",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 30
+  },
+  {
+   "ball": "F1",
+   "pin": "VIO2",
+   "datasheet_name": "VIO2",
+   "figure6_name": "VIO2",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 30
+  },
+  {
+   "ball": "F2",
+   "pin": "GPIO45",
+   "datasheet_name": "GPIO[45]",
+   "figure6_name": "GPIO[45]",
+   "power_domain": "VIO2",
+   "io": "I/O",
+   "table7_page": 29,
+   "gpif2_32bit_role": "GPIO"
+  },
+  {
+   "ball": "F3",
+   "pin": "GPIO44_DQ27",
+   "datasheet_name": "GPIO[44]",
+   "figure6_name": "GPIO[44]",
+   "power_domain": "VIO2",
+   "io": "I/O",
+   "table7_page": 29,
+   "gpif2_32bit_role": "DQ[27]"
+  },
+  {
+   "ball": "F4",
+   "pin": "GPIO41_DQ24",
+   "datasheet_name": "GPIO[41]/A0",
+   "figure6_name": "GPIO[41]",
+   "power_domain": "VIO2",
+   "io": "I/O",
+   "table7_page": 29,
+   "gpif2_32bit_role": "DQ[24]"
+  },
+  {
+   "ball": "F5",
+   "pin": "GPIO46_DQ28",
+   "datasheet_name": "GPIO[46]",
+   "figure6_name": "GPIO[46]",
+   "power_domain": "VIO3",
+   "io": "I/O",
+   "table7_page": 29,
+   "gpif2_32bit_role": "DQ[28]"
+  },
+  {
+   "ball": "F6",
+   "pin": "TCK",
+   "datasheet_name": "TCK",
+   "figure6_name": "TCK",
+   "power_domain": "VIO5",
+   "io": "I",
+   "table7_page": 30
+  },
+  {
+   "ball": "F7",
+   "pin": "GPIO2_DQ2",
+   "datasheet_name": "GPIO[2]",
+   "figure6_name": "GPIO[2]",
+   "power_domain": "VIO1",
+   "io": "I/O",
+   "table7_page": 28,
+   "gpif2_32bit_role": "DQ[2]",
+   "gpif2_role": "DQ[2]",
+   "slave_fifo_role": "DQ[2]"
+  },
+  {
+   "ball": "F8",
+   "pin": "GPIO5_DQ5",
+   "datasheet_name": "GPIO[5]",
+   "figure6_name": "GPIO[5]",
+   "power_domain": "VIO1",
+   "io": "I/O",
+   "table7_page": 28,
+   "gpif2_32bit_role": "DQ[5]",
+   "gpif2_role": "DQ[5]",
+   "slave_fifo_role": "DQ[5]"
+  },
+  {
+   "ball": "F9",
+   "pin": "GPIO1_DQ1",
+   "datasheet_name": "GPIO[1]",
+   "figure6_name": "GPIO[1]",
+   "power_domain": "VIO1",
+   "io": "I/O",
+   "table7_page": 28,
+   "gpif2_32bit_role": "DQ[1]",
+   "gpif2_role": "DQ[1]",
+   "slave_fifo_role": "DQ[1]"
+  },
+  {
+   "ball": "F10",
+   "pin": "GPIO0_DQ0",
+   "datasheet_name": "GPIO[0]",
+   "figure6_name": "GPIO[0]",
+   "power_domain": "VIO1",
+   "io": "I/O",
+   "table7_page": 28,
+   "gpif2_32bit_role": "DQ[0]",
+   "gpif2_role": "DQ[0]",
+   "slave_fifo_role": "DQ[0]"
+  },
+  {
+   "ball": "F11",
+   "pin": "VDD_F11",
+   "datasheet_name": "VDD",
+   "figure6_name": "VDD",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 31
+  },
+  {
+   "ball": "G1",
+   "pin": "VSS_G1",
+   "datasheet_name": "VSS",
+   "figure6_name": "VSS",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 30
+  },
+  {
+   "ball": "G2",
+   "pin": "GPIO42_DQ25",
+   "datasheet_name": "GPIO[42]/A1",
+   "figure6_name": "GPIO[42]",
+   "power_domain": "VIO2",
+   "io": "I/O",
+   "table7_page": 29,
+   "gpif2_32bit_role": "DQ[25]"
+  },
+  {
+   "ball": "G3",
+   "pin": "GPIO43_DQ26",
+   "datasheet_name": "GPIO[43]",
+   "figure6_name": "GPIO[43]",
+   "power_domain": "VIO2",
+   "io": "I/O",
+   "table7_page": 29,
+   "gpif2_32bit_role": "DQ[26]"
+  },
+  {
+   "ball": "G4",
+   "pin": "GPIO30_PMODE0",
+   "datasheet_name": "GPIO[30]",
+   "figure6_name": "GPIO[30]",
+   "power_domain": "VIO1",
+   "io": "I/O",
+   "table7_page": 28,
+   "gpif2_32bit_role": "PMODE[0]",
+   "gpif2_role": "PMODE[0]",
+   "slave_fifo_role": "PMODE[0]"
+  },
+  {
+   "ball": "G5",
+   "pin": "GPIO25_CTL8",
+   "datasheet_name": "GPIO[25]",
+   "figure6_name": "GPIO[25]",
+   "power_domain": "VIO1",
+   "io": "I/O",
+   "table7_page": 28,
+   "gpif2_32bit_role": "CTL[8]",
+   "gpif2_role": "CTL[8]",
+   "slave_fifo_role": "GPIO"
+  },
+  {
+   "ball": "G6",
+   "pin": "GPIO22_CTL5",
+   "datasheet_name": "GPIO[22]",
+   "figure6_name": "GPIO[22]",
+   "power_domain": "VIO1",
+   "io": "I/O",
+   "table7_page": 28,
+   "gpif2_32bit_role": "CTL[5]",
+   "gpif2_role": "CTL[5]",
+   "slave_fifo_role": "FLAGB"
+  },
+  {
+   "ball": "G7",
+   "pin": "GPIO21_CTL4",
+   "datasheet_name": "GPIO[21]",
+   "figure6_name": "GPIO[21]",
+   "power_domain": "VIO1",
+   "io": "I/O",
+   "table7_page": 28,
+   "gpif2_32bit_role": "CTL[4]",
+   "gpif2_role": "CTL[4]",
+   "slave_fifo_role": "FLAGA"
+  },
+  {
+   "ball": "G8",
+   "pin": "GPIO15_DQ15",
+   "datasheet_name": "GPIO[15]",
+   "figure6_name": "GPIO[15]",
+   "power_domain": "VIO1",
+   "io": "I/O",
+   "table7_page": 28,
+   "gpif2_32bit_role": "DQ[15]",
+   "gpif2_role": "DQ[15]",
+   "slave_fifo_role": "DQ[15]"
+  },
+  {
+   "ball": "G9",
+   "pin": "GPIO4_DQ4",
+   "datasheet_name": "GPIO[4]",
+   "figure6_name": "GPIO[4]",
+   "power_domain": "VIO1",
+   "io": "I/O",
+   "table7_page": 28,
+   "gpif2_32bit_role": "DQ[4]",
+   "gpif2_role": "DQ[4]",
+   "slave_fifo_role": "DQ[4]"
+  },
+  {
+   "ball": "G10",
+   "pin": "GPIO3_DQ3",
+   "datasheet_name": "GPIO[3]",
+   "figure6_name": "GPIO[3]",
+   "power_domain": "VIO1",
+   "io": "I/O",
+   "table7_page": 28,
+   "gpif2_32bit_role": "DQ[3]",
+   "gpif2_role": "DQ[3]",
+   "slave_fifo_role": "DQ[3]"
+  },
+  {
+   "ball": "G11",
+   "pin": "VSS_G11",
+   "datasheet_name": "VSS",
+   "figure6_name": "VSS",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 30
+  },
+  {
+   "ball": "H1",
+   "pin": "VDD_H1",
+   "datasheet_name": "VDD",
+   "figure6_name": "VDD",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 31
+  },
+  {
+   "ball": "H2",
+   "pin": "GPIO39_DQ22",
+   "datasheet_name": "GPIO[39]",
+   "figure6_name": "GPIO[39]",
+   "power_domain": "VIO2",
+   "io": "I/O",
+   "table7_page": 29,
+   "gpif2_32bit_role": "DQ[22]"
+  },
+  {
+   "ball": "H3",
+   "pin": "GPIO40_DQ23",
+   "datasheet_name": "GPIO[40]",
+   "figure6_name": "GPIO[40]",
+   "power_domain": "VIO2",
+   "io": "I/O",
+   "table7_page": 29,
+   "gpif2_32bit_role": "DQ[23]"
+  },
+  {
+   "ball": "H4",
+   "pin": "GPIO31_PMODE1",
+   "datasheet_name": "GPIO[31]",
+   "figure6_name": "GPIO[31]",
+   "power_domain": "VIO1",
+   "io": "I/O",
+   "table7_page": 28,
+   "gpif2_32bit_role": "PMODE[1]",
+   "gpif2_role": "PMODE[1]",
+   "slave_fifo_role": "PMODE[1]"
+  },
+  {
+   "ball": "H5",
+   "pin": "GPIO29_CTL12",
+   "datasheet_name": "GPIO[29]",
+   "figure6_name": "GPIO[29]",
+   "power_domain": "VIO1",
+   "io": "I/O",
+   "table7_page": 28,
+   "gpif2_32bit_role": "CTL[12]",
+   "gpif2_role": "CTL[12]",
+   "slave_fifo_role": "A0"
+  },
+  {
+   "ball": "H6",
+   "pin": "GPIO26_CTL9",
+   "datasheet_name": "GPIO[26]",
+   "figure6_name": "GPIO[26]",
+   "power_domain": "VIO1",
+   "io": "I/O",
+   "table7_page": 28,
+   "gpif2_32bit_role": "CTL[9]",
+   "gpif2_role": "CTL[9]",
+   "slave_fifo_role": "GPIO"
+  },
+  {
+   "ball": "H7",
+   "pin": "GPIO20_CTL3",
+   "datasheet_name": "GPIO[20]",
+   "figure6_name": "GPIO[20]",
+   "power_domain": "VIO1",
+   "io": "I/O",
+   "table7_page": 28,
+   "gpif2_32bit_role": "CTL[3]",
+   "gpif2_role": "CTL[3]",
+   "slave_fifo_role": "SLRD#"
+  },
+  {
+   "ball": "H8",
+   "pin": "GPIO24_CTL7",
+   "datasheet_name": "GPIO[24]",
+   "figure6_name": "GPIO[24]",
+   "power_domain": "VIO1",
+   "io": "I/O",
+   "table7_page": 28,
+   "gpif2_32bit_role": "CTL[7]",
+   "gpif2_role": "CTL[7]",
+   "slave_fifo_role": "PKTEND#"
+  },
+  {
+   "ball": "H9",
+   "pin": "GPIO7_DQ7",
+   "datasheet_name": "GPIO[7]",
+   "figure6_name": "GPIO[7]",
+   "power_domain": "VIO1",
+   "io": "I/O",
+   "table7_page": 28,
+   "gpif2_32bit_role": "DQ[7]",
+   "gpif2_role": "DQ[7]",
+   "slave_fifo_role": "DQ[7]"
+  },
+  {
+   "ball": "H10",
+   "pin": "GPIO6_DQ6",
+   "datasheet_name": "GPIO[6]",
+   "figure6_name": "GPIO[6]",
+   "power_domain": "VIO1",
+   "io": "I/O",
+   "table7_page": 28,
+   "gpif2_32bit_role": "DQ[6]",
+   "gpif2_role": "DQ[6]",
+   "slave_fifo_role": "DQ[6]"
+  },
+  {
+   "ball": "H11",
+   "pin": "VIO1_H11",
+   "datasheet_name": "VIO1",
+   "figure6_name": "VIO1",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 30
+  },
+  {
+   "ball": "J1",
+   "pin": "GPIO38_DQ21",
+   "datasheet_name": "GPIO[38]",
+   "figure6_name": "GPIO[38]",
+   "power_domain": "VIO2",
+   "io": "I/O",
+   "table7_page": 29,
+   "gpif2_32bit_role": "DQ[21]"
+  },
+  {
+   "ball": "J2",
+   "pin": "GPIO36_DQ19",
+   "datasheet_name": "GPIO[36]",
+   "figure6_name": "GPIO[36]",
+   "power_domain": "VIO2",
+   "io": "I/O",
+   "table7_page": 29,
+   "gpif2_32bit_role": "DQ[19]"
+  },
+  {
+   "ball": "J3",
+   "pin": "GPIO37_DQ20",
+   "datasheet_name": "GPIO[37]",
+   "figure6_name": "GPIO[37]",
+   "power_domain": "VIO2",
+   "io": "I/O",
+   "table7_page": 29,
+   "gpif2_32bit_role": "DQ[20]"
+  },
+  {
+   "ball": "J4",
+   "pin": "GPIO34_DQ17",
+   "datasheet_name": "GPIO[34]",
+   "figure6_name": "GPIO[34]",
+   "power_domain": "VIO2",
+   "io": "I/O",
+   "table7_page": 29,
+   "gpif2_32bit_role": "DQ[17]"
+  },
+  {
+   "ball": "J5",
+   "pin": "GPIO28_CTL11",
+   "datasheet_name": "GPIO[28]",
+   "figure6_name": "GPIO[28]",
+   "power_domain": "VIO1",
+   "io": "I/O",
+   "table7_page": 28,
+   "gpif2_32bit_role": "CTL[11]",
+   "gpif2_role": "CTL[11]",
+   "slave_fifo_role": "A1"
+  },
+  {
+   "ball": "J6",
+   "pin": "GPIO16_PCLK",
+   "datasheet_name": "GPIO[16]",
+   "figure6_name": "GPIO[16]",
+   "power_domain": "VIO1",
+   "io": "I/O",
+   "table7_page": 28,
+   "gpif2_32bit_role": "PCLK",
+   "gpif2_role": "PCLK",
+   "slave_fifo_role": "CLK"
+  },
+  {
+   "ball": "J7",
+   "pin": "GPIO19_CTL2",
+   "datasheet_name": "GPIO[19]",
+   "figure6_name": "GPIO[19]",
+   "power_domain": "VIO1",
+   "io": "I/O",
+   "table7_page": 28,
+   "gpif2_32bit_role": "CTL[2]",
+   "gpif2_role": "CTL[2]",
+   "slave_fifo_role": "SLOE#"
+  },
+  {
+   "ball": "J8",
+   "pin": "GPIO14_DQ14",
+   "datasheet_name": "GPIO[14]",
+   "figure6_name": "GPIO[14]",
+   "power_domain": "VIO1",
+   "io": "I/O",
+   "table7_page": 28,
+   "gpif2_32bit_role": "DQ[14]",
+   "gpif2_role": "DQ[14]",
+   "slave_fifo_role": "DQ[14]"
+  },
+  {
+   "ball": "J9",
+   "pin": "GPIO9_DQ9",
+   "datasheet_name": "GPIO[9]",
+   "figure6_name": "GPIO[9]",
+   "power_domain": "VIO1",
+   "io": "I/O",
+   "table7_page": 28,
+   "gpif2_32bit_role": "DQ[9]/A1",
+   "gpif2_role": "DQ[9]/A1",
+   "slave_fifo_role": "DQ[9]/A1"
+  },
+  {
+   "ball": "J10",
+   "pin": "GPIO8_DQ8",
+   "datasheet_name": "GPIO[8]",
+   "figure6_name": "GPIO[8]",
+   "power_domain": "VIO1",
+   "io": "I/O",
+   "table7_page": 28,
+   "gpif2_32bit_role": "DQ[8]/A0",
+   "gpif2_role": "DQ[8]/A0",
+   "slave_fifo_role": "DQ[8]/A0"
+  },
+  {
+   "ball": "J11",
+   "pin": "VDD_J11",
+   "datasheet_name": "VDD",
+   "figure6_name": "VDD",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 31
+  },
+  {
+   "ball": "K1",
+   "pin": "GPIO35_DQ18",
+   "datasheet_name": "GPIO[35]",
+   "figure6_name": "GPIO[35]",
+   "power_domain": "VIO2",
+   "io": "I/O",
+   "table7_page": 29,
+   "gpif2_32bit_role": "DQ[18]"
+  },
+  {
+   "ball": "K2",
+   "pin": "GPIO33_DQ16",
+   "datasheet_name": "GPIO[33]",
+   "figure6_name": "GPIO[33]",
+   "power_domain": "VIO2",
+   "io": "I/O",
+   "table7_page": 29,
+   "gpif2_32bit_role": "DQ[16]"
+  },
+  {
+   "ball": "K3",
+   "pin": "VSS_K3",
+   "datasheet_name": "VSS",
+   "figure6_name": "VSS",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 31
+  },
+  {
+   "ball": "K4",
+   "pin": "VSS_K4",
+   "datasheet_name": "VSS",
+   "figure6_name": "VSS",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 31
+  },
+  {
+   "ball": "K5",
+   "pin": "GPIO27_CTL10",
+   "datasheet_name": "GPIO[27]",
+   "figure6_name": "GPIO[27]",
+   "power_domain": "VIO1",
+   "io": "I/O",
+   "table7_page": 28,
+   "gpif2_32bit_role": "CTL[10]",
+   "gpif2_role": "CTL[10]",
+   "slave_fifo_role": "GPIO"
+  },
+  {
+   "ball": "K6",
+   "pin": "GPIO23_CTL6",
+   "datasheet_name": "GPIO[23]",
+   "figure6_name": "GPIO[23]",
+   "power_domain": "VIO1",
+   "io": "I/O",
+   "table7_page": 28,
+   "gpif2_32bit_role": "CTL[6]",
+   "gpif2_role": "CTL[6]",
+   "slave_fifo_role": "GPIO"
+  },
+  {
+   "ball": "K7",
+   "pin": "GPIO18_CTL1",
+   "datasheet_name": "GPIO[18]",
+   "figure6_name": "GPIO[18]",
+   "power_domain": "VIO1",
+   "io": "I/O",
+   "table7_page": 28,
+   "gpif2_32bit_role": "CTL[1]",
+   "gpif2_role": "CTL[1]",
+   "slave_fifo_role": "SLWR#"
+  },
+  {
+   "ball": "K8",
+   "pin": "GPIO17_CTL0",
+   "datasheet_name": "GPIO[17]",
+   "figure6_name": "GPIO[17]",
+   "power_domain": "VIO1",
+   "io": "I/O",
+   "table7_page": 28,
+   "gpif2_32bit_role": "CTL[0]",
+   "gpif2_role": "CTL[0]",
+   "slave_fifo_role": "SLCS#"
+  },
+  {
+   "ball": "K9",
+   "pin": "GPIO13_DQ13",
+   "datasheet_name": "GPIO[13]",
+   "figure6_name": "GPIO[13]",
+   "power_domain": "VIO1",
+   "io": "I/O",
+   "table7_page": 28,
+   "gpif2_32bit_role": "DQ[13]",
+   "gpif2_role": "DQ[13]",
+   "slave_fifo_role": "DQ[13]"
+  },
+  {
+   "ball": "K10",
+   "pin": "GPIO12_DQ12",
+   "datasheet_name": "GPIO[12]",
+   "figure6_name": "GPIO[12]",
+   "power_domain": "VIO1",
+   "io": "I/O",
+   "table7_page": 28,
+   "gpif2_32bit_role": "DQ[12]",
+   "gpif2_role": "DQ[12]",
+   "slave_fifo_role": "DQ[12]"
+  },
+  {
+   "ball": "K11",
+   "pin": "GPIO10_DQ10",
+   "datasheet_name": "GPIO[10]",
+   "figure6_name": "GPIO[10]",
+   "power_domain": "VIO1",
+   "io": "I/O",
+   "table7_page": 28,
+   "gpif2_32bit_role": "DQ[10]",
+   "gpif2_role": "DQ[10]",
+   "slave_fifo_role": "DQ[10]"
+  },
+  {
+   "ball": "L1",
+   "pin": "VSS_L1",
+   "datasheet_name": "VSS",
+   "figure6_name": "VSS",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 30
+  },
+  {
+   "ball": "L2",
+   "pin": "VSS_L2",
+   "datasheet_name": "VSS",
+   "figure6_name": "VSS",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 31
+  },
+  {
+   "ball": "L3",
+   "pin": "VSS_L3",
+   "datasheet_name": "VSS",
+   "figure6_name": "VSS",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 31
+  },
+  {
+   "ball": "L4",
+   "pin": "GPIO32_PMODE2",
+   "datasheet_name": "GPIO[32]",
+   "figure6_name": "GPIO[32]",
+   "power_domain": "VIO1",
+   "io": "I/O",
+   "table7_page": 28,
+   "gpif2_32bit_role": "PMODE[2]",
+   "gpif2_role": "PMODE[2]",
+   "slave_fifo_role": "PMODE[2]"
+  },
+  {
+   "ball": "L5",
+   "pin": "VDD_L5",
+   "datasheet_name": "VDD",
+   "figure6_name": "VDD",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 31
+  },
+  {
+   "ball": "L6",
+   "pin": "VSS_L6",
+   "datasheet_name": "VSS",
+   "figure6_name": "VSS",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 30
+  },
+  {
+   "ball": "L7",
+   "pin": "VDD_L7",
+   "datasheet_name": "VDD",
+   "figure6_name": "VDD",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 31
+  },
+  {
+   "ball": "L8",
+   "pin": "INT_N_CTL15",
+   "datasheet_name": "INT#",
+   "figure6_name": "INT#",
+   "power_domain": "VIO1",
+   "io": "I/O",
+   "table7_page": 28,
+   "gpif2_role": "INT#/CTL[15]",
+   "slave_fifo_role": "CTL[15]"
+  },
+  {
+   "ball": "L9",
+   "pin": "VIO1_L9",
+   "datasheet_name": "VIO1",
+   "figure6_name": "VIO1",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 30
+  },
+  {
+   "ball": "L10",
+   "pin": "GPIO11_DQ11",
+   "datasheet_name": "GPIO[11]",
+   "figure6_name": "GPIO[11]",
+   "power_domain": "VIO1",
+   "io": "I/O",
+   "table7_page": 28,
+   "gpif2_32bit_role": "DQ[11]",
+   "gpif2_role": "DQ[11]",
+   "slave_fifo_role": "DQ[11]"
+  },
+  {
+   "ball": "L11",
+   "pin": "VSS_L11",
+   "datasheet_name": "VSS",
+   "figure6_name": "VSS",
+   "power_domain": "",
+   "io": "PWR",
+   "table7_page": 30
+  }
+ ]
+}

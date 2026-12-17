@@ -1,0 +1,41 @@
+{
+  "part": "DF01S-E3/77",
+  "source_url": "https://www.vishay.com/docs/88573/dfs.pdf",
+  "source_revision": "09-Jul-2020 (document 88573)",
+  "source_sha256": "6f8c45c5416b54ecf56f5b99c8ba619e5cc878b39b592d95c30119f396fbfc33",
+  "local_copy": "cache/sdr-power/dl2/dfs.pdf",
+  "why": "Silvertel's Ag5400 data sheet suggests DF01S for the two input bridges; 100 V / 1 A in an SMD DIP-4",
+  "pins": [
+    [1, "PLUS", "+", "top right in the page 4 top view"],
+    [2, "AC_2", "~", "bottom right"],
+    [3, "AC_3", "~", "bottom left"],
+    [4, "MINUS", "-", "top left"]
+  ],
+  "pin_numbering_note": "The data sheet does not number the leads; numbers are CopperLib's and are tied to positions in the authored footprint",
+  "ratings": {
+    "VRRM_v": 100,
+    "VRMS_v": 70,
+    "VDC_v": 100,
+    "IF_AV_a": 1.0,
+    "IF_AV_condition": "TA = 40 C",
+    "IFSM_a": 50,
+    "VF_v_at_1a_per_diode": 1.1,
+    "IR_ua_at_25c": 5,
+    "CJ_pf_typ": 25,
+    "TJ_c": [-55, 150],
+    "RthJA_c_per_w": 40,
+    "UL": "E54214"
+  },
+  "ordering": {"DF01S-E3/77": "13-inch reel, 1500", "DF01S-E3/45": "tube"},
+  "package_mm": {
+    "body_along_pitch": [8.13, 8.51],
+    "body_across": [6.2, 6.5],
+    "lead_span": [9.80, 10.3],
+    "pitch": [5.0, 5.2],
+    "lead_width": [1.02, 1.20],
+    "height": [3.05, 3.3]
+  },
+  "mounting_pad_layout_mm": {"pad_along_leads_min": 1.52, "pad_across_min": 1.20, "outer_span_max": 10.26, "pitch": [5.0, 5.2]},
+  "footprint": "Authored footprints/Vishay_DFS.kicad_mod: 1.5 x 1.52 mm pads at x = +/-2.55, y = +/-4.37 (outer span 10.26 mm). KiCad Diode_SMD:Diode_Bridge_Vishay_DFS was not used: its 2.0 mm pads at +/-4.37 give a 10.74 mm span, above Vishay's 10.26 mm maximum.",
+  "lifecycle": "Not confirmed: Vishay's DFS product page carries no per-orderable status and distributor pages were not checked"
+}
