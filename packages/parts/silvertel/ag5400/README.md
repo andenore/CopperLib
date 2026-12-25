@@ -32,10 +32,12 @@ from pin 1.
 
 ## Open points
 
-- Figure 14 does not fix which side of the pin row the 9 mm and 10.5 mm
-  keep-out portions are on relative to pin 1. The courtyard is 10.5 mm on both
-  sides until checked against Silvertel's STEP file or a module.
-- No 3D model is bound; the generated body uses the 14 mm seated height.
+- Silvertel's STEP file (`Ag5400_detailed.step`, 2026-04-21) settles the side:
+  with pin 1 at the left, the module reaches 9.6 mm below the pin row in the
+  footprint view (+y, the 10.5 mm keep-out) and 7.0 mm above it (the 9 mm one).
+  The courtyard still keeps 10.5 mm on both sides, which is safe.
+- No 3D model is bound: Silvertel ships the STEP inside a zip, which `model`
+  cannot name. To use it by hand: offset (0, 2.92, 1.27) mm, rotate (-90, 0, 0).
 - Thermal derating, EMC and conducted output noise are not qualified here.
 
 Compact facts and the source hash are in `evidence/source.json`; the PDF is in
