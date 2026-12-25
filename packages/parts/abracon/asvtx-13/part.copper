@@ -10,6 +10,8 @@ part ASVTX_13_D_38_400MHZ_I05_T {
     manufacturer = "Abracon";
     // Exact MPN = "ASVTX-13-D-38.400MHZ-I05-T";
     footprint = "footprints/Abracon_ASVTX-13_2.0x1.6mm.kicad_mod";
+    // Look-alike: a generic 2.0 x 1.6 mm four-pad metal-lid package, not the exact height.
+    model = "github.com/KiCad/kicad-packages3D/Crystal.3dshapes/Crystal_SMD_2016-4Pin_2.0x1.6mm.step";
     // p3 side view: 0.8 mm max.
     height = 0.8 mm;
     source_document = "ASVTX-13/ASTX-13 Ultra Miniature SMD VC/TCXO";

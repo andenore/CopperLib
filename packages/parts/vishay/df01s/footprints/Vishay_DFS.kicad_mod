@@ -16,4 +16,7 @@
  (fp_line (start 1.9 -2.4) (end 3.2 -2.4) (stroke (width 0.15) (type default)) (layer "F.SilkS"))
  (fp_line (start 2.55 -3.05) (end 2.55 -1.75) (stroke (width 0.15) (type default)) (layer "F.SilkS"))
  (fp_line (start -3.2 -2.4) (end -1.9 -2.4) (stroke (width 0.15) (type default)) (layer "F.SilkS"))
+ (model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/Diode_Bridge_Vishay_DFS.step"
+  (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 -90))
+ )
 )

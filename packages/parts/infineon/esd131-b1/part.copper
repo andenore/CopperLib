@@ -13,6 +13,8 @@ part ESD131_B1_W0201 {
     category = "protection.esd";
     manufacturer = "Infineon";
     footprint = "footprints/Infineon_WLL-2-3.kicad_mod";
+    // Infineon WLL-2-3 package.
+    model = "github.com/KiCad/kicad-packages3D/Diode_SMD.3dshapes/Infineon_SG-WLL-2-3_0.58x0.28_P0.36mm.step";
     height = 0.16 mm;
     source_document = "ESD131-B1-W0201 data sheet";
     source_revision = "v2.2, 2025-07-29";

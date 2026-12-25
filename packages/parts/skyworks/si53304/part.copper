@@ -10,6 +10,8 @@ part SI53304_B_GM {
     manufacturer = "Skyworks Solutions";
     // Exact MPN = "Si53304-B-GM";
     footprint = "footprints/Skyworks_32-QFN_5x5mm_P0.5mm_EP2.25mm.kicad_mod";
+    // Same 5 x 5 mm body and pitch; the exposed pad underneath is larger than ours.
+    model = "github.com/KiCad/kicad-packages3D/Package_DFN_QFN.3dshapes/QFN-32-1EP_5x5mm_P0.5mm_EP3.3x3.3mm.step";
     // Table 6.2: A = 0.85 mm nominal (1.00 mm maximum).
     height = 0.85 mm;
     source_document = "Si5330x Data Sheet";

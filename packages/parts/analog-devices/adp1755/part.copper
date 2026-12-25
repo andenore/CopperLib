@@ -10,6 +10,8 @@ part ADP1755ACPZ {
     // CP-16-23: 4 x 4 mm body, 0.65 mm pitch, 2.10 mm square exposed pad
     // (1.95 to 2.25), 0.25 to 0.35 mm leads; KiCad's footprint has the same EP.
     footprint = "Package_CSP:LFCSP-16-1EP_4x4mm_P0.65mm_EP2.1x2.1mm";
+    // Same 4 x 4 mm body and pitch; the library has no model with the 2.1 mm exposed pad.
+    model = "github.com/KiCad/kicad-packages3D/Package_CSP.3dshapes/LFCSP-16-1EP_4x4mm_P0.65mm_EP2.6x2.6mm.step";
     // CP-16-23 maximum seated height 0.80 mm.
     height = 0.8 mm;
     source_document = "ADP1754/ADP1755 1.2 A Low VIN, Adjustable/Fixed Output Low Dropout Linear Regulator";

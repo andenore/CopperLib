@@ -8,6 +8,8 @@ part CYCLONE_5CEA4F23 {
     category = "fpga";
     manufacturer = "Altera";
     footprint = "footprints/Altera_FBGA-484_23x23mm_P1.0mm_NSMD0.38.kicad_mod";
+    // Same 23 x 23 mm, 22 x 22 ball, 1.0 mm outline.
+    model = "github.com/KiCad/kicad-packages3D/Package_BGA.3dshapes/BGA-484_23.0x23.0mm_Layout22x22_P1.0mm.step";
     height = 2.0 mm;
     source_document = "Pin Information for the Cyclone V 5CEBA4 Device";
     source_revision = "1.1";

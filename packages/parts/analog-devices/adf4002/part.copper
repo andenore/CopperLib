@@ -8,6 +8,8 @@ part ADF4002BCPZ {
     category = "clock.pll";
     manufacturer = "Analog Devices";
     footprint = "footprints/ADI_CP-20-6_LFCSP_4x4mm_EP2.2mm.kicad_mod";
+    // Same 4 x 4 mm body and pitch; the exposed pad differs by 0.1 mm.
+    model = "github.com/KiCad/kicad-packages3D/Package_CSP.3dshapes/LFCSP-20-1EP_4x4mm_P0.5mm_EP2.1x2.1mm.step";
     // Figure 25: 0.75 mm nominal, 0.80 mm maximum seated height.
     height = 0.8 mm;
     source_document = "ADF4002 Phase Detector/Frequency Synthesizer";

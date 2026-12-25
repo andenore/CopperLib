@@ -146,6 +146,8 @@ def render_part(data):
         '    category = "fpga";',
         '    manufacturer = "Altera";',
         f'    footprint = "{FOOTPRINT}";',
+        "    // Same 23 x 23 mm, 22 x 22 ball, 1.0 mm outline.",
+        '    model = "github.com/KiCad/kicad-packages3D/Package_BGA.3dshapes/BGA-484_23.0x23.0mm_Layout22x22_P1.0mm.step";',
         "    height = 2.0 mm;",
         f'    source_document = "{source["title"]}";',
         f'    source_revision = "{source["version"]}";',
@@ -176,7 +178,7 @@ def render_part(data):
                          ("NC", "No connect in A2/A4; bank 7A I/O or DNU in larger F23 densities (README)")):
         rows = sorted(by(lambda pin: pin["function"] == group), key=lambda pin: ball_key(pin["ball"]))
         lines += section(f"{title}: {len(rows)} balls", rows)
-    if len(lines) - 16 - sum(line.startswith("    //") for line in lines) != 484:
+    if len(lines) - 17 - sum(line.startswith("    //") for line in lines) != 484:
         raise ValueError("a pin was not rendered")
     return "\n".join([*lines, "}", ""])
 

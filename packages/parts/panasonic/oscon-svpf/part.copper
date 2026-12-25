@@ -11,6 +11,8 @@ part OSCON_16SVPF560MX {
     category = "passive.capacitor";
     manufacturer = "Panasonic";
     footprint = "footprints/Panasonic_OSCON_E10.kicad_mod";
+    // Look-alike: an 8 x 10 mm aluminium can, the size of code E10.
+    model = "github.com/KiCad/kicad-packages3D/Capacitor_SMD.3dshapes/CP_Elec_8x10.step";
     // Data sheet E10 length 10.0 mm with the +/-0.5 mm tolerance of note *1, so up to 10.5 mm.
     height = 10.5 mm;
     source_document = "Conductive Polymer Aluminum Solid Capacitors (OS-CON) Surface Mount Type SVPF series";

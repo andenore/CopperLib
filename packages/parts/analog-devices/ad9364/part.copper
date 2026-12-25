@@ -68,6 +68,8 @@ part AD9364BBCZ {
     category = "rf.transceiver";
     manufacturer = "Analog Devices";
     footprint = "footprints/ADI_BC-144-7_CSP_BGA-144_10x10mm_P0.8mm.kicad_mod";
+    // Same 10 x 10 mm, 12 x 12 ball, 0.8 mm outline.
+    model = "github.com/KiCad/kicad-packages3D/Package_BGA.3dshapes/LFBGA-144_10x10mm_Layout12x12_P0.8mm.step";
     height = 1.7mm;
     source_document = "AD9364 RF Agile Transceiver";
     source_revision = "Rev. C (7/14)";

@@ -44,6 +44,8 @@ part CYUSB3014_BZXC {
     category = "interface.usb.peripheral_controller";
     manufacturer = "Infineon Technologies";
     footprint = "footprints/BGA-121_10x10mm_P0.8mm_Infineon.kicad_mod";
+    // Same 10 x 10 mm, 11 x 11 ball, 0.8 mm outline.
+    model = "github.com/KiCad/kicad-packages3D/Package_BGA.3dshapes/TFBGA-121_10x10mm_Layout11x11_P0.8mm.step";
     height = 1.2mm;
     source_document = "CYUSB301X, CYUSB201X EZ-USB FX3 SuperSpeed USB Controller datasheet";
     source_revision = "001-52136 Rev. *Z";
