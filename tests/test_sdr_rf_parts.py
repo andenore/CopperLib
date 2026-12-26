@@ -78,11 +78,9 @@ def test_switch_lands_follow_figure_8():
 def test_sma_lands_follow_the_recommended_layout():
     text = (PARTS / "amphenol/132322/footprints/Amphenol_132322_SMA_EndLaunch.kicad_mod").read_text()
     assert re.search(r'\(pad "1" smd rect \(at 0 2.125\) \(size 1.5 4.25\)', text)
-    assert len(re.findall(r'\(pad "2" smd rect \(at -?2.77 2.275\) \(size 1.5 3.95\)', text)) == 2
-    # The bottom ground lands are a board obligation (front-side SMD import only): outlined on Dwgs.User.
-    assert "B.Cu" not in text
-    assert len(re.findall(r'\(fp_rect \(start -?[23].52 0.3\) \(end -?[23].02 4.25\)[^\n]*"Dwgs.User"', text)) == 1
-    assert len(re.findall(r'\(fp_rect [^\n]*"Dwgs.User"', text)) == 2
+    ground = re.findall(r'\(pad "2" smd rect \(at (-?2.77) 2.275\) \(size 1.5 3.95\) \(layers ([^)]*)\)', text)
+    top, bottom = '"F.Cu" "F.Paste" "F.Mask"', '"B.Cu" "B.Mask"'
+    assert sorted(ground) == sorted((x, layers) for x in ("-2.77", "2.77") for layers in (top, bottom))
     readme = (PARTS / "amphenol/132322/README.md").read_text(encoding="utf-8")
     assert "bottom" in readme and "1.50 x 3.95" in readme
 

@@ -32,16 +32,16 @@ through-hole jack, not an edge launch.
   +y and the jack body overhangs at -y.
 
 `footprints/Amphenol_132322_SMA_EndLaunch.kicad_mod` carries the three top
-lands. CopperScript imports front-side SMD pads only, so the two bottom
-1.50 x 3.95 mm ground lands are outlined on Dwgs.User and are a board
-obligation.
+lands and the two bottom 1.50 x 3.95 mm ground lands (`B.Cu` and `B.Mask`, no
+paste). It needs a CopperScript that imports lands on the side opposite the
+part; older versions refuse the footprint.
 
 ## Board obligations
 
 - Put the jack on the board edge with the edge line at the footprint origin.
-- Add the two bottom 1.50 x 3.95 mm ground lands (GND) at x = +/-2.77 mm and
-  stitch them to the top ground lands and the ground planes with vias close
-  to the lands. Solder both sides.
+- Stitch the two bottom ground lands to the top ground lands and the ground
+  planes with vias close to the lands. Have the bottom legs soldered too: the
+  footprint has no paste there, so tell the assembler or do it by hand.
 - Design the launch for the board's stackup: the 1.5 mm centre land is much
   wider than a 50 ohm line on a thin prepreg, so clear the inner ground under
   it as needed and verify the transition (simulation or TDR) to 6 GHz.

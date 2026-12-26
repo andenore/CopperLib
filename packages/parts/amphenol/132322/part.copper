@@ -2,9 +2,9 @@
 // Customer drawing 132322 rev D (2011-11-30): DC-18 GHz, VSWR 1.3 max, 1500 Vrms, 500 cycles,
 // board thickness 1.57 mm (0.062 in); brass body, PTFE insulator, beryllium-copper contact.
 // The centre contact is land 1 on the top side; the body solders to two top ground lands
-// (both numbered 2) and to two bottom 1.50 x 3.95 mm ground lands. CopperScript imports
-// front-side SMD pads only, so the bottom lands are outlined on Dwgs.User and the board
-// adds and stitches them (README). No internal pad group is declared.
+// (both numbered 2) and to two bottom 1.50 x 3.95 mm ground lands, also numbered 2, on B.Cu
+// without paste. The board stitches them (README). Needs a CopperScript that imports
+// opposite-side lands. No internal pad group is declared.
 part AMPHENOL_132322 {
     category = "connector.coaxial";
     manufacturer = "Amphenol RF";

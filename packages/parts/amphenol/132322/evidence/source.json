@@ -26,7 +26,7 @@
     "top_lands": "three 1.50 mm wide lands at 2.77 mm pitch; centre land 4.25 mm long from the edge region; two ground lands 3.95 mm long, set back 0.30 mm from the centre land's outer end, common inner end",
     "bottom_lands": "two 1.50 x 3.95 mm ground lands, 5.54 mm centre spacing",
     "edge_offset": "distance from the PCB edge to the centre land's outer end is not dimensioned (drawing scale suggests about 0.4 mm; DO NOT SCALE); footprint places it at the edge",
-    "footprint_adaptation": "CopperScript imports front-side SMD pads only: the bottom ground lands are outlined on Dwgs.User and are a board obligation"
+    "footprint_adaptation": "the bottom ground lands are B.Cu lands of pad 2 with a mask opening and no paste; stitching them is a board obligation"
   },
   "replaces": {
     "part": "Samtec SMA-J-P-H-ST-EM1",
