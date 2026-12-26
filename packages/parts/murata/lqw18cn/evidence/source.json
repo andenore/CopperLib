@@ -1,0 +1,57 @@
+{
+  "part": "MURATA_LQW18CNR33J00D",
+  "scope": "specification row, chart readings and land-pattern transcription; impedance above 3 GHz not known",
+  "production_publishable": false,
+  "source_url": "https://img.pcbx.com/erp/file/part/spec/LQW18CNR33J00D-Murata.pdf",
+  "source_revision": "Murata Product Search Data Sheet LQW18CNR33J00#, last updated 2020/05/08",
+  "sha256": "63d50419ff29c9775021eaf19a15ea4d01f6085070ab22fc1c1866a957ada201",
+  "cache_path": null,
+  "verification": "read as rendered pages on 2026-12-26 from a distributor's copy; not stored in cache/. The sheet itself says it may be out of date",
+  "land_source": {
+    "url": "https://pim.murata.com/asset/pim4/inductor/JLF243A-0196_PDF_INDUCTOR",
+    "document": "JLF243A-0196-01 (reference drawing, LQW18CN_L0 series), section 12.1",
+    "sha256": "a4460378baa8b556f70a10c0ceb3ddd49f6e668ff7d4105fc77bcf42f43e48ce",
+    "note": "same series and case, different grade (L0 instead of 00)"
+  },
+  "electrical": {
+    "inductance_nh": 330,
+    "tolerance_pct": 5,
+    "l_test_mhz": 10,
+    "srf_mhz_min": 600,
+    "dcr_ohm_max": 0.25,
+    "rated_current_ma": 630,
+    "rated_current_definition": "temperature rise",
+    "operating_c": [
+      -40,
+      85
+    ],
+    "impedance_chart_ohm_approx": {
+      "100MHz": 200,
+      "1.3GHz": 2100,
+      "3GHz": 1100
+    }
+  },
+  "land_pattern_mm": {
+    "a_gap": 0.86,
+    "b_overall": 2.0,
+    "c_width": 0.8
+  },
+  "package_mm": {
+    "L": [
+      1.45,
+      1.75
+    ],
+    "W": [
+      0.65,
+      0.95
+    ],
+    "T": [
+      0.65,
+      0.95
+    ]
+  },
+  "pins": {
+    "1": "A",
+    "2": "B"
+  }
+}

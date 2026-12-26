@@ -15,6 +15,7 @@ CASES = [
     ("infineon/esd131-b1", "ESD131_B1_W0201", "footprints/Infineon_WLL-2-3.kicad_mod"),
     ("amphenol/132322", "AMPHENOL_132322", "footprints/Amphenol_132322_SMA_EndLaunch.kicad_mod"),
     ("coilcraft/0603hp", "COILCRAFT_0603HP_R33XJRW", "footprints/Coilcraft_0603HP.kicad_mod"),
+    ("murata/lqw18cn", "MURATA_LQW18CNR33J00D", "footprints/Murata_LQW18CN.kicad_mod"),
 ]
 
 # Pad set of KiCad's RF_Mini-Circuits:Mini-Circuits_DB1627 (pinned kicad-footprints 7ebfa6b),
@@ -59,7 +60,8 @@ def test_evidence_records_the_source_hash_and_pin_map(package, symbol, footprint
 def test_pin_counts():
     counts = {symbol: len(_pins(package)) for package, symbol, _ in CASES}
     assert counts == {"SKY13374_397LF": 13, "HHM1595A1": 6, "TCM1_63AX_PLUS": 6,
-                      "ESD131_B1_W0201": 2, "AMPHENOL_132322": 2, "COILCRAFT_0603HP_R33XJRW": 2}
+                      "ESD131_B1_W0201": 2, "AMPHENOL_132322": 2, "COILCRAFT_0603HP_R33XJRW": 2,
+                      "MURATA_LQW18CNR33J00D": 2}
 
 
 def test_switch_lands_follow_figure_8():
@@ -83,6 +85,15 @@ def test_sma_lands_follow_the_recommended_layout():
     assert sorted(ground) == sorted((x, layers) for x in ("-2.77", "2.77") for layers in (top, bottom))
     readme = (PARTS / "amphenol/132322/README.md").read_text(encoding="utf-8")
     assert "bottom" in readme and "1.50 x 3.95" in readme
+
+
+def test_murata_choke_lands_follow_the_reference_drawing():
+    text = (PARTS / "murata/lqw18cn/footprints/Murata_LQW18CN.kicad_mod").read_text(encoding="utf-8")
+    lands = [tuple(map(float, m)) for m in re.findall(
+        r'\(pad "[12]" smd rect \(at ([-\d.]+) 0\) \(size ([\d.]+) ([\d.]+)\)', text)]
+    (x0, length, width), (x1, _, _) = sorted(lands)
+    # JLF243A-0196-01 section 12.1: a = 0.86, b = 2.00, c = 0.80.
+    assert (round(x1 - x0 - length, 3), round(x1 - x0 + length, 3), width) == (0.86, 2.0, 0.8)
 
 
 def test_compiler_reads_every_part():
