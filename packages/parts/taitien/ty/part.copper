@@ -1,0 +1,27 @@
+// Taitien TYEAACSANF-38.400000: 38.4 MHz VCTCXO, clipped-sine output, 2.5 x 2.0 x 0.8 mm ceramic
+// SMD, 4 pads. Data sheet XO-0081 rev. 12 (06/2023), one page: dimensions, solder pads, pin
+// functions, electrical specification. The sheet does not explain the ordering code and has no
+// absolute maximum ratings, so no pin carries absolute_max.
+part TYEAACSANF_38_400000 {
+    category = "clock.oscillator.vctcxo";
+    manufacturer = "Taitien";
+    // Exact MPN = "TYEAACSANF-38.400000";
+    footprint = "footprints/Taitien_TY_2.5x2.0mm.kicad_mod";
+    // Look-alike: a generic 2.5 x 2.0 mm four-pad metal-lid package, not the exact height.
+    model = "github.com/KiCad/kicad-packages3D/Crystal.3dshapes/Crystal_SMD_2520-4Pin_2.5x2.0mm.step";
+    // Side view: 0.70 +/-0.10 mm.
+    height = 0.8 mm;
+    source_document = "XO-0081 TY Type 2.5 x 2.0 mm SMD VCTCXO";
+    source_revision = "Rev(12) 06/2023";
+    source_url = "https://www.taitien.com/wp-content/uploads/2015/12/XO-0081_TY.pdf";
+    source_location = "Rev(12) p92 (single page): dimension, solder pad layout, pin function, electrical specification 3.3 / 3.0 / 2.8 V column";
+    source_checksum = "sha256:549b45a0845a86e96c77ad6bf8d94224319c8e4f93caf7beecd0e1e960301326";
+    // 0.5 V to 2.5 V, pulling range +/-5 ppm min, input impedance 500 kohm min. Slope sign and
+    // maximum rating not given.
+    pin VCON { number = "1"; domains = "analog"; directions = "input"; voltage_min = 0.5V; voltage_max = 2.5V; }
+    pin GND { number = "2"; domains = "ground"; directions = "input"; }
+    // Clipped sine, 0.8 V p-p min into 10 kohm // 10 pF.
+    pin OUT { number = "3"; domains = "clock"; directions = "output"; }
+    // 2.66 V to 3.465 V; 2.0 mA max above 26 MHz.
+    pin VDD { number = "4"; domains = "power"; directions = "input"; voltage_min = 2.66V; voltage_max = 3.465V; }
+}

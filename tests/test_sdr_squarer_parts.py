@@ -1,4 +1,4 @@
-"""SDR clock squarer parts: ASVTX-13 clipped-sine VCTCXO and SN74LVC1GU04 unbuffered inverter."""
+"""SDR clock squarer parts: ASVTX-13 and Taitien TY clipped-sine VCTCXOs, SN74LVC1GU04 unbuffered inverter."""
 import json
 import os
 import re
@@ -16,12 +16,14 @@ KICAD_FOOTPRINTS = Path(os.environ.get("KICAD10_FOOTPRINT_DIR", "/usr/share/kica
 # package -> (export, footprint)
 PACKAGES = {
     "abracon/asvtx-13": ("ASVTX_13_D_38_400MHZ_I05_T", "footprints/Abracon_ASVTX-13_2.0x1.6mm.kicad_mod"),
+    "taitien/ty": ("TYEAACSANF_38_400000", "footprints/Taitien_TY_2.5x2.0mm.kicad_mod"),
     "ti/sn74lvc1gu04": ("SN74LVC1GU04DBVR", "Package_TO_SOT_SMD:SOT-23-5"),
 }
 
-# Pin numbers as printed: ASVTX-13 p3 pin connection; SN74LVC1GU04 SCES215Y p3 DBV.
+# Pin numbers as printed: ASVTX-13 p3 pin connection; TY pin function table; SN74LVC1GU04 SCES215Y p3 DBV.
 SPOT_CHECKS = {
     "abracon/asvtx-13": {"VCON": "1", "GND": "2", "OUT": "3", "VDD": "4"},
+    "taitien/ty": {"VCON": "1", "GND": "2", "OUT": "3", "VDD": "4"},
     "ti/sn74lvc1gu04": {"NC": "1", "A": "2", "GND": "3", "Y": "4", "VCC": "5"},
 }
 
@@ -76,6 +78,19 @@ def test_oscillator_land_and_pin_order_follow_page_3():
                     "3": (0.9, -0.6, 0.6, 0.8), "4": (-0.9, -0.6, 0.6, 0.8)}
     assert evidence("abracon/asvtx-13")["package"]["height_mm_max"] == 0.8
     assert "height = 0.8 mm;" in source("abracon/asvtx-13")
+
+
+def test_taitien_land_pin_order_and_limits():
+    path = PARTS / "taitien/ty" / PACKAGES["taitien/ty"][1]
+    land = {n: tuple(map(float, rest)) for n, *rest in PAD.findall(path.read_text(encoding="utf-8"))}
+    # Solder pad layout: 0.80 x 0.90 lands on 2.05 x 1.45 mm centres; pin 1 lower left, CCW.
+    assert land == {"1": (-1.025, 0.725, 0.8, 0.9), "2": (1.025, 0.725, 0.8, 0.9),
+                    "3": (1.025, -0.725, 0.8, 0.9), "4": (-1.025, -0.725, 0.8, 0.9)}
+    osc = source("taitien/ty")
+    assert "height = 0.8 mm;" in osc  # 0.70 +/-0.10 mm
+    assert re.search(r"pin VCON \{[^}]*voltage_min = 0\.5V; voltage_max = 2\.5V; \}", osc)
+    assert re.search(r"pin VDD \{[^}]*voltage_min = 2\.66V; voltage_max = 3\.465V; \}", osc)
+    assert not re.search(r"pin \w+ \{[^}]*absolute_max", osc)
 
 
 def test_recorded_limits():

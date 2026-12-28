@@ -1,0 +1,57 @@
+{
+  "part": "TYEAACSANF-38.400000",
+  "source_url": "https://www.taitien.com/wp-content/uploads/2015/12/XO-0081_TY.pdf",
+  "source_revision": "XO-0081 Rev(12) 06/2023",
+  "pages": 1,
+  "local_source_sha256": "549b45a0845a86e96c77ad6bf8d94224319c8e4f93caf7beecd0e1e960301326",
+  "retrieved": "2026-12-28 from taitien.com",
+  "locator": "catalogue page 92: dimension, solder pad layout, pin function table, electrical specification, stability vs temperature range",
+  "distributor": {
+    "source": "https://www.digikey.com/en/products/detail/taitien/TYEAACSANF-38-400000/6127645, read 2026-12-28",
+    "status": "Active",
+    "stock": 737,
+    "unit_price_usd": 3.62,
+    "listed": "VCTCXO, 38.4 MHz, 2.8 V to 3.3 V, +/-500 ppb, -20 to 70 C, clipped sine, 2.5 mA"
+  },
+  "package": {
+    "body_mm": [2.5, 2.0],
+    "body_tolerance_mm": 0.15,
+    "height_mm_max": 0.8,
+    "land_pattern": "four 0.80 x 0.90 mm (x by y) lands on 2.05 x 1.45 mm centres",
+    "pin_order_top_view": "1 lower left, 2 lower right, 3 upper right, 4 upper left",
+    "footprint": "footprints/Taitien_TY_2.5x2.0mm.kicad_mod"
+  },
+  "electrical": {
+    "frequency_mhz": 38.4,
+    "output": "clipped sine",
+    "output_vpp_min": 0.8,
+    "load": "10 kOhm // 10 pF",
+    "tolerance_ppm_25c": 2.0,
+    "tolerance_condition": "25 C, 1 hour after reflow",
+    "vdd_stability_ppm": 0.2,
+    "load_stability_ppm": 0.2,
+    "aging_ppm_first_year": 1.0,
+    "vdd_v": [2.66, 3.465],
+    "icc_ma_max_26_to_52_mhz": 2.0,
+    "vcon_v": [0.5, 2.5],
+    "vcon_input_impedance_kohm_min": 500,
+    "pull_ppm_min": 5.0,
+    "phase_noise_dbc_hz_at_19m2": {"100": -115, "1k": -135, "10k": -148},
+    "startup_ms_max": 2.0,
+    "bypass": "0.1 uF between Vdd and GND, as close as possible"
+  },
+  "unresolved": [
+    "stability +/-0.5 ppm over -20 to +70 C is from the distributor's listing; the sheet does not decode the ordering code",
+    "absolute maximum ratings (Vdd, Vcon): no table in the data sheet",
+    "sign and value of the tuning slope; +/-5 ppm over 0.5 to 2.5 V implies at least 5 ppm/V",
+    "phase noise at 38.4 MHz: given at 19.2 MHz only",
+    "supply current: 2.0 mA in the sheet, 2.5 mA in the distributor's listing"
+  ],
+  "qualification": "Pin and package transcription only; land pattern authored from the data sheet, needs assembly review.",
+  "pins": [
+    [1, "VCON", "analog", "input"],
+    [2, "GND", "ground", "input"],
+    [3, "OUT", "clock", "output"],
+    [4, "VDD", "power", "input"]
+  ]
+}
